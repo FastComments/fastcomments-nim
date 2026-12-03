@@ -13,12 +13,12 @@ import marshal
 import options
 
 import model_api_status
-import model_tenant_package
+import model_api_tenant_package
 
 type GetTenantPackagesResponse* = object
   ## 
   status*: APIStatus
-  tenantPackages*: seq[TenantPackage]
+  tenantPackages*: seq[APITenantPackage]
 
 
 # Custom JSON deserialization for GetTenantPackagesResponse with custom field names
@@ -33,7 +33,7 @@ proc to*(node: JsonNode, T: typedesc[GetTenantPackagesResponse]): GetTenantPacka
       if arrayNode.kind == JArray:
         result.tenantPackages = @[]
         for item in arrayNode.items:
-          result.tenantPackages.add(to(item, TenantPackage))
+          result.tenantPackages.add(to(item, APITenantPackage))
 
 # Custom JSON serialization for GetTenantPackagesResponse with custom field names
 proc `%`*(obj: GetTenantPackagesResponse): JsonNode =

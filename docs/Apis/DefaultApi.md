@@ -15,9 +15,11 @@ All URIs are relative to *https://fastcomments.com*
 | [**bulkAggregateQuestionResults**](DefaultApi.md#bulkAggregateQuestionResults) | **POST** /api/v1/question-results-aggregation/bulk |  |
 | [**changeTicketState**](DefaultApi.md#changeTicketState) | **PATCH** /api/v1/tickets/{id}/state |  |
 | [**combineCommentsWithQuestionResults**](DefaultApi.md#combineCommentsWithQuestionResults) | **GET** /api/v1/question-results-aggregation/combine/comments |  |
+| [**createAgentTenant**](DefaultApi.md#createAgentTenant) | **POST** /api/v1/agent-tenants |  |
 | [**createEmailTemplate**](DefaultApi.md#createEmailTemplate) | **POST** /api/v1/email-templates |  |
 | [**createFeedPost**](DefaultApi.md#createFeedPost) | **POST** /api/v1/feed-posts |  |
 | [**createModerator**](DefaultApi.md#createModerator) | **POST** /api/v1/moderators |  |
+| [**createPollVote**](DefaultApi.md#createPollVote) | **POST** /api/v1/poll-votes |  |
 | [**createQuestionConfig**](DefaultApi.md#createQuestionConfig) | **POST** /api/v1/question-configs |  |
 | [**createQuestionResult**](DefaultApi.md#createQuestionResult) | **POST** /api/v1/question-results |  |
 | [**createSubscription**](DefaultApi.md#createSubscription) | **POST** /api/v1/subscriptions |  |
@@ -27,6 +29,7 @@ All URIs are relative to *https://fastcomments.com*
 | [**createTicket**](DefaultApi.md#createTicket) | **POST** /api/v1/tickets |  |
 | [**createUserBadge**](DefaultApi.md#createUserBadge) | **POST** /api/v1/user-badges |  |
 | [**createVote**](DefaultApi.md#createVote) | **POST** /api/v1/votes |  |
+| [**createWebhook**](DefaultApi.md#createWebhook) | **POST** /api/v1/webhooks |  |
 | [**deleteComment**](DefaultApi.md#deleteComment) | **DELETE** /api/v1/comments/{id} |  |
 | [**deleteDomainConfig**](DefaultApi.md#deleteDomainConfig) | **DELETE** /api/v1/domain-configs/{domain} |  |
 | [**deleteEmailTemplate**](DefaultApi.md#deleteEmailTemplate) | **DELETE** /api/v1/email-templates/{id} |  |
@@ -36,6 +39,8 @@ All URIs are relative to *https://fastcomments.com*
 | [**deleteNotificationCount**](DefaultApi.md#deleteNotificationCount) | **DELETE** /api/v1/notification-count/{id} |  |
 | [**deletePage**](DefaultApi.md#deletePage) | **DELETE** /api/v1/pages/{id} |  |
 | [**deletePendingWebhookEvent**](DefaultApi.md#deletePendingWebhookEvent) | **DELETE** /api/v1/pending-webhook-events/{id} |  |
+| [**deletePoll**](DefaultApi.md#deletePoll) | **DELETE** /api/v1/polls/{commentId} |  |
+| [**deletePollVote**](DefaultApi.md#deletePollVote) | **DELETE** /api/v1/poll-votes/{id} |  |
 | [**deleteQuestionConfig**](DefaultApi.md#deleteQuestionConfig) | **DELETE** /api/v1/question-configs/{id} |  |
 | [**deleteQuestionResult**](DefaultApi.md#deleteQuestionResult) | **DELETE** /api/v1/question-results/{id} |  |
 | [**deleteSSOUser**](DefaultApi.md#deleteSSOUser) | **DELETE** /api/v1/sso-users/{id} |  |
@@ -45,8 +50,11 @@ All URIs are relative to *https://fastcomments.com*
 | [**deleteTenantUser**](DefaultApi.md#deleteTenantUser) | **DELETE** /api/v1/tenant-users/{id} |  |
 | [**deleteUserBadge**](DefaultApi.md#deleteUserBadge) | **DELETE** /api/v1/user-badges/{id} |  |
 | [**deleteVote**](DefaultApi.md#deleteVote) | **DELETE** /api/v1/votes/{id} |  |
+| [**deleteWebhook**](DefaultApi.md#deleteWebhook) | **DELETE** /api/v1/webhooks/{id} |  |
 | [**flagComment**](DefaultApi.md#flagComment) | **POST** /api/v1/comments/{id}/flag |  |
 | [**getAuditLogs**](DefaultApi.md#getAuditLogs) | **GET** /api/v1/audit-logs |  |
+| [**getBatchJob**](DefaultApi.md#getBatchJob) | **GET** /api/v1/batch-jobs/{id} |  |
+| [**getBatchJobs**](DefaultApi.md#getBatchJobs) | **GET** /api/v1/batch-jobs |  |
 | [**getCachedNotificationCount**](DefaultApi.md#getCachedNotificationCount) | **GET** /api/v1/notification-count/{id} |  |
 | [**getComment**](DefaultApi.md#getComment) | **GET** /api/v1/comments/{id} |  |
 | [**getComments**](DefaultApi.md#getComments) | **GET** /api/v1/comments |  |
@@ -58,14 +66,20 @@ All URIs are relative to *https://fastcomments.com*
 | [**getEmailTemplates**](DefaultApi.md#getEmailTemplates) | **GET** /api/v1/email-templates |  |
 | [**getFeedPosts**](DefaultApi.md#getFeedPosts) | **GET** /api/v1/feed-posts |  |
 | [**getHashTags**](DefaultApi.md#getHashTags) | **GET** /api/v1/hash-tags |  |
+| [**getMe**](DefaultApi.md#getMe) | **GET** /api/v1/me |  |
 | [**getModerator**](DefaultApi.md#getModerator) | **GET** /api/v1/moderators/{id} |  |
 | [**getModerators**](DefaultApi.md#getModerators) | **GET** /api/v1/moderators |  |
 | [**getNotificationCount**](DefaultApi.md#getNotificationCount) | **GET** /api/v1/notifications/count |  |
 | [**getNotifications**](DefaultApi.md#getNotifications) | **GET** /api/v1/notifications |  |
 | [**getPageByURLId**](DefaultApi.md#getPageByURLId) | **GET** /api/v1/pages/by-url-id |  |
+| [**getPageLikes**](DefaultApi.md#getPageLikes) | **GET** /api/v1/pages/likes |  |
+| [**getPageReacts**](DefaultApi.md#getPageReacts) | **GET** /api/v1/pages/reacts |  |
 | [**getPages**](DefaultApi.md#getPages) | **GET** /api/v1/pages |  |
 | [**getPendingWebhookEventCount**](DefaultApi.md#getPendingWebhookEventCount) | **GET** /api/v1/pending-webhook-events/count |  |
 | [**getPendingWebhookEvents**](DefaultApi.md#getPendingWebhookEvents) | **GET** /api/v1/pending-webhook-events |  |
+| [**getPoll**](DefaultApi.md#getPoll) | **GET** /api/v1/polls/{commentId} |  |
+| [**getPollVote**](DefaultApi.md#getPollVote) | **GET** /api/v1/poll-votes/{id} |  |
+| [**getPollVotes**](DefaultApi.md#getPollVotes) | **GET** /api/v1/poll-votes |  |
 | [**getQuestionConfig**](DefaultApi.md#getQuestionConfig) | **GET** /api/v1/question-configs/{id} |  |
 | [**getQuestionConfigs**](DefaultApi.md#getQuestionConfigs) | **GET** /api/v1/question-configs |  |
 | [**getQuestionResult**](DefaultApi.md#getQuestionResult) | **GET** /api/v1/question-results/{id} |  |
@@ -91,11 +105,16 @@ All URIs are relative to *https://fastcomments.com*
 | [**getUserBadges**](DefaultApi.md#getUserBadges) | **GET** /api/v1/user-badges |  |
 | [**getVotes**](DefaultApi.md#getVotes) | **GET** /api/v1/votes |  |
 | [**getVotesForUser**](DefaultApi.md#getVotesForUser) | **GET** /api/v1/votes/for-user |  |
+| [**getWebhookSamplePayloads**](DefaultApi.md#getWebhookSamplePayloads) | **GET** /api/v1/webhooks/sample-payloads |  |
+| [**getWebhooks**](DefaultApi.md#getWebhooks) | **GET** /api/v1/webhooks |  |
+| [**migratePages**](DefaultApi.md#migratePages) | **POST** /api/v1/pages/migrations |  |
 | [**patchDomainConfig**](DefaultApi.md#patchDomainConfig) | **PATCH** /api/v1/domain-configs/{domainToUpdate} |  |
 | [**patchHashTag**](DefaultApi.md#patchHashTag) | **PATCH** /api/v1/hash-tags/{tag} |  |
 | [**patchPage**](DefaultApi.md#patchPage) | **PATCH** /api/v1/pages/{id} |  |
+| [**patchPoll**](DefaultApi.md#patchPoll) | **PATCH** /api/v1/polls/{commentId} |  |
 | [**patchSSOUser**](DefaultApi.md#patchSSOUser) | **PATCH** /api/v1/sso-users/{id} |  |
 | [**putDomainConfig**](DefaultApi.md#putDomainConfig) | **PUT** /api/v1/domain-configs/{domainToUpdate} |  |
+| [**putPoll**](DefaultApi.md#putPoll) | **PUT** /api/v1/polls/{commentId} |  |
 | [**putSSOUser**](DefaultApi.md#putSSOUser) | **PUT** /api/v1/sso-users/{id} |  |
 | [**renderEmailTemplate**](DefaultApi.md#renderEmailTemplate) | **POST** /api/v1/email-templates/render |  |
 | [**replaceTenantPackage**](DefaultApi.md#replaceTenantPackage) | **PUT** /api/v1/tenant-packages/{id} |  |
@@ -106,6 +125,7 @@ All URIs are relative to *https://fastcomments.com*
 | [**sendLoginLink**](DefaultApi.md#sendLoginLink) | **POST** /api/v1/tenant-users/{id}/send-login-link |  |
 | [**unBlockUserFromComment**](DefaultApi.md#unBlockUserFromComment) | **POST** /api/v1/comments/{id}/un-block |  |
 | [**unFlagComment**](DefaultApi.md#unFlagComment) | **POST** /api/v1/comments/{id}/un-flag |  |
+| [**undoPageMigrations**](DefaultApi.md#undoPageMigrations) | **POST** /api/v1/pages/migrations/{undoId}/undo |  |
 | [**updateComment**](DefaultApi.md#updateComment) | **PATCH** /api/v1/comments/{id} |  |
 | [**updateEmailTemplate**](DefaultApi.md#updateEmailTemplate) | **PATCH** /api/v1/email-templates/{id} |  |
 | [**updateFeedPost**](DefaultApi.md#updateFeedPost) | **PATCH** /api/v1/feed-posts/{id} |  |
@@ -428,6 +448,33 @@ All URIs are relative to *https://fastcomments.com*
 - **Content-Type**: Not defined
 - **Accept**: application/json
 
+<a name="createAgentTenant"></a>
+# **createAgentTenant**
+> CreateAgentTenantResponse createAgentTenant(CreateAgentTenantBody)
+
+
+
+    Creates a new trial account for an AI agent without a human signup. No API key is needed to call this.  The response contains the tenant id, an API key that works immediately against the REST API and the MCP server, and a claim URL. Give the claim URL to the human you are working for: opening it while logged in to FastComments attaches the account to them. Unclaimed accounts, and their keys, are deleted 72 hours after creation. Until claimed, the account has the standard trial limits.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **CreateAgentTenantBody** | [**CreateAgentTenantBody**](../Models/CreateAgentTenantBody.md)|  | |
+
+### Return type
+
+[**CreateAgentTenantResponse**](../Models/CreateAgentTenantResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
 <a name="createEmailTemplate"></a>
 # **createEmailTemplate**
 > CreateEmailTemplateResponse createEmailTemplate(tenantId, CreateEmailTemplateBody)
@@ -500,6 +547,34 @@ All URIs are relative to *https://fastcomments.com*
 ### Return type
 
 [**CreateModeratorResponse**](../Models/CreateModeratorResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+<a name="createPollVote"></a>
+# **createPollVote**
+> CreatePollVoteResponse createPollVote(tenantId, CreatePollVoteBody)
+
+
+
+    Record a vote on a poll, or move an existing one to a different option. A voter has at most one vote per poll, so calling this again for the same voter moves their vote rather than adding one.  This obeys the site&#39;s poll settings: if voting is set to logged-in users only, a vote with just an anonUserId is rejected, and anonymous votes are rate limited per IP per poll.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **CreatePollVoteBody** | [**CreatePollVoteBody**](../Models/CreatePollVoteBody.md)|  | |
+
+### Return type
+
+[**CreatePollVoteResponse**](../Models/CreatePollVoteResponse.md)
 
 ### Authorization
 
@@ -748,6 +823,34 @@ All URIs are relative to *https://fastcomments.com*
 - **Content-Type**: Not defined
 - **Accept**: application/json
 
+<a name="createWebhook"></a>
+# **createWebhook**
+> CreateWebhookResponse createWebhook(tenantId, CreateWebhookParams)
+
+
+
+    Subscribes a URL to a comment event (REST hook subscribe). Subscribing the same URL to the same event and domain again returns the existing subscription. Deliveries are HMAC signed, see the webhooks guide; the legacy &#x60;token&#x60; header is never sent to API subscriptions.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **CreateWebhookParams** | [**CreateWebhookParams**](../Models/CreateWebhookParams.md)|  | |
+
+### Return type
+
+[**CreateWebhookResponse**](../Models/CreateWebhookResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
 <a name="deleteComment"></a>
 # **deleteComment**
 > DeleteCommentResult deleteComment(tenantId, id, contextUserId, isLive)
@@ -977,6 +1080,62 @@ All URIs are relative to *https://fastcomments.com*
 ### Return type
 
 [**APIEmptyResponse**](../Models/APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="deletePoll"></a>
+# **deletePoll**
+> APIEmptyResponse deletePoll(tenantId, commentId)
+
+
+
+    Remove a poll from its comment, along with every vote cast on it. The comment itself is left alone.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **commentId** | **String**|  | [default to null] |
+
+### Return type
+
+[**APIEmptyResponse**](../Models/APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="deletePollVote"></a>
+# **deletePollVote**
+> DeletePollVoteResponse deletePollVote(tenantId, id)
+
+
+
+    Retract a vote. The option it was cast on gives its tally back.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **id** | **String**|  | [default to null] |
+
+### Return type
+
+[**DeletePollVoteResponse**](../Models/DeletePollVoteResponse.md)
 
 ### Authorization
 
@@ -1228,6 +1387,34 @@ All URIs are relative to *https://fastcomments.com*
 - **Content-Type**: Not defined
 - **Accept**: application/json
 
+<a name="deleteWebhook"></a>
+# **deleteWebhook**
+> APIEmptyResponse deleteWebhook(tenantId, id)
+
+
+
+    Unsubscribes (REST hook unsubscribe). Only subscriptions created through this API can be deleted here; dashboard-managed webhooks are edited in the dashboard.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **id** | **String**|  | [default to null] |
+
+### Return type
+
+[**APIEmptyResponse**](../Models/APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
 <a name="flagComment"></a>
 # **flagComment**
 > FlagCommentResponse flagComment(tenantId, id, userId, anonUserId)
@@ -1258,7 +1445,7 @@ All URIs are relative to *https://fastcomments.com*
 
 <a name="getAuditLogs"></a>
 # **getAuditLogs**
-> GetAuditLogsResponse getAuditLogs(tenantId, limit, skip, order, after, before)
+> GetAuditLogsResponse getAuditLogs(tenantId, limit, skip, order, after, before, username, ip, crudType, resourceName, targetId, target, includeManagedTenants)
 
 
 
@@ -1266,16 +1453,81 @@ All URIs are relative to *https://fastcomments.com*
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **tenantId** | **String**|  | [default to null] |
-| **limit** | **Double**|  | [optional] [default to null] |
-| **skip** | **Double**|  | [optional] [default to null] |
-| **order** | [**SORT_DIR**](../Models/.md)|  | [optional] [default to null] [enum: ASC, DESC] |
-| **after** | **Double**|  | [optional] [default to null] |
-| **before** | **Double**|  | [optional] [default to null] |
+| **tenantId** | **String**| The tenant to read audit logs for. | [default to null] |
+| **limit** | **Integer**| How many logs to return. Max 10000, defaults to 1000. | [optional] [default to null] |
+| **skip** | **Integer**| How many logs to skip, for paging. | [optional] [default to null] |
+| **order** | [**SORT_DIR**](../Models/.md)| Sort direction on the event time. Defaults to DESC (newest first). | [optional] [default to null] [enum: ASC, DESC] |
+| **after** | **Long**|  | [optional] [default to null] |
+| **before** | **Long**|  | [optional] [default to null] |
+| **username** | **String**| Only return events performed by this username. | [optional] [default to null] |
+| **ip** | **String**| Only return events from this IP address. | [optional] [default to null] |
+| **crudType** | **String**| Only return events of this type: c, r, u, d, or login. | [optional] [default to null] |
+| **resourceName** | **String**| Only return events for this resource, e.g. User or Moderator. | [optional] [default to null] |
+| **targetId** | **String**| Only return events whose affected object has this id. | [optional] [default to null] |
+| **target** | **String**| Case-insensitive substring match on the affected object&#39;s label, e.g. a username or email. | [optional] [default to null] |
+| **includeManagedTenants** | **Boolean**| Also return events from tenants this tenant manages. | [optional] [default to null] |
 
 ### Return type
 
 [**GetAuditLogsResponse**](../Models/GetAuditLogsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="getBatchJob"></a>
+# **getBatchJob**
+> GetBatchJobAPIResponse getBatchJob(tenantId, id)
+
+
+
+    Status, progress and, once done, the result of one batch job.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **id** | **String**|  | [default to null] |
+
+### Return type
+
+[**GetBatchJobAPIResponse**](../Models/GetBatchJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="getBatchJobs"></a>
+# **getBatchJobs**
+> GetBatchJobsAPIResponse getBatchJobs(tenantId, type, status, skip)
+
+
+
+    The tenant&#39;s batch jobs (imports, exports, page migrations...), newest first.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **type** | **String**| Only jobs of this type, for example migrate-pages. | [optional] [default to null] |
+| **status** | **String**| Only jobs in this status: requested, running, success or failed. | [optional] [default to null] |
+| **skip** | **Integer**| How many jobs to skip, for paging. | [optional] [default to null] |
+
+### Return type
+
+[**GetBatchJobsAPIResponse**](../Models/GetBatchJobsAPIResponse.md)
 
 ### Authorization
 
@@ -1590,6 +1842,33 @@ All URIs are relative to *https://fastcomments.com*
 - **Content-Type**: Not defined
 - **Accept**: application/json
 
+<a name="getMe"></a>
+# **getMe**
+> GetMeResponse getMe(tenantId)
+
+
+
+    Identifies the credential in use: the tenant it belongs to and, for OAuth tokens, the user who authorized it. Integrations use this to test a connection and label it.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+
+### Return type
+
+[**GetMeResponse**](../Models/GetMeResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
 <a name="getModerator"></a>
 # **getModerator**
 > GetModeratorResponse getModerator(tenantId, id)
@@ -1729,6 +2008,64 @@ All URIs are relative to *https://fastcomments.com*
 - **Content-Type**: Not defined
 - **Accept**: application/json
 
+<a name="getPageLikes"></a>
+# **getPageLikes**
+> GetPageLikesAPIResponse getPageLikes(tenantId, urlId, includeUserInfo)
+
+
+
+    Like count for a page, optionally with the users who liked it.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **urlId** | **String**|  | [default to null] |
+| **includeUserInfo** | [**PageReactIncludeUserInfo**](../Models/.md)| \&quot;public\&quot; omits users with private profiles, \&quot;include-private\&quot; includes them. | [optional] [default to null] [enum: public, include-private] |
+
+### Return type
+
+[**GetPageLikesAPIResponse**](../Models/GetPageLikesAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="getPageReacts"></a>
+# **getPageReacts**
+> GetPageReactsAPIResponse getPageReacts(tenantId, urlId, includeUserInfo)
+
+
+
+    Custom react counts for a page, optionally with the users who reacted.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **urlId** | **String**|  | [default to null] |
+| **includeUserInfo** | [**PageReactIncludeUserInfo**](../Models/.md)| \&quot;public\&quot; omits users with private profiles, \&quot;include-private\&quot; includes them. | [optional] [default to null] [enum: public, include-private] |
+
+### Return type
+
+[**GetPageReactsAPIResponse**](../Models/GetPageReactsAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
 <a name="getPages"></a>
 # **getPages**
 > GetPagesAPIResponse getPages(tenantId)
@@ -1807,6 +2144,89 @@ All URIs are relative to *https://fastcomments.com*
 ### Return type
 
 [**GetPendingWebhookEventsResponse**](../Models/GetPendingWebhookEventsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="getPoll"></a>
+# **getPoll**
+> GetPollResponse getPoll(tenantId, commentId)
+
+
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **commentId** | **String**|  | [default to null] |
+
+### Return type
+
+[**GetPollResponse**](../Models/GetPollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="getPollVote"></a>
+# **getPollVote**
+> GetPollVoteResponse getPollVote(tenantId, id)
+
+
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **id** | **String**|  | [default to null] |
+
+### Return type
+
+[**GetPollVoteResponse**](../Models/GetPollVoteResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="getPollVotes"></a>
+# **getPollVotes**
+> GetPollVotesResponse getPollVotes(tenantId, commentId, voterId, optionId, skip)
+
+
+
+    The individual votes behind one poll&#39;s tallies, oldest first.  A poll belongs to a comment, so votes are always read one poll at a time - commentId is required. That keeps every query on the indexes the collection already has.  Obeys the poll&#39;s privacy: an anonymous poll&#39;s votes cannot be read (poll-anonymous), here or by id.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **commentId** | **String**|  | [default to null] |
+| **voterId** | **String**|  | [optional] [default to null] |
+| **optionId** | **String**|  | [optional] [default to null] |
+| **skip** | **Integer**|  | [optional] [default to null] |
+
+### Return type
+
+[**GetPollVotesResponse**](../Models/GetPollVotesResponse.md)
 
 ### Authorization
 
@@ -2489,6 +2909,94 @@ All URIs are relative to *https://fastcomments.com*
 - **Content-Type**: Not defined
 - **Accept**: application/json
 
+<a name="getWebhookSamplePayloads"></a>
+# **getWebhookSamplePayloads**
+> GetWebhookSamplePayloadsResponse getWebhookSamplePayloads(tenantId, event, limit)
+
+
+
+    Recent comments in exactly the shape webhook deliveries use, for building integrations (for example Zapier sample data). Every event delivers the same comment object, so &#x60;event&#x60; only has to be valid.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **event** | [**WebhookEventName**](../Models/.md)|  | [optional] [default to null] [enum: comment-created, comment-updated, comment-deleted] |
+| **limit** | **Double**|  | [optional] [default to null] |
+
+### Return type
+
+[**GetWebhookSamplePayloadsResponse**](../Models/GetWebhookSamplePayloadsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="getWebhooks"></a>
+# **getWebhooks**
+> GetWebhooksResponse getWebhooks(tenantId, event, domain, source, skip)
+
+
+
+    Lists the webhooks configured for the tenant, both dashboard-managed rows and API subscriptions.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **event** | [**WebhookEventName**](../Models/.md)|  | [optional] [default to null] [enum: comment-created, comment-updated, comment-deleted] |
+| **domain** | **String**|  | [optional] [default to null] |
+| **source** | [**WebhookSource**](../Models/.md)|  | [optional] [default to null] [enum: dashboard, api] |
+| **skip** | **Double**|  | [optional] [default to null] |
+
+### Return type
+
+[**GetWebhooksResponse**](../Models/GetWebhooksResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="migratePages"></a>
+# **migratePages**
+> QueuePageMigrationJobAPIResponse migratePages(tenantId, MigrateAPIPagesData)
+
+
+
+    Queues a batch job that moves comments, pages and related records from one urlId or domain to another. \&quot;urlId\&quot; migrations only match the exact urlId. \&quot;domain\&quot; migrations find/replace the value inside every urlId and url. Poll GET /api/v1/batch-jobs/{batchJobId}: once it is done it carries per-migration results and an undoId.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **MigrateAPIPagesData** | [**MigrateAPIPagesData**](../Models/MigrateAPIPagesData.md)|  | |
+
+### Return type
+
+[**QueuePageMigrationJobAPIResponse**](../Models/QueuePageMigrationJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
 <a name="patchDomainConfig"></a>
 # **patchDomainConfig**
 > PatchDomainConfigResponse patchDomainConfig(tenantId, domainToUpdate, PatchDomainConfigParams)
@@ -2570,6 +3078,35 @@ All URIs are relative to *https://fastcomments.com*
 - **Content-Type**: application/json
 - **Accept**: application/json
 
+<a name="patchPoll"></a>
+# **patchPoll**
+> SavePollResponse patchPoll(tenantId, commentId, CommentPollPatch)
+
+
+
+    Edit a poll in place, keeping its tallies: change the question, relabel an option, close or reopen it, or change who may see the voters. Options are addressed by id - to add, remove or reorder them, PUT the full list.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **commentId** | **String**|  | [default to null] |
+| **CommentPollPatch** | [**CommentPollPatch**](../Models/CommentPollPatch.md)|  | |
+
+### Return type
+
+[**SavePollResponse**](../Models/SavePollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
 <a name="patchSSOUser"></a>
 # **patchSSOUser**
 > PatchSSOUserAPIResponse patchSSOUser(tenantId, id, UpdateAPISSOUserData, updateComments)
@@ -2615,6 +3152,36 @@ All URIs are relative to *https://fastcomments.com*
 ### Return type
 
 [**PutDomainConfigResponse**](../Models/PutDomainConfigResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+<a name="putPoll"></a>
+# **putPoll**
+> SavePollResponse putPoll(tenantId, commentId, CommentPollPutInput, replaceVotes)
+
+
+
+    Attach a poll to a comment, or set the full state of the poll it already has.  Options are matched by id: an option sent with the id of an existing option keeps its votes (and takes the new label and position), an option sent without an id is added, and existing options left out of the list are removed along with the votes cast on them.  Keeping no existing option ids on a poll that has votes deletes all of them, so that needs replaceVotes&#x3D;true.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **commentId** | **String**|  | [default to null] |
+| **CommentPollPutInput** | [**CommentPollPutInput**](../Models/CommentPollPutInput.md)|  | |
+| **replaceVotes** | **Boolean**|  | [optional] [default to null] |
+
+### Return type
+
+[**SavePollResponse**](../Models/SavePollResponse.md)
 
 ### Authorization
 
@@ -2896,6 +3463,34 @@ All URIs are relative to *https://fastcomments.com*
 ### Return type
 
 [**FlagCommentResponse**](../Models/FlagCommentResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+<a name="undoPageMigrations"></a>
+# **undoPageMigrations**
+> QueuePageMigrationJobAPIResponse undoPageMigrations(tenantId, undoId)
+
+
+
+    Queues a batch job that reverses every migration from one migrate-pages job, newest first. Available for 90 days. Records changed since the migration are left alone, so a later edit is never overwritten. Poll GET /api/v1/batch-jobs/{batchJobId} for the restored/skipped counts.
+
+### Parameters
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | **String**|  | [default to null] |
+| **undoId** | **String**|  | [default to null] |
+
+### Return type
+
+[**QueuePageMigrationJobAPIResponse**](../Models/QueuePageMigrationJobAPIResponse.md)
 
 ### Authorization
 

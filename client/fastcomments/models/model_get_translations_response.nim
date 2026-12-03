@@ -16,6 +16,7 @@ import model_api_status
 
 type GetTranslationsResponse* = object
   ## 
+  locale*: string ## The locale the translations were resolved for. Clients use it to set text direction.
   translations*: Table[string, string] ## Construct a type with a set of properties K of type T
   status*: APIStatus
 
@@ -24,6 +25,8 @@ type GetTranslationsResponse* = object
 proc to*(node: JsonNode, T: typedesc[GetTranslationsResponse]): GetTranslationsResponse =
   result = GetTranslationsResponse()
   if node.kind == JObject:
+    if node.hasKey("locale"):
+      result.locale = to(node["locale"], string)
     if node.hasKey("translations"):
       result.translations = to(node["translations"], Table[string, string])
     if node.hasKey("status"):
@@ -32,6 +35,7 @@ proc to*(node: JsonNode, T: typedesc[GetTranslationsResponse]): GetTranslationsR
 # Custom JSON serialization for GetTranslationsResponse with custom field names
 proc `%`*(obj: GetTranslationsResponse): JsonNode =
   result = newJObject()
+  result["locale"] = %obj.locale
   result["translations"] = %obj.translations
   result["status"] = %obj.status
 

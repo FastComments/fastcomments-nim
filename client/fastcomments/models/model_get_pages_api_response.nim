@@ -31,7 +31,13 @@ proc to*(node: JsonNode, T: typedesc[GetPagesAPIResponse]): GetPagesAPIResponse 
     if node.hasKey("code") and node["code"].kind != JNull:
       result.code = some(to(node["code"], typeof(result.code.get())))
     if node.hasKey("pages") and node["pages"].kind != JNull:
-      result.pages = some(to(node["pages"], typeof(result.pages.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["pages"]
+      if arrayNode.kind == JArray:
+        var arr: seq[APIPage] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, APIPage))
+        result.pages = some(arr)
     if node.hasKey("status"):
       result.status = to(node["status"], string)
 

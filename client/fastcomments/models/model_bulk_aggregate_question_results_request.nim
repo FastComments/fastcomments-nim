@@ -24,7 +24,12 @@ proc to*(node: JsonNode, T: typedesc[BulkAggregateQuestionResultsRequest]): Bulk
   result = BulkAggregateQuestionResultsRequest()
   if node.kind == JObject:
     if node.hasKey("aggregations"):
-      result.aggregations = to(node["aggregations"], seq[BulkAggregateQuestionItem])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["aggregations"]
+      if arrayNode.kind == JArray:
+        result.aggregations = @[]
+        for item in arrayNode.items:
+          result.aggregations.add(to(item, BulkAggregateQuestionItem))
 
 # Custom JSON serialization for BulkAggregateQuestionResultsRequest with custom field names
 proc `%`*(obj: BulkAggregateQuestionResultsRequest): JsonNode =

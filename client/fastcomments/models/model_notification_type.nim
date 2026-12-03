@@ -27,6 +27,8 @@ type NotificationType* {.pure.} = enum
   `82`
   `9`
   `10`
+  `11`
+  `12`
 
 func `%`*(v: NotificationType): JsonNode =
   result = case v:
@@ -43,6 +45,8 @@ func `%`*(v: NotificationType): JsonNode =
     of NotificationType.`82`: %(82)
     of NotificationType.`9`: %(9)
     of NotificationType.`10`: %(10)
+    of NotificationType.`11`: %(11)
+    of NotificationType.`12`: %(12)
 
 func `$`*(v: NotificationType): string =
   result = case v:
@@ -59,6 +63,8 @@ func `$`*(v: NotificationType): string =
     of NotificationType.`82`: $(82)
     of NotificationType.`9`: $(9)
     of NotificationType.`10`: $(10)
+    of NotificationType.`11`: $(11)
+    of NotificationType.`12`: $(12)
 proc to*(node: JsonNode, T: typedesc[NotificationType]): NotificationType =
   if node.kind != JInt:
     raise newException(ValueError, "Expected integer for enum NotificationType, got " & $node.kind)
@@ -90,6 +96,10 @@ proc to*(node: JsonNode, T: typedesc[NotificationType]): NotificationType =
     return NotificationType.`9`
   of 10:
     return NotificationType.`10`
+  of 11:
+    return NotificationType.`11`
+  of 12:
+    return NotificationType.`12`
   else:
     raise newException(ValueError, "Invalid enum value for NotificationType: " & $intVal)
 

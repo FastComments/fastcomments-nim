@@ -30,11 +30,26 @@ proc to*(node: JsonNode, T: typedesc[GetVotesForUserResponse]): GetVotesForUserR
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("appliedAuthorizedVotes"):
-      result.appliedAuthorizedVotes = to(node["appliedAuthorizedVotes"], seq[PublicVote])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["appliedAuthorizedVotes"]
+      if arrayNode.kind == JArray:
+        result.appliedAuthorizedVotes = @[]
+        for item in arrayNode.items:
+          result.appliedAuthorizedVotes.add(to(item, PublicVote))
     if node.hasKey("appliedAnonymousVotes"):
-      result.appliedAnonymousVotes = to(node["appliedAnonymousVotes"], seq[PublicVote])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["appliedAnonymousVotes"]
+      if arrayNode.kind == JArray:
+        result.appliedAnonymousVotes = @[]
+        for item in arrayNode.items:
+          result.appliedAnonymousVotes.add(to(item, PublicVote))
     if node.hasKey("pendingVotes"):
-      result.pendingVotes = to(node["pendingVotes"], seq[PublicVote])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["pendingVotes"]
+      if arrayNode.kind == JArray:
+        result.pendingVotes = @[]
+        for item in arrayNode.items:
+          result.pendingVotes.add(to(item, PublicVote))
 
 # Custom JSON serialization for GetVotesForUserResponse with custom field names
 proc `%`*(obj: GetVotesForUserResponse): JsonNode =

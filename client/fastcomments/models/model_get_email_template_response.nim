@@ -12,13 +12,13 @@ import tables
 import marshal
 import options
 
+import model_api_custom_email_template
 import model_api_status
-import model_custom_email_template
 
 type GetEmailTemplateResponse* = object
   ## 
   status*: APIStatus
-  emailTemplate*: CustomEmailTemplate
+  emailTemplate*: APICustomEmailTemplate
 
 
 # Custom JSON deserialization for GetEmailTemplateResponse with custom field names
@@ -28,7 +28,7 @@ proc to*(node: JsonNode, T: typedesc[GetEmailTemplateResponse]): GetEmailTemplat
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("emailTemplate"):
-      result.emailTemplate = to(node["emailTemplate"], CustomEmailTemplate)
+      result.emailTemplate = to(node["emailTemplate"], APICustomEmailTemplate)
 
 # Custom JSON serialization for GetEmailTemplateResponse with custom field names
 proc `%`*(obj: GetEmailTemplateResponse): JsonNode =

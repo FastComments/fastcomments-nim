@@ -13,10 +13,10 @@ import marshal
 import options
 
 import model_api_error
+import model_api_hash_tag
 import model_api_status
 import model_create_hash_tag_response
 import model_custom_config_parameters
-import model_tenant_hash_tag
 
 # AnyOf type
 type BulkCreateHashTagsResponseResultsInnerKind* {.pure.} = enum

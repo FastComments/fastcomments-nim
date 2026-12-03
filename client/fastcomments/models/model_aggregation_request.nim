@@ -30,13 +30,24 @@ proc to*(node: JsonNode, T: typedesc[AggregationRequest]): AggregationRequest =
   result = AggregationRequest()
   if node.kind == JObject:
     if node.hasKey("query") and node["query"].kind != JNull:
-      result.query = some(to(node["query"], typeof(result.query.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["query"]
+      if arrayNode.kind == JArray:
+        var arr: seq[QueryPredicate] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, QueryPredicate))
+        result.query = some(arr)
     if node.hasKey("resourceName"):
       result.resourceName = to(node["resourceName"], string)
     if node.hasKey("groupBy") and node["groupBy"].kind != JNull:
       result.groupBy = some(to(node["groupBy"], typeof(result.groupBy.get())))
     if node.hasKey("operations"):
-      result.operations = to(node["operations"], seq[AggregationOperation])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["operations"]
+      if arrayNode.kind == JArray:
+        result.operations = @[]
+        for item in arrayNode.items:
+          result.operations.add(to(item, AggregationOperation))
     if node.hasKey("sort") and node["sort"].kind != JNull:
       result.sort = some(to(node["sort"], typeof(result.sort.get())))
 

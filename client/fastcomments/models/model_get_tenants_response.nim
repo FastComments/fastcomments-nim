@@ -28,7 +28,12 @@ proc to*(node: JsonNode, T: typedesc[GetTenantsResponse]): GetTenantsResponse =
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("tenants"):
-      result.tenants = to(node["tenants"], seq[APITenant])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["tenants"]
+      if arrayNode.kind == JArray:
+        result.tenants = @[]
+        for item in arrayNode.items:
+          result.tenants.add(to(item, APITenant))
 
 # Custom JSON serialization for GetTenantsResponse with custom field names
 proc `%`*(obj: GetTenantsResponse): JsonNode =

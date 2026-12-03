@@ -13,12 +13,12 @@ import marshal
 import options
 
 import model_api_status
-import model_user_badge
+import model_api_user_badge
 
 type APIGetUserBadgeResponse* = object
   ## 
   status*: APIStatus
-  userBadge*: UserBadge
+  userBadge*: APIUserBadge
 
 
 # Custom JSON deserialization for APIGetUserBadgeResponse with custom field names
@@ -28,7 +28,7 @@ proc to*(node: JsonNode, T: typedesc[APIGetUserBadgeResponse]): APIGetUserBadgeR
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("userBadge"):
-      result.userBadge = to(node["userBadge"], UserBadge)
+      result.userBadge = to(node["userBadge"], APIUserBadge)
 
 # Custom JSON serialization for APIGetUserBadgeResponse with custom field names
 proc `%`*(obj: APIGetUserBadgeResponse): JsonNode =

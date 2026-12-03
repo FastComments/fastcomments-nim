@@ -26,7 +26,12 @@ proc to*(node: JsonNode, T: typedesc[ModerationAPIGetLogsResponse]): ModerationA
   result = ModerationAPIGetLogsResponse()
   if node.kind == JObject:
     if node.hasKey("logs"):
-      result.logs = to(node["logs"], seq[ModerationAPICommentLog])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["logs"]
+      if arrayNode.kind == JArray:
+        result.logs = @[]
+        for item in arrayNode.items:
+          result.logs.add(to(item, ModerationAPICommentLog))
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
 

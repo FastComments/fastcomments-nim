@@ -4,7 +4,7 @@ set -e
 # FastComments openapi-generator build. The Nim generator now references model
 # types by their declared (camelized) names, so no post-generation patching is
 # needed. Just a jar; downloaded on demand.
-JAR_BUILD="fastcomments-build-20260630"
+JAR_BUILD="fastcomments-build-20261203b"
 JAR_URL="https://github.com/winrid/openapi-generator/releases/download/$JAR_BUILD/openapi-generator-cli.jar"
 JAR_FILE="./openapi-generator-cli-$JAR_BUILD.jar"
 

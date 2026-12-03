@@ -26,7 +26,12 @@ proc to*(node: JsonNode, T: typedesc[ModerationSiteSearchResponse]): ModerationS
   result = ModerationSiteSearchResponse()
   if node.kind == JObject:
     if node.hasKey("sites"):
-      result.sites = to(node["sites"], seq[ModerationSiteSearchProjected])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["sites"]
+      if arrayNode.kind == JArray:
+        result.sites = @[]
+        for item in arrayNode.items:
+          result.sites.add(to(item, ModerationSiteSearchProjected))
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
 

@@ -54,7 +54,12 @@ proc to*(node: JsonNode, T: typedesc[APITicketDetail]): APITicketDetail =
     if node.hasKey("fileCount"):
       result.fileCount = to(node["fileCount"], int)
     if node.hasKey("files"):
-      result.files = to(node["files"], seq[APITicketFile])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["files"]
+      if arrayNode.kind == JArray:
+        result.files = @[]
+        for item in arrayNode.items:
+          result.files.add(to(item, APITicketFile))
     if node.hasKey("reopenedAt") and node["reopenedAt"].kind != JNull:
       result.reopenedAt = some(to(node["reopenedAt"], typeof(result.reopenedAt.get())))
     if node.hasKey("resolvedAt") and node["resolvedAt"].kind != JNull:

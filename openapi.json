@@ -50,8 +50,7 @@
 					"name",
 					"type"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UserSearchSectionResult": {
 				"properties": {
@@ -69,8 +68,7 @@
 					"section",
 					"users"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"SearchUsersSectionedResponse": {
 				"properties": {
@@ -131,6 +129,21 @@
 					1,
 					2,
 					3
+				],
+				"type": "integer"
+			},
+			"PollCreationMode": {
+				"enum": [
+					0,
+					1,
+					2
+				],
+				"type": "integer"
+			},
+			"PollVotingMode": {
+				"enum": [
+					0,
+					1
 				],
 				"type": "integer"
 			},
@@ -198,8 +211,7 @@
 				"required": [
 					"actions"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"SSOSecurityLevel": {
 				"enum": [
@@ -281,8 +293,15 @@
 						"format": "date-time"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
+			},
+			"CommentTranslationMode": {
+				"type": "string",
+				"enum": [
+					"off",
+					"auto",
+					"manual"
+				]
 			},
 			"CustomConfigParameters": {
 				"properties": {
@@ -308,6 +327,18 @@
 						"type": "array",
 						"nullable": true
 					},
+					"allowSimpleSSOAdmins": {
+						"type": "boolean",
+						"description": "Simple SSO users on this page or domain can be admins and moderators: they keep those flags and pick them up from a matching email."
+					},
+					"autoGenerateUsername": {
+						"type": "boolean",
+						"description": "Serve each new visitor a unique generated username as the prefilled defaultUsername."
+					},
+					"autoVerifySimpleSSOComments": {
+						"type": "boolean",
+						"description": "Comments from Simple SSO users on this page or domain are verified right away, instead of through an emailed link."
+					},
 					"collapseReplies": {
 						"type": "boolean"
 					},
@@ -318,10 +349,30 @@
 					"commentHTMLRenderingMode": {
 						"$ref": "#/components/schemas/CommentHTMLRenderingMode"
 					},
+					"commentsRequireApproval": {
+						"type": "boolean",
+						"description": "Hold every new or edited comment on this page or domain for moderation, like the tenant-wide setting but scoped."
+					},
 					"commentThreadDeleteMode": {
 						"allOf": [
 							{
 								"$ref": "#/components/schemas/CommentThreadDeletionMode"
+							}
+						],
+						"nullable": true
+					},
+					"pollCreation": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/PollCreationMode"
+							}
+						],
+						"nullable": true
+					},
+					"pollVoting": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/PollVotingMode"
 							}
 						],
 						"nullable": true
@@ -607,10 +658,17 @@
 					},
 					"tos": {
 						"$ref": "#/components/schemas/TOSConfig"
+					},
+					"commentTranslation": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/CommentTranslationMode"
+							}
+						],
+						"nullable": true
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIError": {
 				"properties": {
@@ -646,8 +704,7 @@
 					"reason",
 					"code"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"Record_string.boolean_": {
 				"properties": {},
@@ -694,7 +751,9 @@
 					81,
 					82,
 					9,
-					10
+					10,
+					11,
+					12
 				],
 				"type": "integer"
 			},
@@ -838,8 +897,7 @@
 				"required": [
 					"status"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetUserNotificationCountResponse": {
 				"properties": {
@@ -855,8 +913,7 @@
 					"status",
 					"count"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"EnumAsObject_typeofNotificationType_": {
 				"properties": {},
@@ -876,8 +933,7 @@
 					"type",
 					"count"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"HeaderAccountNotification": {
 				"properties": {
@@ -938,8 +994,7 @@
 					"linkText",
 					"createdAt"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"HeaderState": {
 				"properties": {
@@ -976,8 +1031,7 @@
 					"notificationCounts",
 					"accountNotifications"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UserNotificationWriteResponse": {
 				"properties": {
@@ -998,8 +1052,7 @@
 					"matchedCount",
 					"modifiedCount"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"IgnoredResponse": {
 				"properties": {
@@ -1018,8 +1071,7 @@
 					"status",
 					"note"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"MediaAsset": {
 				"properties": {
@@ -1040,8 +1092,7 @@
 					"h",
 					"src"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UploadImageResponse": {
 				"properties": {
@@ -1067,8 +1118,7 @@
 				"required": [
 					"status"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"SizePreset": {
 				"type": "string",
@@ -1079,6 +1129,10 @@
 			},
 			"GetTranslationsResponse": {
 				"properties": {
+					"locale": {
+						"type": "string",
+						"description": "The locale the translations were resolved for. Clients use it to set text direction."
+					},
 					"translations": {
 						"$ref": "#/components/schemas/Record_string.string_"
 					},
@@ -1087,6 +1141,7 @@
 					}
 				},
 				"required": [
+					"locale",
 					"translations",
 					"status"
 				],
@@ -1257,8 +1312,195 @@
 				],
 				"type": "object"
 			},
+			"CommentPollOption": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"label": {
+						"type": "string"
+					},
+					"votes": {
+						"type": "integer",
+						"format": "int32"
+					}
+				},
+				"required": [
+					"id",
+					"label",
+					"votes"
+				],
+				"type": "object"
+			},
+			"PollPrivacy": {
+				"description": "Who may see which voter picked which option. Chosen by the poll's author when they build the poll, so it\nlives on the poll itself rather than in the widget config. Anonymous is the default and is never stored on\nthe poll or sent to the client, so an unset value means Anonymous.",
+				"enum": [
+					0,
+					1,
+					2
+				],
+				"type": "integer"
+			},
+			"CommentPoll": {
+				"description": "A poll attached to a comment. Vote counts are denormalized here; individual votes live in PollVote.",
+				"properties": {
+					"question": {
+						"type": "string"
+					},
+					"options": {
+						"items": {
+							"$ref": "#/components/schemas/CommentPollOption"
+						},
+						"type": "array"
+					},
+					"totalVotes": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"closesAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"privacy": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/PollPrivacy"
+							}
+						],
+						"nullable": true
+					},
+					"requireVoteToSeeResults": {
+						"type": "boolean",
+						"nullable": true
+					}
+				},
+				"required": [
+					"question",
+					"options",
+					"totalVotes"
+				],
+				"type": "object"
+			},
+			"VotePollResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"poll": {
+						"$ref": "#/components/schemas/CommentPoll"
+					},
+					"myPollVotes": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"voterId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"status",
+					"poll",
+					"myPollVotes",
+					"voterId"
+				],
+				"type": "object"
+			},
+			"VotePollBody": {
+				"properties": {
+					"optionId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"optionId"
+				],
+				"type": "object"
+			},
+			"PollVoterEntry": {
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"optionLabel": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name",
+					"optionLabel"
+				],
+				"type": "object"
+			},
+			"GetPollVoterNamesSuccessResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"voters": {
+						"items": {
+							"$ref": "#/components/schemas/PollVoterEntry"
+						},
+						"type": "array"
+					},
+					"page": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"pageSize": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"total": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"hasMore": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"status",
+					"voters",
+					"page",
+					"pageSize",
+					"total",
+					"hasMore"
+				],
+				"type": "object"
+			},
+			"PageReactUser": {
+				"properties": {
+					"avatarSrc": {
+						"type": "string"
+					},
+					"displayName": {
+						"type": "string"
+					},
+					"username": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"username",
+					"userId"
+				],
+				"type": "object"
+			},
 			"GetV1PageLikes": {
 				"properties": {
+					"users": {
+						"items": {
+							"$ref": "#/components/schemas/PageReactUser"
+						},
+						"type": "array",
+						"description": "Most recent first. Present when includeUserInfo is passed. Capped at 100 reacts."
+					},
 					"urlIdWS": {
 						"type": "string"
 					},
@@ -1285,6 +1527,14 @@
 					"status"
 				],
 				"type": "object"
+			},
+			"PageReactIncludeUserInfo": {
+				"type": "string",
+				"enum": [
+					"public",
+					"include-private"
+				],
+				"description": "public omits users with private profile activity; include-private requires an API key."
 			},
 			"GetV2PageReactUsersResponse": {
 				"properties": {
@@ -1313,8 +1563,40 @@
 				"type": "object",
 				"description": "Construct a type with a set of properties K of type T"
 			},
+			"PageCustomReactUser": {
+				"properties": {
+					"avatarSrc": {
+						"type": "string"
+					},
+					"displayName": {
+						"type": "string"
+					},
+					"username": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"reactId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"username",
+					"userId",
+					"reactId"
+				],
+				"type": "object"
+			},
 			"GetV2PageReacts": {
 				"properties": {
+					"users": {
+						"items": {
+							"$ref": "#/components/schemas/PageCustomReactUser"
+						},
+						"type": "array",
+						"description": "One entry per react, most recent first. Present when includeUserInfo is passed. Capped at 100 reacts."
+					},
 					"reactedIds": {
 						"items": {
 							"type": "string"
@@ -1404,8 +1686,7 @@
 						"description": "Set by the `exact=\"...\"` search syntax. The comment text must equal this value exactly\n(case-sensitive, full-string), as opposed to the substring matching of commentTextSearch."
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"BuildModerationFilterResponse": {
 				"properties": {
@@ -1420,8 +1701,7 @@
 					"status",
 					"moderationFilter"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"BuildModerationFilterParams": {
 				"properties": {
@@ -1462,8 +1742,7 @@
 					"status",
 					"count"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ModerationAPIGetCommentIdsResponse": {
 				"properties": {
@@ -1532,8 +1811,7 @@
 					"type",
 					"description"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ModerationAPIComment": {
 				"properties": {
@@ -1714,8 +1992,7 @@
 					"locale",
 					"verified"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ModerationAPIGetCommentsResponse": {
 				"properties": {
@@ -1723,7 +2000,6 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"translations": {
-						"additionalProperties": false,
 						"type": "object"
 					},
 					"comments": {
@@ -1741,8 +2017,7 @@
 					"translations",
 					"comments"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ModerationExportResponse": {
 				"properties": {
@@ -1757,8 +2032,7 @@
 					"status",
 					"batchJobId"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ModerationExportStatusResponse": {
 				"properties": {
@@ -1781,8 +2055,7 @@
 					"jobStatus",
 					"recordCount"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ModerationUserSearchProjected": {
 				"properties": {
@@ -1805,8 +2078,7 @@
 					"_id",
 					"username"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ModerationUserSearchResponse": {
 				"properties": {
@@ -1848,8 +2120,7 @@
 					"title",
 					"commentCount"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ModerationPageSearchResponse": {
 				"properties": {
@@ -1882,8 +2153,7 @@
 				"required": [
 					"domain"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ModerationSiteSearchResponse": {
 				"properties": {
@@ -1943,8 +2213,7 @@
 				"required": [
 					"status"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"PreBanSummary": {
 				"properties": {
@@ -1967,8 +2236,7 @@
 					"usernames",
 					"count"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"BulkPreBanSummary": {
 				"properties": {
@@ -2012,8 +2280,7 @@
 					"userIds",
 					"ipHashes"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"BulkPreBanParams": {
 				"properties": {
@@ -2027,8 +2294,7 @@
 				"required": [
 					"commentIds"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIBannedUser": {
 				"properties": {
@@ -2089,8 +2355,7 @@
 					"bannedUntil",
 					"hasEmailWildcard"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIBanUserChangedValues": {
 				"properties": {
@@ -2141,8 +2406,7 @@
 						"type": "string"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIBanUserChangeLog": {
 				"properties": {
@@ -2162,8 +2426,7 @@
 						"$ref": "#/components/schemas/APIBanUserChangedValues"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"BanUserFromCommentResult": {
 				"properties": {
@@ -2183,8 +2446,7 @@
 				"required": [
 					"status"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"BannedUserMatchType": {
 				"type": "string",
@@ -2217,8 +2479,7 @@
 					"matchedOn",
 					"matchedOnValue"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APICommentCommonBannedUser": {
 				"properties": {
@@ -2258,8 +2519,7 @@
 					"bannedUntil",
 					"hasEmailWildcard"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIBannedUserWithMultiMatchInfo": {
 				"allOf": [
@@ -2327,8 +2587,7 @@
 				"required": [
 					"changelog"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"DeleteCommentAction": {
 				"type": "string",
@@ -2366,8 +2625,7 @@
 					"status",
 					"action"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"SetCommentApprovedResponse": {
 				"properties": {
@@ -2404,8 +2662,7 @@
 					"actionName",
 					"messageHTML"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ModerationAPIGetLogsResponse": {
 				"properties": {
@@ -2470,8 +2727,7 @@
 				"required": [
 					"ids"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetCommentTextResponse": {
 				"properties": {
@@ -2512,8 +2768,7 @@
 				"required": [
 					"comment"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"AdjustVotesResponse": {
 				"properties": {
@@ -2529,8 +2784,7 @@
 					"status",
 					"newCommentVotes"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"AdjustCommentVotesParams": {
 				"properties": {
@@ -2542,8 +2796,7 @@
 				"required": [
 					"adjustVoteAmount"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"VoteResponseUser": {
 				"properties": {
@@ -2552,8 +2805,7 @@
 						"nullable": true
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"VoteResponse": {
 				"properties": {
@@ -2586,8 +2838,7 @@
 				"required": [
 					"status"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"VoteDeleteResponse": {
 				"properties": {
@@ -2601,8 +2852,7 @@
 				"required": [
 					"status"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetCommentBanStatusResponse": {
 				"properties": {
@@ -2623,8 +2873,7 @@
 					"emailDomain",
 					"canIPBan"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIModerateUserBanPreferences": {
 				"properties": {
@@ -2647,8 +2896,7 @@
 					"lastBanType",
 					"lastBanDuration"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIModerateGetUserBanPreferencesResponse": {
 				"properties": {
@@ -2670,58 +2918,26 @@
 				],
 				"type": "object"
 			},
-			"TenantBadge": {
+			"ModerationTenantBadge": {
 				"properties": {
-					"_id": {
-						"type": "string"
-					},
-					"tenantId": {
-						"type": "string"
-					},
-					"createdByUserId": {
-						"type": "string"
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"enabled": {
-						"type": "boolean"
-					},
-					"urlId": {
+					"replacesBadgeId": {
 						"type": "string",
 						"nullable": true
 					},
-					"type": {
-						"type": "number",
-						"format": "double"
-					},
-					"threshold": {
-						"type": "number",
-						"format": "double"
-					},
-					"uses": {
-						"type": "number",
-						"format": "double"
-					},
-					"name": {
-						"type": "string"
-					},
-					"description": {
-						"type": "string"
-					},
-					"displayLabel": {
-						"type": "string"
-					},
-					"displaySrc": {
-						"type": "string",
+					"isAwaitingDeletion": {
+						"type": "boolean",
 						"nullable": true
 					},
-					"backgroundColor": {
-						"type": "string",
+					"isAwaitingReprocess": {
+						"type": "boolean",
 						"nullable": true
 					},
-					"borderColor": {
+					"veteranUserThresholdMillis": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"cssClass": {
 						"type": "string",
 						"nullable": true
 					},
@@ -2729,53 +2945,80 @@
 						"type": "string",
 						"nullable": true
 					},
-					"cssClass": {
+					"borderColor": {
 						"type": "string",
 						"nullable": true
 					},
-					"veteranUserThresholdMillis": {
+					"backgroundColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"displaySrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"displayLabel": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"name": {
+						"type": "string",
+						"nullable": true
+					},
+					"uses": {
 						"type": "number",
 						"format": "double",
 						"nullable": true
 					},
-					"isAwaitingReprocess": {
-						"type": "boolean"
+					"threshold": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
 					},
-					"isAwaitingDeletion": {
-						"type": "boolean"
+					"type": {
+						"type": "number",
+						"format": "double"
 					},
-					"replacesBadgeId": {
+					"urlId": {
 						"type": "string",
 						"nullable": true
+					},
+					"enabled": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"createdByUserId": {
+						"type": "string",
+						"nullable": true
+					},
+					"tenantId": {
+						"type": "string"
+					},
+					"_id": {
+						"type": "string"
 					}
 				},
 				"required": [
-					"_id",
-					"tenantId",
-					"createdByUserId",
-					"createdAt",
-					"enabled",
-					"type",
-					"threshold",
-					"uses",
-					"name",
-					"description",
 					"displayLabel",
-					"displaySrc",
-					"backgroundColor",
-					"borderColor",
-					"textColor",
-					"isAwaitingReprocess",
-					"isAwaitingDeletion"
+					"type",
+					"tenantId",
+					"_id"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetTenantManualBadgesResponse": {
 				"properties": {
 					"badges": {
 						"items": {
-							"$ref": "#/components/schemas/TenantBadge"
+							"$ref": "#/components/schemas/ModerationTenantBadge"
 						},
 						"type": "array"
 					},
@@ -2789,51 +3032,18 @@
 				],
 				"type": "object"
 			},
-			"UserBadge": {
+			"ModerationUserBadge": {
 				"properties": {
-					"_id": {
-						"type": "string"
-					},
-					"userId": {
-						"type": "string"
-					},
-					"badgeId": {
-						"type": "string"
-					},
-					"fromTenantId": {
-						"type": "string"
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"type": {
+					"order": {
 						"type": "integer",
-						"format": "int32"
-					},
-					"threshold": {
-						"type": "integer",
-						"format": "int64"
-					},
-					"description": {
-						"type": "string"
-					},
-					"displayLabel": {
-						"type": "string"
-					},
-					"displaySrc": {
-						"type": "string",
+						"format": "int32",
 						"nullable": true
 					},
-					"backgroundColor": {
-						"type": "string",
+					"displayedOnComments": {
+						"type": "boolean",
 						"nullable": true
 					},
-					"borderColor": {
-						"type": "string",
-						"nullable": true
-					},
-					"textColor": {
+					"urlId": {
 						"type": "string",
 						"nullable": true
 					},
@@ -2841,48 +3051,81 @@
 						"type": "string",
 						"nullable": true
 					},
+					"textColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"borderColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"backgroundColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"displaySrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"displayLabel": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
 					"veteranUserThresholdMillis": {
 						"type": "integer",
-						"format": "int64"
+						"format": "int64",
+						"nullable": true
 					},
-					"displayedOnComments": {
-						"type": "boolean"
+					"threshold": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
 					},
 					"receivedAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
-					"order": {
+					"createdAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"type": {
 						"type": "integer",
 						"format": "int32"
 					},
-					"urlId": {
-						"type": "string",
-						"nullable": true
+					"fromTenantId": {
+						"type": "string"
+					},
+					"badgeId": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"_id": {
+						"type": "string"
 					}
 				},
 				"required": [
-					"_id",
-					"userId",
-					"badgeId",
-					"fromTenantId",
-					"createdAt",
-					"type",
-					"threshold",
-					"description",
 					"displayLabel",
-					"veteranUserThresholdMillis",
-					"displayedOnComments",
-					"receivedAt"
+					"type",
+					"fromTenantId",
+					"badgeId",
+					"userId",
+					"_id"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetUserManualBadgesResponse": {
 				"properties": {
 					"badges": {
 						"items": {
-							"$ref": "#/components/schemas/UserBadge"
+							"$ref": "#/components/schemas/ModerationUserBadge"
 						},
 						"type": "array"
 					},
@@ -3141,8 +3384,7 @@
 					"h",
 					"src"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"FeedPostMediaItem": {
 				"properties": {
@@ -3162,8 +3404,7 @@
 				"required": [
 					"sizes"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"FeedPostLink": {
 				"properties": {
@@ -3180,8 +3421,7 @@
 						"type": "string"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"Int32Map": {
 				"properties": {},
@@ -3262,8 +3502,7 @@
 					"tenantId",
 					"createdAt"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UserSessionInfo": {
 				"properties": {
@@ -3319,8 +3558,7 @@
 						"type": "string"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetPublicFeedPostsResponse": {
 				"properties": {
@@ -3346,8 +3584,7 @@
 					"status",
 					"feedPosts"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"TenantIdWS": {
 				"type": "string"
@@ -3415,8 +3652,7 @@
 					"reactType",
 					"isUndo"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ReactBodyParams": {
 				"properties": {
@@ -3424,8 +3660,7 @@
 						"type": "string"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UserReactsResponse": {
 				"properties": {
@@ -3448,8 +3683,7 @@
 					"status",
 					"reacts"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateFeedPostResponse": {
 				"properties": {
@@ -3464,8 +3698,7 @@
 					"status",
 					"feedPost"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateFeedPostParams": {
 				"properties": {
@@ -3503,8 +3736,7 @@
 						"$ref": "#/components/schemas/Record_string.string_"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UpdateFeedPostParams": {
 				"properties": {
@@ -3536,8 +3768,7 @@
 						"$ref": "#/components/schemas/Record_string.string_"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"FeedPostStats": {
 				"properties": {
@@ -3549,8 +3780,7 @@
 						"format": "int32"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"FeedPostsStatsResponse": {
 				"properties": {
@@ -3569,8 +3799,7 @@
 					"status",
 					"stats"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"EventLogEntry": {
 				"properties": {
@@ -3592,6 +3821,10 @@
 					},
 					"data": {
 						"type": "string"
+					},
+					"domain": {
+						"type": "string",
+						"nullable": true
 					}
 				},
 				"required": [
@@ -3602,8 +3835,7 @@
 					"broadcastId",
 					"data"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetEventLogResponse": {
 				"properties": {
@@ -3647,7 +3879,8 @@
 					"updated-ticket-assignment",
 					"deleted-ticket",
 					"page-react",
-					"question-result"
+					"question-result",
+					"poll-update"
 				],
 				"type": "string"
 			},
@@ -3762,8 +3995,7 @@
 					"type",
 					"optedOut"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"PubSubVote": {
 				"properties": {
@@ -3809,8 +4041,7 @@
 					"createdAt",
 					"verificationId"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"FDomain": {
 				"type": "string"
@@ -3933,6 +4164,14 @@
 						},
 						"type": "array"
 					},
+					"poll": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/CommentPoll"
+							}
+						],
+						"nullable": true
+					},
 					"flagCount": {
 						"type": "integer",
 						"format": "int32",
@@ -3994,8 +4233,7 @@
 					"approved",
 					"locale"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"PubSubComment": {
 				"allOf": [
@@ -4020,6 +4258,30 @@
 						"type": "object"
 					}
 				]
+			},
+			"CommentPollUpdate": {
+				"properties": {
+					"options": {
+						"items": {
+							"$ref": "#/components/schemas/CommentPollOption"
+						},
+						"type": "array"
+					},
+					"totalVotes": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"closesAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					}
+				},
+				"required": [
+					"options",
+					"totalVotes"
+				],
+				"type": "object"
 			},
 			"Record_string._before-string-or-null--after-string-or-null__": {
 				"properties": {},
@@ -4083,6 +4345,12 @@
 					"feedPost": {
 						"$ref": "#/components/schemas/FeedPost"
 					},
+					"commentId": {
+						"type": "string"
+					},
+					"poll": {
+						"$ref": "#/components/schemas/CommentPollUpdate"
+					},
 					"extraInfo": {
 						"properties": {
 							"commentPositions": {
@@ -4092,7 +4360,6 @@
 						"type": "object"
 					},
 					"config": {
-						"additionalProperties": false,
 						"type": "object"
 					},
 					"isClosed": {
@@ -4121,8 +4388,77 @@
 				"required": [
 					"type"
 				],
+				"type": "object"
+			},
+			"SaveCustomEmailTemplateResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"id": {
+						"type": "string",
+						"description": "Set when a template was created."
+					}
+				},
+				"required": [
+					"status"
+				],
+				"type": "object"
+			},
+			"Record_string.Record_string.string__": {
+				"properties": {},
+				"additionalProperties": {
+					"$ref": "#/components/schemas/Record_string.string_"
+				},
 				"type": "object",
-				"additionalProperties": false
+				"description": "Construct a type with a set of properties K of type T"
+			},
+			"SaveCustomEmailTemplateData": {
+				"properties": {
+					"id": {
+						"type": "string",
+						"description": "\"new\" to create."
+					},
+					"emailTemplateId": {
+						"type": "string"
+					},
+					"displayName": {
+						"type": "string"
+					},
+					"domain": {
+						"type": "string",
+						"nullable": true
+					},
+					"ejs": {
+						"type": "string"
+					},
+					"translationOverridesByLocale": {
+						"$ref": "#/components/schemas/Record_string.Record_string.string__"
+					},
+					"testData": {},
+					"verifiedRedirectUrl": {
+						"type": "string",
+						"nullable": true
+					}
+				},
+				"required": [
+					"id",
+					"emailTemplateId",
+					"displayName",
+					"ejs"
+				],
+				"type": "object"
+			},
+			"SaveCustomEmailTemplateParams": {
+				"properties": {
+					"viewTemplate": {
+						"$ref": "#/components/schemas/SaveCustomEmailTemplateData"
+					}
+				},
+				"required": [
+					"viewTemplate"
+				],
+				"type": "object"
 			},
 			"PublicAPIGetCommentTextResponse": {
 				"properties": {
@@ -4156,8 +4492,7 @@
 					"approved",
 					"commentHTML"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"PublicAPISetCommentTextResponse": {
 				"properties": {
@@ -4200,8 +4535,7 @@
 					"id",
 					"tag"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CommentUserHashTagInfo": {
 				"properties": {
@@ -4224,8 +4558,7 @@
 					"tag",
 					"url"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CommentTextUpdateRequest": {
 				"properties": {
@@ -4248,36 +4581,262 @@
 				"required": [
 					"comment"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
-			"Pick_GetCommentsResponse.Exclude_keyofGetCommentsResponse.lastGenDate-or-pageNumber__": {
-				"properties": {},
-				"additionalProperties": {},
-				"type": "object",
-				"description": "From T, pick a set of properties whose keys are in the union K"
-			},
-			"Omit_GetCommentsResponse.lastGenDate-or-pageNumber_": {
-				"$ref": "#/components/schemas/Pick_GetCommentsResponse.Exclude_keyofGetCommentsResponse.lastGenDate-or-pageNumber__",
-				"description": "Construct a type with the properties of T except for those in type K."
+			"PublicCommentWithPage": {
+				"properties": {
+					"_id": {
+						"type": "string"
+					},
+					"userId": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/UserId"
+							}
+						],
+						"nullable": true
+					},
+					"commenterName": {
+						"type": "string"
+					},
+					"commenterLink": {
+						"type": "string",
+						"nullable": true
+					},
+					"commentHTML": {
+						"type": "string"
+					},
+					"parentId": {
+						"type": "string",
+						"nullable": true
+					},
+					"date": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"votes": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"votesUp": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"votesDown": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"verified": {
+						"type": "boolean"
+					},
+					"avatarSrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"hasImages": {
+						"type": "boolean"
+					},
+					"isByAdmin": {
+						"type": "boolean"
+					},
+					"isByModerator": {
+						"type": "boolean"
+					},
+					"isPinned": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isLocked": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"displayLabel": {
+						"type": "string",
+						"nullable": true
+					},
+					"rating": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"badges": {
+						"items": {
+							"$ref": "#/components/schemas/CommentUserBadgeInfo"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"viewCount": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"isDeleted": {
+						"type": "boolean"
+					},
+					"isDeletedUser": {
+						"type": "boolean"
+					},
+					"isSpam": {
+						"type": "boolean"
+					},
+					"anonUserId": {
+						"type": "string",
+						"nullable": true
+					},
+					"feedbackIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"poll": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/CommentPoll"
+							}
+						],
+						"nullable": true
+					},
+					"requiresVerification": {
+						"type": "boolean"
+					},
+					"editKey": {
+						"type": "string"
+					},
+					"approved": {
+						"type": "boolean"
+					},
+					"tenantId": {
+						"type": "string"
+					},
+					"urlId": {
+						"type": "string"
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
+					},
+					"pageTitle": {
+						"type": "string",
+						"nullable": true
+					},
+					"isBlocked": {
+						"type": "boolean"
+					},
+					"isFlagged": {
+						"type": "boolean"
+					},
+					"isVotedUp": {
+						"type": "boolean"
+					},
+					"isVotedDown": {
+						"type": "boolean"
+					},
+					"myVoteId": {
+						"type": "string"
+					},
+					"myPollVotes": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array",
+						"description": "Ids of the options the current viewer voted for on this comment's poll. Only set when polls are enabled and they have voted."
+					},
+					"isUnread": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"_id",
+					"commenterName",
+					"commentHTML",
+					"date",
+					"verified"
+				],
+				"type": "object"
 			},
 			"GetCommentsForUserResponse": {
-				"allOf": [
-					{
-						"$ref": "#/components/schemas/Omit_GetCommentsResponse.lastGenDate-or-pageNumber_"
+				"properties": {
+					"status": {
+						"type": "string"
 					},
-					{
-						"properties": {
-							"moderatingTenantIds": {
-								"items": {
-									"type": "string"
-								},
-								"type": "array"
-							}
+					"code": {
+						"type": "string"
+					},
+					"reason": {
+						"type": "string"
+					},
+					"comments": {
+						"items": {
+							"$ref": "#/components/schemas/PublicCommentWithPage"
 						},
-						"type": "object"
+						"type": "array"
+					},
+					"user": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/UserSessionInfo"
+							}
+						],
+						"nullable": true
+					},
+					"includesPastPages": {
+						"type": "boolean"
+					},
+					"isDemo": {
+						"type": "boolean",
+						"enum": [
+							true
+						],
+						"nullable": false
+					},
+					"customConfig": {
+						"$ref": "#/components/schemas/CustomConfigParameters"
+					},
+					"commentCount": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"isWhiteLabeled": {
+						"type": "boolean"
+					},
+					"isSiteAdmin": {
+						"type": "boolean"
+					},
+					"isProd": {
+						"type": "boolean",
+						"enum": [
+							false
+						],
+						"nullable": false
+					},
+					"isCrawler": {
+						"type": "boolean",
+						"enum": [
+							true
+						],
+						"nullable": false
+					},
+					"hasMore": {
+						"type": "boolean"
+					},
+					"moderatingTenantIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
 					}
-				]
+				},
+				"required": [
+					"status",
+					"comments"
+				],
+				"type": "object"
 			},
 			"PublicComment": {
 				"allOf": [
@@ -4285,6 +4844,13 @@
 						"properties": {
 							"isUnread": {
 								"type": "boolean"
+							},
+							"myPollVotes": {
+								"items": {
+									"type": "string"
+								},
+								"type": "array",
+								"description": "Ids of the options the current viewer voted for on this comment's poll. Only set when polls are enabled and they have voted."
 							},
 							"myVoteId": {
 								"type": "string"
@@ -4440,6 +5006,14 @@
 						},
 						"type": "array"
 					},
+					"poll": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/CommentPoll"
+							}
+						],
+						"nullable": true
+					},
 					"requiresVerification": {
 						"type": "boolean"
 					},
@@ -4457,8 +5031,7 @@
 					"date",
 					"verified"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"Record_string.any_": {
 				"properties": {},
@@ -4578,8 +5151,7 @@
 					"user",
 					"pageNumber"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetCommentsResponseWithPresence_PublicComment_": {
 				"allOf": [
@@ -4616,8 +5188,7 @@
 					"comment",
 					"user"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"SaveCommentsResponseWithPresence": {
 				"allOf": [
@@ -4634,7 +5205,7 @@
 					}
 				]
 			},
-			"Record_string.string-or-number_": {
+			"Record_string.string-or-number-or-number-Array_": {
 				"properties": {},
 				"additionalProperties": {
 					"anyOf": [
@@ -4644,11 +5215,49 @@
 						{
 							"type": "number",
 							"format": "double"
+						},
+						{
+							"items": {
+								"type": "number",
+								"format": "double"
+							},
+							"type": "array"
 						}
 					]
 				},
 				"type": "object",
 				"description": "Construct a type with a set of properties K of type T"
+			},
+			"CommentPollInput": {
+				"properties": {
+					"question": {
+						"type": "string"
+					},
+					"options": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"closesAt": {
+						"type": "string",
+						"nullable": true
+					},
+					"privacy": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"requireVoteToSeeResults": {
+						"type": "boolean",
+						"nullable": true
+					}
+				},
+				"required": [
+					"question",
+					"options"
+				],
+				"type": "object"
 			},
 			"CommentData": {
 				"properties": {
@@ -4718,7 +5327,6 @@
 						"type": "string"
 					},
 					"meta": {
-						"additionalProperties": false,
 						"type": "object"
 					},
 					"moderationGroupIds": {
@@ -4745,7 +5353,10 @@
 						"type": "array"
 					},
 					"questionValues": {
-						"$ref": "#/components/schemas/Record_string.string-or-number_"
+						"$ref": "#/components/schemas/Record_string.string-or-number-or-number-Array_"
+					},
+					"poll": {
+						"$ref": "#/components/schemas/CommentPollInput"
 					},
 					"tos": {
 						"type": "boolean"
@@ -4760,8 +5371,7 @@
 					"url",
 					"urlId"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"DeletedCommentResultComment": {
 				"properties": {
@@ -4783,8 +5393,7 @@
 					"commentHTML",
 					"commenterName"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"PublicAPIDeleteCommentResponse": {
 				"properties": {
@@ -4847,8 +5456,7 @@
 					"voteDir",
 					"url"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetCommentVoteUserNamesSuccessResponse": {
 				"properties": {
@@ -4870,8 +5478,77 @@
 					"voteUserNames",
 					"hasMore"
 				],
+				"type": "object"
+			},
+			"CommentTranslationPublic": {
+				"properties": {
+					"commentHTML": {
+						"type": "string"
+					},
+					"sourceLanguage": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"commentHTML",
+					"sourceLanguage"
+				],
+				"type": "object"
+			},
+			"Record_string.CommentTranslationPublic-or-null_": {
+				"properties": {},
+				"additionalProperties": {
+					"allOf": [
+						{
+							"$ref": "#/components/schemas/CommentTranslationPublic"
+						}
+					],
+					"nullable": true
+				},
 				"type": "object",
-				"additionalProperties": false
+				"description": "Construct a type with a set of properties K of type T"
+			},
+			"CommentTranslationsResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"locale": {
+						"type": "string"
+					},
+					"translations": {
+						"$ref": "#/components/schemas/Record_string.CommentTranslationPublic-or-null_",
+						"description": "null means the comment is already in the target language or cannot be translated."
+					},
+					"failed": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array",
+						"description": "Comment ids that failed transiently and may be retried."
+					}
+				},
+				"required": [
+					"status",
+					"locale",
+					"translations",
+					"failed"
+				],
+				"type": "object"
+			},
+			"CommentTranslationsRequest": {
+				"properties": {
+					"commentIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"commentIds"
+				],
+				"type": "object"
 			},
 			"ChangeCommentPinStatusResponse": {
 				"properties": {
@@ -4901,8 +5578,7 @@
 					"status",
 					"commentStatuses"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"PublicBlockFromCommentParams": {
 				"properties": {
@@ -4918,8 +5594,7 @@
 				"required": [
 					"commentIds"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UnblockSuccess": {
 				"properties": {
@@ -4934,8 +5609,7 @@
 					"status",
 					"commentStatuses"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIUserSubscription": {
 				"properties": {
@@ -5098,81 +5772,86 @@
 						"type": "string"
 					},
 					"websiteUrl": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"email": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"signUpDate": {
 						"type": "integer",
 						"format": "int64"
 					},
 					"createdFromUrlId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"loginCount": {
 						"type": "integer",
 						"format": "int32"
 					},
 					"avatarSrc": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"optedInNotifications": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"optedInSubscriptionNotifications": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"displayLabel": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"displayName": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"isAccountOwner": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isAdminAdmin": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isCommentModeratorAdmin": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isProfileActivityPrivate": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isProfileCommentsPrivate": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isProfileDMDisabled": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"hasBlockedUsers": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"groupIds": {
 						"items": {
 							"type": "string"
 						},
-						"type": "array"
+						"type": "array",
+						"nullable": true
 					}
 				},
 				"required": [
 					"id",
-					"username",
-					"websiteUrl",
-					"email",
-					"signUpDate",
-					"createdFromUrlId",
-					"loginCount",
-					"avatarSrc",
-					"optedInNotifications",
-					"optedInSubscriptionNotifications",
-					"displayLabel",
-					"displayName"
+					"username"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetSSOUserByIdAPIResponse": {
 				"properties": {
@@ -5468,7 +6147,8 @@
 						"format": "date-time"
 					},
 					"title": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"url": {
 						"type": "string"
@@ -5484,7 +6164,6 @@
 					"rootCommentCount",
 					"commentCount",
 					"createdAt",
-					"title",
 					"urlId",
 					"id"
 				],
@@ -5523,6 +6202,61 @@
 					},
 					"page": {
 						"$ref": "#/components/schemas/APIPage"
+					},
+					"status": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"status"
+				],
+				"type": "object"
+			},
+			"GetPageLikesAPIResponse": {
+				"properties": {
+					"reason": {
+						"type": "string"
+					},
+					"code": {
+						"type": "string"
+					},
+					"users": {
+						"items": {
+							"$ref": "#/components/schemas/PageReactUser"
+						},
+						"type": "array",
+						"description": "Most recent first. Present when includeUserInfo is passed. Capped at 100 reacts."
+					},
+					"likeCount": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"status": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"status"
+				],
+				"type": "object"
+			},
+			"GetPageReactsAPIResponse": {
+				"properties": {
+					"reason": {
+						"type": "string"
+					},
+					"code": {
+						"type": "string"
+					},
+					"users": {
+						"items": {
+							"$ref": "#/components/schemas/PageCustomReactUser"
+						},
+						"type": "array",
+						"description": "One entry per react, most recent first. Present when includeUserInfo is passed. Capped at 100 reacts."
+					},
+					"counts": {
+						"$ref": "#/components/schemas/Record_string.number_"
 					},
 					"status": {
 						"type": "string"
@@ -5583,6 +6317,69 @@
 					"title",
 					"url",
 					"urlId"
+				],
+				"type": "object"
+			},
+			"QueuePageMigrationJobAPIResponse": {
+				"properties": {
+					"reason": {
+						"type": "string"
+					},
+					"code": {
+						"type": "string"
+					},
+					"batchJobId": {
+						"type": "string",
+						"description": "Poll GET /api/v1/batch-jobs/{batchJobId} for progress and the result."
+					},
+					"status": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"status"
+				],
+				"type": "object"
+			},
+			"PageMigrationType": {
+				"type": "string",
+				"enum": [
+					"urlId",
+					"domain"
+				],
+				"description": "\"urlId\" renames exact urlId matches only. \"domain\" find/replaces the value inside every urlId and url."
+			},
+			"PageMigration": {
+				"properties": {
+					"from": {
+						"type": "string"
+					},
+					"to": {
+						"type": "string"
+					},
+					"type": {
+						"$ref": "#/components/schemas/PageMigrationType"
+					}
+				},
+				"required": [
+					"from",
+					"to",
+					"type"
+				],
+				"type": "object"
+			},
+			"MigrateAPIPagesData": {
+				"properties": {
+					"migrations": {
+						"items": {
+							"$ref": "#/components/schemas/PageMigration"
+						},
+						"type": "array",
+						"description": "Run in the order given, so a -> b then b -> c works. At most 100."
+					}
+				},
+				"required": [
+					"migrations"
 				],
 				"type": "object"
 			},
@@ -5650,6 +6447,321 @@
 				],
 				"type": "object"
 			},
+			"WebhookEventName": {
+				"type": "string",
+				"enum": [
+					"comment-created",
+					"comment-updated",
+					"comment-deleted"
+				]
+			},
+			"WebhookHTTPMethod": {
+				"type": "string",
+				"enum": [
+					"PUT",
+					"DELETE",
+					"POST"
+				]
+			},
+			"WebhookSource": {
+				"type": "string",
+				"enum": [
+					"dashboard",
+					"api"
+				]
+			},
+			"PublicWebhook": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"url": {
+						"type": "string"
+					},
+					"event": {
+						"$ref": "#/components/schemas/WebhookEventName"
+					},
+					"domain": {
+						"type": "string"
+					},
+					"method": {
+						"$ref": "#/components/schemas/WebhookHTTPMethod"
+					},
+					"source": {
+						"$ref": "#/components/schemas/WebhookSource"
+					},
+					"enabled": {
+						"type": "boolean"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"lastSuccessAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"lastFailureAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"failingSince": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"disabledAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"disabledReason": {
+						"type": "string",
+						"enum": [
+							"auto",
+							"manual"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"url",
+					"event",
+					"domain",
+					"method",
+					"source",
+					"enabled",
+					"createdAt"
+				],
+				"type": "object"
+			},
+			"GetWebhooksResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"webhooks": {
+						"items": {
+							"$ref": "#/components/schemas/PublicWebhook"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"status",
+					"webhooks"
+				],
+				"type": "object"
+			},
+			"WebhookComment": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"urlId": {
+						"type": "string"
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
+					},
+					"userId": {
+						"type": "string",
+						"nullable": true
+					},
+					"commenterEmail": {
+						"type": "string",
+						"nullable": true
+					},
+					"commenterName": {
+						"type": "string"
+					},
+					"comment": {
+						"type": "string"
+					},
+					"commentHTML": {
+						"type": "string"
+					},
+					"externalId": {
+						"type": "string",
+						"nullable": true
+					},
+					"parentId": {
+						"type": "string",
+						"nullable": true
+					},
+					"date": {
+						"type": "string"
+					},
+					"votes": {
+						"type": "number",
+						"format": "double"
+					},
+					"votesUp": {
+						"type": "number",
+						"format": "double"
+					},
+					"votesDown": {
+						"type": "number",
+						"format": "double"
+					},
+					"verified": {
+						"type": "boolean"
+					},
+					"verifiedDate": {
+						"type": "string",
+						"nullable": true
+					},
+					"reviewed": {
+						"type": "boolean"
+					},
+					"avatarSrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"isSpam": {
+						"type": "boolean"
+					},
+					"aiDeterminedSpam": {
+						"type": "boolean"
+					},
+					"hasImages": {
+						"type": "boolean"
+					},
+					"pageNumber": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"pageNumberOF": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"pageNumberNF": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"approved": {
+						"type": "boolean"
+					},
+					"locale": {
+						"type": "string",
+						"nullable": true
+					},
+					"mentions": {
+						"items": {
+							"$ref": "#/components/schemas/CommentUserMentionInfo"
+						},
+						"type": "array"
+					},
+					"domain": {
+						"type": "string",
+						"nullable": true
+					},
+					"moderationGroupIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"badges": {
+						"items": {
+							"$ref": "#/components/schemas/CommentUserBadgeInfo"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"urlId",
+					"url",
+					"userId",
+					"commenterEmail",
+					"commenterName",
+					"comment",
+					"commentHTML",
+					"externalId",
+					"parentId",
+					"date",
+					"votes",
+					"votesUp",
+					"votesDown",
+					"verified",
+					"verifiedDate",
+					"reviewed",
+					"avatarSrc",
+					"isSpam",
+					"aiDeterminedSpam",
+					"hasImages",
+					"pageNumber",
+					"pageNumberOF",
+					"pageNumberNF",
+					"approved",
+					"locale",
+					"mentions",
+					"domain",
+					"moderationGroupIds",
+					"badges"
+				],
+				"type": "object"
+			},
+			"GetWebhookSamplePayloadsResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"payloads": {
+						"items": {
+							"$ref": "#/components/schemas/WebhookComment"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"status",
+					"payloads"
+				],
+				"type": "object"
+			},
+			"CreateWebhookResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"webhook": {
+						"$ref": "#/components/schemas/PublicWebhook"
+					}
+				},
+				"required": [
+					"status",
+					"webhook"
+				],
+				"type": "object"
+			},
+			"CreateWebhookParams": {
+				"properties": {
+					"url": {
+						"type": "string",
+						"description": "Where events are delivered. Must be http(s)."
+					},
+					"event": {
+						"$ref": "#/components/schemas/WebhookEventName"
+					},
+					"domain": {
+						"type": "string",
+						"description": "A domain from your account configuration, or '*' (the default) for every domain."
+					},
+					"method": {
+						"$ref": "#/components/schemas/WebhookHTTPMethod",
+						"description": "Defaults to POST."
+					}
+				},
+				"required": [
+					"url",
+					"event"
+				],
+				"type": "object"
+			},
 			"PublicVote": {
 				"properties": {
 					"id": {
@@ -5680,8 +6792,7 @@
 					"direction",
 					"createdAt"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetVotesResponse": {
 				"properties": {
@@ -5713,8 +6824,7 @@
 					"appliedAnonymousVotes",
 					"pendingVotes"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetVotesForUserResponse": {
 				"properties": {
@@ -5746,33 +6856,11 @@
 					"appliedAnonymousVotes",
 					"pendingVotes"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
-			"DigestEmailFrequency": {
-				"enum": [
-					-1,
-					0,
-					1,
-					2
-				],
-				"type": "integer"
-			},
-			"ImportedAgentApprovalNotificationFrequency": {
-				"enum": [
-					-1,
-					0,
-					1,
-					2
-				],
-				"type": "integer"
-			},
-			"AgentApprovalNotificationFrequency": {
-				"$ref": "#/components/schemas/ImportedAgentApprovalNotificationFrequency"
-			},
-			"User": {
+			"APIUser": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"tenantId": {
@@ -5783,7 +6871,8 @@
 						"type": "string"
 					},
 					"displayName": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"websiteUrl": {
 						"type": "string",
@@ -5793,18 +6882,10 @@
 						"type": "string",
 						"nullable": true
 					},
-					"pendingEmail": {
-						"type": "string"
-					},
-					"backupEmail": {
-						"type": "string"
-					},
-					"pendingBackupEmail": {
-						"type": "string"
-					},
 					"signUpDate": {
 						"type": "integer",
-						"format": "int64"
+						"format": "int64",
+						"nullable": true
 					},
 					"createdFromUrlId": {
 						"type": "string",
@@ -5814,182 +6895,33 @@
 						"type": "string",
 						"nullable": true
 					},
-					"createdFromIpHashed": {
-						"type": "string"
-					},
-					"verified": {
-						"type": "boolean"
-					},
-					"loginId": {
-						"type": "string"
-					},
-					"loginIdDate": {
-						"type": "integer",
-						"format": "int64"
-					},
-					"loginCount": {
-						"type": "integer",
-						"format": "int32"
-					},
-					"optedInNotifications": {
-						"type": "boolean"
-					},
-					"optedInTenantNotifications": {
-						"type": "boolean"
-					},
-					"hideAccountCode": {
-						"type": "boolean"
-					},
 					"avatarSrc": {
 						"type": "string",
 						"nullable": true
 					},
-					"isFastCommentsHelpRequestAdmin": {
-						"type": "boolean"
-					},
-					"isHelpRequestAdmin": {
-						"type": "boolean"
-					},
-					"isAccountOwner": {
-						"type": "boolean"
-					},
-					"isAdminAdmin": {
-						"type": "boolean"
-					},
-					"isBillingAdmin": {
-						"type": "boolean"
-					},
-					"isAnalyticsAdmin": {
-						"type": "boolean"
-					},
-					"isCustomizationAdmin": {
-						"type": "boolean"
-					},
-					"isManageDataAdmin": {
-						"type": "boolean"
-					},
-					"isCommentModeratorAdmin": {
-						"type": "boolean"
-					},
-					"isAPIAdmin": {
-						"type": "boolean"
-					},
-					"isSiteAdmin": {
-						"type": "boolean"
-					},
-					"moderatorIds": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array"
-					},
-					"isImpersonator": {
-						"type": "boolean"
-					},
-					"isCouponManager": {
-						"type": "boolean"
-					},
 					"locale": {
-						"type": "string"
-					},
-					"digestEmailFrequency": {
-						"$ref": "#/components/schemas/DigestEmailFrequency"
-					},
-					"notificationFrequency": {
-						"type": "number",
-						"format": "double"
-					},
-					"adminNotificationFrequency": {
-						"type": "number",
-						"format": "double"
-					},
-					"agentApprovalNotificationFrequency": {
-						"$ref": "#/components/schemas/AgentApprovalNotificationFrequency"
-					},
-					"lastTenantNotificationSentDate": {
 						"type": "string",
-						"format": "date-time"
-					},
-					"lastReplyNotificationSentDate": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"ignoredAddToMySiteMessages": {
-						"type": "boolean"
-					},
-					"lastLoginDate": {
-						"type": "string",
-						"format": "date-time"
+						"nullable": true
 					},
 					"displayLabel": {
-						"type": "string"
-					},
-					"isProfileActivityPrivate": {
-						"type": "boolean"
-					},
-					"isProfileCommentsPrivate": {
-						"type": "boolean"
-					},
-					"isProfileDMDisabled": {
-						"type": "boolean"
-					},
-					"profileCommentApprovalMode": {
-						"type": "number",
-						"format": "double"
+						"type": "string",
+						"nullable": true
 					},
 					"karma": {
-						"type": "number",
-						"format": "double"
-					},
-					"passwordHash": {
-						"type": "string"
-					},
-					"averageTicketAckTimeMS": {
 						"type": "number",
 						"format": "double",
 						"nullable": true
 					},
 					"hasBlockedUsers": {
-						"type": "boolean"
-					},
-					"bio": {
-						"type": "string"
-					},
-					"headerBackgroundSrc": {
-						"type": "string"
-					},
-					"countryCode": {
-						"type": "string"
-					},
-					"countryFlag": {
-						"type": "string"
-					},
-					"socialLinks": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array"
-					},
-					"hasTwoFactor": {
-						"type": "boolean"
-					},
-					"isEmailSuppressed": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
-					"username",
-					"email",
-					"signUpDate",
-					"createdFromTenantId",
-					"createdFromIpHashed",
-					"verified",
-					"loginId",
-					"loginIdDate"
+					"id",
+					"username"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetUserResponse": {
 				"properties": {
@@ -5997,15 +6929,99 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"user": {
-						"$ref": "#/components/schemas/User"
+						"$ref": "#/components/schemas/APIUser"
 					}
 				},
 				"required": [
 					"status",
 					"user"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
+			},
+			"APIUserBadge": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"badgeId": {
+						"type": "string"
+					},
+					"fromTenantId": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"receivedAt": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"type": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"threshold": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"displayLabel": {
+						"type": "string",
+						"nullable": true
+					},
+					"displaySrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"backgroundColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"borderColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"textColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"cssClass": {
+						"type": "string",
+						"nullable": true
+					},
+					"veteranUserThresholdMillis": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"displayedOnComments": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"order": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					}
+				},
+				"required": [
+					"id",
+					"userId",
+					"badgeId",
+					"fromTenantId",
+					"type"
+				],
+				"type": "object"
 			},
 			"APIGetUserBadgeResponse": {
 				"properties": {
@@ -6013,15 +7029,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"userBadge": {
-						"$ref": "#/components/schemas/UserBadge"
+						"$ref": "#/components/schemas/APIUserBadge"
 					}
 				},
 				"required": [
 					"status",
 					"userBadge"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIGetUserBadgesResponse": {
 				"properties": {
@@ -6030,7 +7045,7 @@
 					},
 					"userBadges": {
 						"items": {
-							"$ref": "#/components/schemas/UserBadge"
+							"$ref": "#/components/schemas/APIUserBadge"
 						},
 						"type": "array"
 					}
@@ -6039,8 +7054,7 @@
 					"status",
 					"userBadges"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APICreateUserBadgeResponse": {
 				"properties": {
@@ -6048,7 +7062,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"userBadge": {
-						"$ref": "#/components/schemas/UserBadge"
+						"$ref": "#/components/schemas/APIUserBadge"
 					},
 					"notes": {
 						"items": {
@@ -6061,8 +7075,7 @@
 					"status",
 					"userBadge"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateUserBadgeParams": {
 				"properties": {
@@ -6080,8 +7093,7 @@
 					"userId",
 					"badgeId"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIEmptySuccessResponse": {
 				"properties": {
@@ -6092,8 +7104,7 @@
 				"required": [
 					"status"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UpdateUserBadgeParams": {
 				"properties": {
@@ -6101,12 +7112,11 @@
 						"type": "boolean"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
-			"UserBadgeProgress": {
+			"APIUserBadgeProgress": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"tenantId": {
@@ -6116,38 +7126,39 @@
 						"type": "string"
 					},
 					"firstCommentId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"firstCommentDate": {
-						"type": "string",
-						"format": "date-time"
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
 					},
 					"autoTrustFactor": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"manualTrustFactor": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"progress": {
-						"$ref": "#/components/schemas/Record_string.number_"
-					},
-					"tosAcceptedAt": {
-						"type": "string",
-						"format": "date-time"
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Record_string.number_"
+							}
+						],
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"tenantId",
-					"userId",
-					"firstCommentId",
-					"firstCommentDate",
-					"progress"
+					"userId"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIGetUserBadgeProgressResponse": {
 				"properties": {
@@ -6155,15 +7166,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"userBadgeProgress": {
-						"$ref": "#/components/schemas/UserBadgeProgress"
+						"$ref": "#/components/schemas/APIUserBadgeProgress"
 					}
 				},
 				"required": [
 					"status",
 					"userBadgeProgress"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIGetUserBadgeProgressListResponse": {
 				"properties": {
@@ -6172,7 +7182,7 @@
 					},
 					"userBadgeProgresses": {
 						"items": {
-							"$ref": "#/components/schemas/UserBadgeProgress"
+							"$ref": "#/components/schemas/APIUserBadgeProgress"
 						},
 						"type": "array"
 					}
@@ -6181,8 +7191,7 @@
 					"status",
 					"userBadgeProgresses"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APITicket": {
 				"properties": {
@@ -6230,8 +7239,7 @@
 					"state",
 					"fileCount"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetTicketsResponse": {
 				"properties": {
@@ -6249,8 +7257,7 @@
 					"status",
 					"tickets"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateTicketResponse": {
 				"properties": {
@@ -6265,8 +7272,7 @@
 					"status",
 					"ticket"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateTicketBody": {
 				"properties": {
@@ -6277,8 +7283,7 @@
 				"required": [
 					"subject"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APITicketFile": {
 				"properties": {
@@ -6325,8 +7330,7 @@
 					"url",
 					"expiresAt"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APITicketDetail": {
 				"properties": {
@@ -6393,8 +7397,7 @@
 					"fileCount",
 					"files"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetTicketResponse": {
 				"properties": {
@@ -6417,8 +7420,7 @@
 					"ticket",
 					"availableStates"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ChangeTicketStateResponse": {
 				"properties": {
@@ -6433,8 +7435,7 @@
 					"status",
 					"ticket"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ChangeTicketStateBody": {
 				"properties": {
@@ -6446,13 +7447,13 @@
 				"required": [
 					"state"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ImportedSiteType": {
 				"enum": [
 					0,
-					1
+					1,
+					2
 				],
 				"type": "integer"
 			},
@@ -6520,8 +7521,7 @@
 					"domain",
 					"createdAt"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"BillingInfo": {
 				"properties": {
@@ -6551,6 +7551,11 @@
 					"email": {
 						"type": "string",
 						"description": "Email for invoices."
+					},
+					"vatId": {
+						"type": "string",
+						"nullable": true,
+						"description": "VAT / Tax ID for invoices. Only persisted once Stripe has accepted it."
 					}
 				},
 				"required": [
@@ -6561,8 +7566,7 @@
 					"zip",
 					"country"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APITenant": {
 				"properties": {
@@ -6649,6 +7653,9 @@
 					"hasAuditing": {
 						"type": "boolean"
 					},
+					"hasDebranding": {
+						"type": "boolean"
+					},
 					"flexLastBilledAmount": {
 						"type": "number",
 						"format": "double"
@@ -6674,8 +7681,7 @@
 					"enableProfanityFilter",
 					"enableSpamFilter"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetTenantResponse": {
 				"properties": {
@@ -6690,8 +7696,7 @@
 					"status",
 					"tenant"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetTenantsResponse": {
 				"properties": {
@@ -6709,8 +7714,7 @@
 					"status",
 					"tenants"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateTenantResponse": {
 				"properties": {
@@ -6725,8 +7729,7 @@
 					"status",
 					"tenant"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateTenantBody": {
 				"properties": {
@@ -6758,9 +7761,6 @@
 					},
 					"billingHandledExternally": {
 						"type": "boolean"
-					},
-					"createdBy": {
-						"type": "string"
 					},
 					"isSetup": {
 						"type": "boolean"
@@ -6811,8 +7811,7 @@
 					"name",
 					"domainConfiguration"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UpdateTenantBody": {
 				"properties": {
@@ -6838,9 +7837,6 @@
 					},
 					"billingHandledExternally": {
 						"type": "boolean"
-					},
-					"createdBy": {
-						"type": "string"
 					},
 					"isSetup": {
 						"type": "boolean"
@@ -6896,8 +7892,154 @@
 						"type": "string"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
+			},
+			"DigestEmailFrequency": {
+				"enum": [
+					-1,
+					0,
+					1,
+					2
+				],
+				"type": "integer"
+			},
+			"APITenantUser": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"tenantId": {
+						"type": "string",
+						"nullable": true
+					},
+					"username": {
+						"type": "string"
+					},
+					"displayName": {
+						"type": "string",
+						"nullable": true
+					},
+					"websiteUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"email": {
+						"type": "string",
+						"nullable": true
+					},
+					"signUpDate": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"createdFromUrlId": {
+						"type": "string",
+						"nullable": true
+					},
+					"createdFromTenantId": {
+						"type": "string",
+						"nullable": true
+					},
+					"avatarSrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"locale": {
+						"type": "string",
+						"nullable": true
+					},
+					"displayLabel": {
+						"type": "string",
+						"nullable": true
+					},
+					"karma": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"verified": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"loginCount": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"optedInNotifications": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"optedInTenantNotifications": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"hideAccountCode": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isHelpRequestAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isAccountOwner": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isAdminAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isBillingAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isAnalyticsAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isCustomizationAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isManageDataAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isCommentModeratorAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isAPIAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"moderatorIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"digestEmailFrequency": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/DigestEmailFrequency"
+							}
+						],
+						"nullable": true
+					},
+					"lastLoginDate": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					}
+				},
+				"required": [
+					"id",
+					"username"
+				],
+				"type": "object"
 			},
 			"GetTenantUserResponse": {
 				"properties": {
@@ -6905,15 +8047,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"tenantUser": {
-						"$ref": "#/components/schemas/User"
+						"$ref": "#/components/schemas/APITenantUser"
 					}
 				},
 				"required": [
 					"status",
 					"tenantUser"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetTenantUsersResponse": {
 				"properties": {
@@ -6922,7 +8063,7 @@
 					},
 					"tenantUsers": {
 						"items": {
-							"$ref": "#/components/schemas/User"
+							"$ref": "#/components/schemas/APITenantUser"
 						},
 						"type": "array"
 					}
@@ -6931,8 +8072,7 @@
 					"status",
 					"tenantUsers"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateTenantUserResponse": {
 				"properties": {
@@ -6940,15 +8080,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"tenantUser": {
-						"$ref": "#/components/schemas/User"
+						"$ref": "#/components/schemas/APITenantUser"
 					}
 				},
 				"required": [
 					"status",
 					"tenantUser"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateTenantUserBody": {
 				"properties": {
@@ -7035,8 +8174,7 @@
 					"username",
 					"email"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ReplaceTenantUserBody": {
 				"properties": {
@@ -7137,8 +8275,7 @@
 					"username",
 					"email"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UpdateTenantUserBody": {
 				"properties": {
@@ -7221,25 +8358,17 @@
 						"type": "string"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
-			"TenantPackage": {
+			"APITenantPackage": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"name": {
 						"type": "string"
 					},
 					"tenantId": {
-						"type": "string"
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"templateId": {
 						"type": "string"
 					},
 					"monthlyCostUSD": {
@@ -7252,246 +8381,156 @@
 						"format": "double",
 						"nullable": true
 					},
-					"monthlyStripePlanId": {
-						"type": "string",
-						"nullable": true
-					},
-					"yearlyStripePlanId": {
-						"type": "string",
-						"nullable": true
-					},
 					"maxMonthlyPageLoads": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxMonthlyAPICredits": {
 						"type": "number",
-						"format": "double"
-					},
-					"maxMonthlySmallWidgetsCredits": {
-						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxMonthlyComments": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxConcurrentUsers": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxTenantUsers": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxSSOUsers": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxModerators": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxDomains": {
 						"type": "number",
-						"format": "double"
-					},
-					"maxWhiteLabeledTenants": {
-						"type": "number",
-						"format": "double"
-					},
-					"maxMonthlyEventLogRequests": {
-						"type": "number",
-						"format": "double"
-					},
-					"maxCustomCollectionSize": {
-						"type": "number",
-						"format": "double"
-					},
-					"hasWhiteLabeling": {
-						"type": "boolean"
+						"format": "double",
+						"nullable": true
 					},
 					"hasDebranding": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
-					"hasLLMSpamDetection": {
-						"type": "boolean"
+					"hasWhiteLabeling": {
+						"type": "boolean",
+						"nullable": true
 					},
 					"forWhoText": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"featureTaglines": {
 						"items": {
 							"type": "string"
 						},
-						"type": "array"
-					},
-					"hasAuditing": {
-						"type": "boolean"
+						"type": "array",
+						"nullable": true
 					},
 					"hasFlexPricing": {
-						"type": "boolean"
-					},
-					"enableSAML": {
-						"type": "boolean"
-					},
-					"enableCanvasLTI": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"flexPageLoadCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexPageLoadUnit": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexCommentCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexCommentUnit": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexSSOUserCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexSSOUserUnit": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexAPICreditCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexAPICreditUnit": {
 						"type": "number",
-						"format": "double"
-					},
-					"flexSmallWidgetsCreditCostCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexSmallWidgetsCreditUnit": {
-						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexModeratorCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexModeratorUnit": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexAdminCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexAdminUnit": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexDomainCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexDomainUnit": {
 						"type": "number",
-						"format": "double"
-					},
-					"flexChatGPTCostCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexChatGPTUnit": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexLLMCostCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexLLMUnit": {
-						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexMinimumCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
-					"flexManagedTenantCostCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexSSOAdminCostCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexSSOAdminUnit": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexSSOModeratorCostCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexSSOModeratorUnit": {
-						"type": "number",
-						"format": "double"
-					},
-					"isSSOBillingMonthlyActiveUsers": {
-						"type": "boolean"
-					},
-					"hasAIAgents": {
-						"type": "boolean"
-					},
-					"maxAIAgents": {
-						"type": "number",
-						"format": "double"
-					},
-					"aiAgentDailyBudgetCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"aiAgentMonthlyBudgetCents": {
-						"type": "number",
-						"format": "double"
+					"createdAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"name",
-					"tenantId",
-					"createdAt",
-					"monthlyCostUSD",
-					"yearlyCostUSD",
-					"monthlyStripePlanId",
-					"yearlyStripePlanId",
-					"maxMonthlyPageLoads",
-					"maxMonthlyAPICredits",
-					"maxMonthlySmallWidgetsCredits",
-					"maxMonthlyComments",
-					"maxConcurrentUsers",
-					"maxTenantUsers",
-					"maxSSOUsers",
-					"maxModerators",
-					"maxDomains",
-					"maxWhiteLabeledTenants",
-					"maxMonthlyEventLogRequests",
-					"maxCustomCollectionSize",
-					"hasWhiteLabeling",
-					"hasDebranding",
-					"hasLLMSpamDetection",
-					"forWhoText",
-					"featureTaglines",
-					"hasAuditing",
-					"hasFlexPricing"
+					"tenantId"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetTenantPackageResponse": {
 				"properties": {
@@ -7499,15 +8538,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"tenantPackage": {
-						"$ref": "#/components/schemas/TenantPackage"
+						"$ref": "#/components/schemas/APITenantPackage"
 					}
 				},
 				"required": [
 					"status",
 					"tenantPackage"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetTenantPackagesResponse": {
 				"properties": {
@@ -7516,7 +8554,7 @@
 					},
 					"tenantPackages": {
 						"items": {
-							"$ref": "#/components/schemas/TenantPackage"
+							"$ref": "#/components/schemas/APITenantPackage"
 						},
 						"type": "array"
 					}
@@ -7525,8 +8563,7 @@
 					"status",
 					"tenantPackages"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateTenantPackageResponse": {
 				"properties": {
@@ -7534,15 +8571,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"tenantPackage": {
-						"$ref": "#/components/schemas/TenantPackage"
+						"$ref": "#/components/schemas/APITenantPackage"
 					}
 				},
 				"required": [
 					"status",
 					"tenantPackage"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateTenantPackageBody": {
 				"properties": {
@@ -7754,8 +8790,7 @@
 					"featureTaglines",
 					"hasFlexPricing"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"ReplaceTenantPackageBody": {
 				"properties": {
@@ -7899,8 +8934,7 @@
 					"featureTaglines",
 					"hasFlexPricing"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UpdateTenantPackageBody": {
 				"properties": {
@@ -8030,8 +9064,7 @@
 						"format": "double"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APITenantDailyUsage": {
 				"properties": {
@@ -8110,27 +9143,12 @@
 				},
 				"required": [
 					"id",
-					"tenantId",
 					"yearNumber",
 					"monthNumber",
 					"dayNumber",
-					"commentFetchCount",
-					"commentCreateCount",
-					"conversationCreateCount",
-					"voteCount",
-					"accountCreatedCount",
-					"userMentionSearch",
-					"hashTagSearch",
-					"gifSearchTrending",
-					"gifSearch",
-					"apiCreditsUsed",
-					"createdAt",
-					"billed",
-					"ignored",
-					"apiErrorCount"
+					"createdAt"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetTenantDailyUsagesResponse": {
 				"properties": {
@@ -8148,8 +9166,7 @@
 					"status",
 					"tenantDailyUsages"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"MetaItem": {
 				"properties": {
@@ -8167,33 +9184,47 @@
 					"name",
 					"values"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
-			"QuestionResult": {
+			"APIQuestionResult": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"tenantId": {
 						"type": "string"
 					},
 					"urlId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"anonUserId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"userId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"value": {
 						"type": "integer",
-						"format": "int32"
+						"format": "int32",
+						"nullable": true,
+						"description": "The answer. For multi-choice questions this is the number of selected options and the options are in values."
+					},
+					"values": {
+						"items": {
+							"type": "number",
+							"format": "double"
+						},
+						"type": "array",
+						"nullable": true,
+						"description": "Selected option indexes, multi-choice questions only."
 					},
 					"commentId": {
 						"type": "string",
@@ -8208,24 +9239,14 @@
 						},
 						"type": "array",
 						"nullable": true
-					},
-					"ipHash": {
-						"type": "string"
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"tenantId",
-					"urlId",
-					"anonUserId",
-					"userId",
-					"createdAt",
-					"value",
-					"questionId",
-					"ipHash"
+					"questionId"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetQuestionResultResponse": {
 				"properties": {
@@ -8233,15 +9254,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"questionResult": {
-						"$ref": "#/components/schemas/QuestionResult"
+						"$ref": "#/components/schemas/APIQuestionResult"
 					}
 				},
 				"required": [
 					"status",
 					"questionResult"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetQuestionResultsResponse": {
 				"properties": {
@@ -8250,7 +9270,7 @@
 					},
 					"questionResults": {
 						"items": {
-							"$ref": "#/components/schemas/QuestionResult"
+							"$ref": "#/components/schemas/APIQuestionResult"
 						},
 						"type": "array"
 					}
@@ -8259,8 +9279,7 @@
 					"status",
 					"questionResults"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateQuestionResultResponse": {
 				"properties": {
@@ -8268,15 +9287,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"questionResult": {
-						"$ref": "#/components/schemas/QuestionResult"
+						"$ref": "#/components/schemas/APIQuestionResult"
 					}
 				},
 				"required": [
 					"status",
 					"questionResult"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateQuestionResultBody": {
 				"properties": {
@@ -8285,7 +9303,16 @@
 					},
 					"value": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"description": "Required unless values is given. For multi-choice questions this is derived from values."
+					},
+					"values": {
+						"items": {
+							"type": "number",
+							"format": "double"
+						},
+						"type": "array",
+						"description": "Selected option indexes for multi-choice questions."
 					},
 					"questionId": {
 						"type": "string"
@@ -8309,7 +9336,6 @@
 				},
 				"required": [
 					"urlId",
-					"value",
 					"questionId"
 				],
 				"type": "object",
@@ -8329,6 +9355,14 @@
 					"value": {
 						"type": "number",
 						"format": "double"
+					},
+					"values": {
+						"items": {
+							"type": "number",
+							"format": "double"
+						},
+						"type": "array",
+						"description": "Selected option indexes for multi-choice questions."
 					},
 					"commentId": {
 						"type": "string"
@@ -8370,8 +9404,7 @@
 					"v",
 					"total"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"Record_string.QuestionDatum_": {
 				"properties": {},
@@ -8409,8 +9442,7 @@
 					"total",
 					"createdAt"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"AggregateQuestionResultsResponse": {
 				"properties": {
@@ -8425,8 +9457,7 @@
 					"status",
 					"data"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"AggregateTimeBucket": {
 				"type": "string",
@@ -8457,8 +9488,7 @@
 					"status",
 					"data"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"BulkAggregateQuestionItem": {
 				"properties": {
@@ -8488,8 +9518,7 @@
 				"required": [
 					"aggId"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"BulkAggregateQuestionResultsRequest": {
 				"properties": {
@@ -8503,334 +9532,18 @@
 				"required": [
 					"aggregations"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
-			"CommentLogType": {
-				"enum": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6,
-					7,
-					8,
-					9,
-					10,
-					11,
-					12,
-					13,
-					14,
-					15,
-					16,
-					17,
-					18,
-					19,
-					20,
-					21,
-					22,
-					23,
-					24,
-					25,
-					26,
-					27,
-					28,
-					29,
-					30,
-					31,
-					32,
-					33,
-					34,
-					35,
-					36,
-					37,
-					38,
-					39,
-					40,
-					41,
-					42,
-					43,
-					44,
-					45,
-					46,
-					47,
-					48,
-					49,
-					50,
-					51,
-					52,
-					53,
-					54,
-					55
-				],
-				"type": "integer"
-			},
-			"RepeatCommentHandlingAction": {
-				"enum": [
-					0,
-					1,
-					2
-				],
-				"type": "integer"
-			},
-			"RepeatCommentCheckIgnoredReason": {
-				"enum": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6
-				],
-				"type": "integer"
-			},
-			"CommentLogData": {
+			"APIQuestionResultComment": {
 				"properties": {
-					"clearContent": {
-						"type": "boolean"
-					},
-					"isDeletedUser": {
-						"type": "boolean"
-					},
-					"phrase": {
+					"id": {
 						"type": "string"
-					},
-					"badWord": {
-						"type": "string"
-					},
-					"word": {
-						"type": "string"
-					},
-					"locale": {
-						"type": "string"
-					},
-					"tenantBadgeId": {
-						"type": "string"
-					},
-					"badgeId": {
-						"type": "string"
-					},
-					"wasLoggedIn": {
-						"type": "boolean"
-					},
-					"foundUser": {
-						"type": "boolean"
-					},
-					"verified": {
-						"type": "boolean"
-					},
-					"engine": {
-						"type": "string"
-					},
-					"engineResponse": {
-						"type": "string"
-					},
-					"engineTokens": {
-						"type": "number",
-						"format": "double"
-					},
-					"trustFactor": {
-						"type": "number",
-						"format": "double"
-					},
-					"source": {
-						"type": "string"
-					},
-					"rule": {
-						"$ref": "#/components/schemas/SpamRule"
-					},
-					"userId": {
-						"type": "string"
-					},
-					"subscribers": {
-						"type": "number",
-						"format": "double"
-					},
-					"notificationCount": {
-						"type": "number",
-						"format": "double"
-					},
-					"votesBefore": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"votesUpBefore": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"votesDownBefore": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"votesAfter": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"votesUpAfter": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"votesDownAfter": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"repeatAction": {
-						"$ref": "#/components/schemas/RepeatCommentHandlingAction"
-					},
-					"reason": {
-						"$ref": "#/components/schemas/RepeatCommentCheckIgnoredReason"
-					},
-					"otherData": {},
-					"spamBefore": {
-						"type": "boolean"
-					},
-					"spamAfter": {
-						"type": "boolean"
-					},
-					"permanentFlag": {
-						"type": "string",
-						"enum": [
-							"permanent"
-						],
-						"nullable": false
-					},
-					"approvedBefore": {
-						"type": "boolean"
-					},
-					"approvedAfter": {
-						"type": "boolean"
-					},
-					"reviewedBefore": {
-						"type": "boolean"
-					},
-					"reviewedAfter": {
-						"type": "boolean"
-					},
-					"textBefore": {
-						"type": "string"
-					},
-					"textAfter": {
-						"type": "string"
-					},
-					"expireBefore": {
-						"type": "string",
-						"format": "date-time",
-						"nullable": true
-					},
-					"expireAfter": {
-						"type": "string",
-						"format": "date-time",
-						"nullable": true
-					},
-					"flagCountBefore": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"trustFactorBefore": {
-						"type": "number",
-						"format": "double"
-					},
-					"trustFactorAfter": {
-						"type": "number",
-						"format": "double"
-					},
-					"referencedCommentId": {
-						"type": "string"
-					},
-					"invalidLocale": {
-						"type": "string"
-					},
-					"detectedLocale": {
-						"type": "string"
-					},
-					"detectedLanguage": {
-						"type": "string"
-					}
-				},
-				"type": "object",
-				"additionalProperties": false
-			},
-			"CommentLogEntry": {
-				"properties": {
-					"d": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"t": {
-						"$ref": "#/components/schemas/CommentLogType"
-					},
-					"da": {
-						"$ref": "#/components/schemas/CommentLogData"
-					}
-				},
-				"required": [
-					"d",
-					"t"
-				],
-				"type": "object",
-				"additionalProperties": false
-			},
-			"FComment": {
-				"properties": {
-					"_id": {
-						"type": "string"
-					},
-					"tenantId": {
-						"type": "string"
-					},
-					"urlId": {
-						"type": "string"
-					},
-					"urlIdRaw": {
-						"type": "string"
-					},
-					"url": {
-						"type": "string"
-					},
-					"pageTitle": {
-						"type": "string",
-						"nullable": true
-					},
-					"userId": {
-						"allOf": [
-							{
-								"$ref": "#/components/schemas/UserId"
-							}
-						],
-						"nullable": true
-					},
-					"anonUserId": {
-						"type": "string",
-						"nullable": true
-					},
-					"commenterEmail": {
-						"type": "string",
-						"nullable": true
 					},
 					"commenterName": {
-						"type": "string"
-					},
-					"commenterLink": {
 						"type": "string",
 						"nullable": true
 					},
-					"comment": {
-						"type": "string"
-					},
-					"commentHTML": {
-						"type": "string"
-					},
-					"parentId": {
+					"userId": {
 						"type": "string",
 						"nullable": true
 					},
@@ -8839,301 +9552,57 @@
 						"format": "date-time",
 						"nullable": true
 					},
-					"localDateString": {
+					"commentHTML": {
 						"type": "string",
 						"nullable": true
-					},
-					"localDateHours": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"votes": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"votesUp": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"votesDown": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"expireAt": {
-						"type": "string",
-						"format": "date-time",
-						"nullable": true
-					},
-					"verified": {
-						"type": "boolean"
-					},
-					"verifiedDate": {
-						"type": "string",
-						"format": "date-time",
-						"nullable": true
-					},
-					"verificationId": {
-						"type": "string",
-						"nullable": true
-					},
-					"notificationSentForParent": {
-						"type": "boolean"
-					},
-					"notificationSentForParentTenant": {
-						"type": "boolean"
-					},
-					"reviewed": {
-						"type": "boolean"
-					},
-					"imported": {
-						"type": "boolean"
-					},
-					"externalId": {
-						"type": "string"
-					},
-					"externalParentId": {
-						"type": "string",
-						"nullable": true
-					},
-					"avatarSrc": {
-						"type": "string",
-						"nullable": true
-					},
-					"isSpam": {
-						"type": "boolean"
-					},
-					"permNotSpam": {
-						"type": "boolean"
-					},
-					"aiDeterminedSpam": {
-						"type": "boolean"
-					},
-					"hasImages": {
-						"type": "boolean"
-					},
-					"pageNumber": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"pageNumberOF": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"pageNumberNF": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"hasLinks": {
-						"type": "boolean"
-					},
-					"hasCode": {
-						"type": "boolean"
-					},
-					"approved": {
-						"type": "boolean"
-					},
-					"locale": {
-						"type": "string",
-						"nullable": true
-					},
-					"isDeleted": {
-						"type": "boolean"
-					},
-					"isDeletedUser": {
-						"type": "boolean"
-					},
-					"isBannedUser": {
-						"type": "boolean"
-					},
-					"isByAdmin": {
-						"type": "boolean"
-					},
-					"isByModerator": {
-						"type": "boolean"
-					},
-					"isPinned": {
-						"type": "boolean",
-						"nullable": true
-					},
-					"isLocked": {
-						"type": "boolean",
-						"nullable": true
-					},
-					"flagCount": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"rating": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"displayLabel": {
-						"type": "string",
-						"nullable": true
-					},
-					"fromProductId": {
-						"type": "integer",
-						"format": "int32"
-					},
-					"meta": {
-						"properties": {
-							"wpId": {
-								"type": "string"
-							},
-							"wpUserId": {
-								"type": "string"
-							},
-							"wpPostId": {
-								"type": "string"
-							}
-						},
-						"additionalProperties": {},
-						"type": "object",
-						"nullable": true
-					},
-					"ipHash": {
-						"type": "string"
-					},
-					"mentions": {
-						"items": {
-							"$ref": "#/components/schemas/CommentUserMentionInfo"
-						},
-						"type": "array"
-					},
-					"hashTags": {
-						"items": {
-							"$ref": "#/components/schemas/CommentUserHashTagInfo"
-						},
-						"type": "array"
-					},
-					"badges": {
-						"items": {
-							"$ref": "#/components/schemas/CommentUserBadgeInfo"
-						},
-						"type": "array",
-						"nullable": true
-					},
-					"domain": {
-						"allOf": [
-							{
-								"$ref": "#/components/schemas/FDomain"
-							}
-						],
-						"nullable": true
-					},
-					"veteranBadgeProcessed": {
-						"type": "string"
-					},
-					"moderationGroupIds": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array",
-						"nullable": true
-					},
-					"didProcessBadges": {
-						"type": "boolean"
-					},
-					"fromOfflineRestore": {
-						"type": "boolean"
-					},
-					"autoplayJobId": {
-						"type": "string"
-					},
-					"autoplayDelayMS": {
-						"type": "integer",
-						"format": "int64"
-					},
-					"feedbackIds": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array"
-					},
-					"logs": {
-						"items": {
-							"$ref": "#/components/schemas/CommentLogEntry"
-						},
-						"type": "array",
-						"nullable": true
-					},
-					"groupIds": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array",
-						"nullable": true
-					},
-					"viewCount": {
-						"type": "integer",
-						"format": "int64",
-						"nullable": true
-					},
-					"requiresVerification": {
-						"type": "boolean"
-					},
-					"editKey": {
-						"type": "string"
-					},
-					"tosAcceptedAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"botId": {
-						"type": "string"
 					}
 				},
 				"required": [
-					"_id",
-					"tenantId",
-					"urlId",
-					"url",
-					"commenterName",
-					"comment",
-					"commentHTML",
-					"date",
-					"verified",
-					"approved",
-					"locale"
+					"id"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
-			"FindCommentsByRangeItem": {
+			"APIQuestionResultValue": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"value": {
+						"type": "integer",
+						"format": "int32"
+					}
+				},
+				"required": [
+					"id",
+					"value"
+				],
+				"type": "object"
+			},
+			"APIQuestionResultWithComment": {
 				"properties": {
 					"comment": {
 						"allOf": [
 							{
-								"$ref": "#/components/schemas/FComment"
+								"$ref": "#/components/schemas/APIQuestionResultComment"
 							}
 						],
-						"nullable": true
+						"nullable": true,
+						"description": "Null when the comment was deleted."
 					},
 					"result": {
-						"$ref": "#/components/schemas/QuestionResult"
+						"$ref": "#/components/schemas/APIQuestionResultValue"
 					}
 				},
 				"required": [
-					"comment",
 					"result"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
-			"FindCommentsByRangeResponse": {
+			"APIQuestionResultsWithComments": {
 				"properties": {
 					"results": {
 						"items": {
-							"$ref": "#/components/schemas/FindCommentsByRangeItem"
+							"$ref": "#/components/schemas/APIQuestionResultWithComment"
 						},
 						"type": "array"
 					},
@@ -9146,8 +9615,7 @@
 					"results",
 					"createdAt"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CombineQuestionResultsWithCommentsResponse": {
 				"properties": {
@@ -9155,19 +9623,81 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"data": {
-						"$ref": "#/components/schemas/FindCommentsByRangeResponse"
+						"$ref": "#/components/schemas/APIQuestionResultsWithComments"
 					}
 				},
 				"required": [
 					"status",
 					"data"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
-			"QuestionConfig": {
+			"APIQuestionConfigOption": {
 				"properties": {
-					"_id": {
+					"name": {
+						"type": "string",
+						"nullable": true
+					},
+					"imageSrc": {
+						"type": "string",
+						"nullable": true
+					}
+				},
+				"type": "object"
+			},
+			"QuestionConditionOperator": {
+				"enum": [
+					"lt",
+					"lte",
+					"gt",
+					"gte",
+					"eq",
+					"neq",
+					"includes",
+					"excludes"
+				],
+				"type": "string"
+			},
+			"SubQuestionCondition": {
+				"properties": {
+					"operator": {
+						"$ref": "#/components/schemas/QuestionConditionOperator"
+					},
+					"value": {
+						"type": "number",
+						"format": "double"
+					},
+					"subQuestionId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"operator",
+					"value",
+					"subQuestionId"
+				],
+				"type": "object"
+			},
+			"QuestionCondition": {
+				"description": "A rule evaluated against a question's answer. value is the score for nps/slider/star/emoji/scale, 1 or 0 for\nthumbs, and the option index for choice/multi.",
+				"properties": {
+					"operator": {
+						"$ref": "#/components/schemas/QuestionConditionOperator"
+					},
+					"value": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"operator",
+					"value"
+				],
+				"type": "object"
+			},
+			"APIQuestionConfig": {
+				"properties": {
+					"id": {
 						"type": "string"
 					},
 					"tenantId": {
@@ -9179,108 +9709,116 @@
 					"question": {
 						"type": "string"
 					},
-					"summaryLabel": {
-						"type": "string"
-					},
 					"helpText": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"createdBy": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"usedCount": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"lastUsed": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"type": {
-						"type": "string"
+						"type": "string",
+						"description": "One of nps, slider, star, thumbs, choice, multi, emoji, scale. Answers: nps 0-10, slider min-max, star 1-numStars, thumbs 1 (up) or 0 (down), choice = option index, multi = option indexes (values), emoji/scale = option index + 1."
 					},
 					"numStars": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"min": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"max": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"defaultValue": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"labelNegative": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"labelPositive": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"customOptions": {
 						"items": {
-							"properties": {
-								"imageSrc": {
-									"type": "string"
-								},
-								"name": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"imageSrc",
-								"name"
-							],
-							"type": "object"
+							"$ref": "#/components/schemas/APIQuestionConfigOption"
 						},
-						"type": "array"
+						"type": "array",
+						"nullable": true,
+						"description": "Option labels for choice, multi, emoji and scale questions."
 					},
 					"subQuestionIds": {
 						"items": {
 							"type": "string"
 						},
-						"type": "array"
+						"type": "array",
+						"nullable": true
 					},
 					"alwaysShowSubQuestions": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
+					},
+					"subQuestionConditions": {
+						"items": {
+							"$ref": "#/components/schemas/SubQuestionCondition"
+						},
+						"type": "array",
+						"nullable": true,
+						"description": "Sub-questions listed here only show when this question's answer matches. Others always show."
+					},
+					"commentBoxCondition": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/QuestionCondition"
+							}
+						],
+						"nullable": true,
+						"description": "When set, the comment box only shows when this question's answer matches."
+					},
+					"commentBoxPrompt": {
+						"type": "string",
+						"nullable": true,
+						"description": "Placeholder for the comment box when commentBoxCondition reveals it."
 					},
 					"reportingOrder": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"tenantId",
 					"name",
 					"question",
-					"helpText",
-					"createdAt",
-					"createdBy",
-					"usedCount",
-					"lastUsed",
-					"type",
-					"numStars",
-					"min",
-					"max",
-					"defaultValue",
-					"labelNegative",
-					"labelPositive",
-					"customOptions",
-					"subQuestionIds",
-					"alwaysShowSubQuestions",
-					"reportingOrder"
+					"type"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetQuestionConfigResponse": {
 				"properties": {
@@ -9288,15 +9826,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"questionConfig": {
-						"$ref": "#/components/schemas/QuestionConfig"
+						"$ref": "#/components/schemas/APIQuestionConfig"
 					}
 				},
 				"required": [
 					"status",
 					"questionConfig"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetQuestionConfigsResponse": {
 				"properties": {
@@ -9305,7 +9842,7 @@
 					},
 					"questionConfigs": {
 						"items": {
-							"$ref": "#/components/schemas/QuestionConfig"
+							"$ref": "#/components/schemas/APIQuestionConfig"
 						},
 						"type": "array"
 					}
@@ -9314,8 +9851,7 @@
 					"status",
 					"questionConfigs"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateQuestionConfigResponse": {
 				"properties": {
@@ -9323,15 +9859,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"questionConfig": {
-						"$ref": "#/components/schemas/QuestionConfig"
+						"$ref": "#/components/schemas/APIQuestionConfig"
 					}
 				},
 				"required": [
 					"status",
 					"questionConfig"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateQuestionConfigBody": {
 				"properties": {
@@ -9345,7 +9880,8 @@
 						"type": "string"
 					},
 					"type": {
-						"type": "string"
+						"type": "string",
+						"description": "One of nps, slider, star, thumbs, choice, multi, emoji, scale. choice, multi, emoji and scale take their labels\nfrom customOptions (choice/multi 2-20 options, emoji/scale 3-7)."
 					},
 					"numStars": {
 						"type": "number",
@@ -9395,6 +9931,21 @@
 					},
 					"alwaysShowSubQuestions": {
 						"type": "boolean"
+					},
+					"subQuestionConditions": {
+						"items": {
+							"$ref": "#/components/schemas/SubQuestionCondition"
+						},
+						"type": "array",
+						"description": "Show a sub-question only when this question's answer matches its rule."
+					},
+					"commentBoxCondition": {
+						"$ref": "#/components/schemas/QuestionCondition",
+						"description": "Show the comment box only when this question's answer matches."
+					},
+					"commentBoxPrompt": {
+						"type": "string",
+						"description": "Comment box placeholder when commentBoxCondition reveals it."
 					},
 					"reportingOrder": {
 						"type": "number",
@@ -9422,7 +9973,8 @@
 						"type": "string"
 					},
 					"type": {
-						"type": "string"
+						"type": "string",
+						"description": "One of nps, slider, star, thumbs, choice, multi, emoji, scale."
 					},
 					"numStars": {
 						"type": "number",
@@ -9473,6 +10025,18 @@
 					"alwaysShowSubQuestions": {
 						"type": "boolean"
 					},
+					"subQuestionConditions": {
+						"items": {
+							"$ref": "#/components/schemas/SubQuestionCondition"
+						},
+						"type": "array"
+					},
+					"commentBoxCondition": {
+						"$ref": "#/components/schemas/QuestionCondition"
+					},
+					"commentBoxPrompt": {
+						"type": "string"
+					},
 					"reportingOrder": {
 						"type": "number",
 						"format": "double"
@@ -9481,16 +10045,497 @@
 				"type": "object",
 				"additionalProperties": {}
 			},
-			"PendingCommentToSyncOutbound": {
+			"GetPollResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"poll": {
+						"$ref": "#/components/schemas/CommentPoll"
+					}
+				},
+				"required": [
+					"status",
+					"poll"
+				],
+				"type": "object"
+			},
+			"SavePollResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"poll": {
+						"$ref": "#/components/schemas/CommentPoll"
+					}
+				},
+				"required": [
+					"status",
+					"poll"
+				],
+				"type": "object"
+			},
+			"CommentPollOptionInput": {
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"label": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"label"
+				],
+				"type": "object"
+			},
+			"CommentPollPutInput": {
+				"properties": {
+					"question": {
+						"type": "string"
+					},
+					"options": {
+						"items": {
+							"$ref": "#/components/schemas/CommentPollOptionInput"
+						},
+						"type": "array"
+					},
+					"closesAt": {
+						"type": "string",
+						"nullable": true
+					},
+					"privacy": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"requireVoteToSeeResults": {
+						"type": "boolean",
+						"nullable": true
+					}
+				},
+				"required": [
+					"question",
+					"options"
+				],
+				"type": "object"
+			},
+			"CommentPollPatch": {
+				"properties": {
+					"question": {
+						"type": "string",
+						"nullable": true
+					},
+					"options": {
+						"items": {
+							"properties": {
+								"label": {
+									"type": "string"
+								},
+								"id": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"label",
+								"id"
+							],
+							"type": "object"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"closesAt": {
+						"type": "string",
+						"nullable": true
+					},
+					"privacy": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"requireVoteToSeeResults": {
+						"type": "boolean",
+						"nullable": true
+					}
+				},
+				"type": "object"
+			},
+			"PublicPollVote": {
+				"description": "A single vote cast on a comment's poll.",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"tenantId": {
+						"type": "string"
+					},
+					"commentId": {
+						"type": "string"
+					},
+					"urlId": {
+						"type": "string"
+					},
+					"voterId": {
+						"type": "string"
+					},
+					"optionId": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"id",
+					"tenantId",
+					"commentId",
+					"urlId",
+					"voterId",
+					"optionId",
+					"createdAt"
+				],
+				"type": "object"
+			},
+			"GetPollVotesResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"pollVotes": {
+						"items": {
+							"$ref": "#/components/schemas/PublicPollVote"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"status",
+					"pollVotes"
+				],
+				"type": "object"
+			},
+			"GetPollVoteResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"pollVote": {
+						"$ref": "#/components/schemas/PublicPollVote"
+					}
+				},
+				"required": [
+					"status",
+					"pollVote"
+				],
+				"type": "object"
+			},
+			"CreatePollVoteResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"pollVote": {
+						"$ref": "#/components/schemas/PublicPollVote"
+					},
+					"poll": {
+						"$ref": "#/components/schemas/CommentPoll"
+					}
+				},
+				"required": [
+					"status",
+					"pollVote",
+					"poll"
+				],
+				"type": "object"
+			},
+			"CreatePollVoteBody": {
+				"properties": {
+					"commentId": {
+						"type": "string"
+					},
+					"optionId": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"anonUserId": {
+						"type": "string"
+					},
+					"ip": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"commentId",
+					"optionId"
+				],
+				"type": "object"
+			},
+			"DeletePollVoteResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"poll": {
+						"$ref": "#/components/schemas/CommentPoll"
+					}
+				},
+				"required": [
+					"status",
+					"poll"
+				],
+				"type": "object"
+			},
+			"Record_string.unknown_": {
+				"properties": {},
+				"additionalProperties": {},
+				"type": "object",
+				"description": "Construct a type with a set of properties K of type T"
+			},
+			"APIPendingWebhookEventComment": {
+				"description": "The stored comment, which still uses _id. Internal fields may be present too.",
 				"properties": {
 					"_id": {
+						"type": "string",
+						"nullable": true
+					},
+					"tenantId": {
+						"type": "string",
+						"nullable": true
+					},
+					"urlId": {
+						"type": "string",
+						"nullable": true
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
+					},
+					"pageTitle": {
+						"type": "string",
+						"nullable": true
+					},
+					"userId": {
+						"type": "string",
+						"nullable": true
+					},
+					"anonUserId": {
+						"type": "string",
+						"nullable": true
+					},
+					"commenterEmail": {
+						"type": "string",
+						"nullable": true
+					},
+					"commenterName": {
+						"type": "string",
+						"nullable": true
+					},
+					"commenterLink": {
+						"type": "string",
+						"nullable": true
+					},
+					"comment": {
+						"type": "string",
+						"nullable": true
+					},
+					"commentHTML": {
+						"type": "string",
+						"nullable": true
+					},
+					"parentId": {
+						"type": "string",
+						"nullable": true
+					},
+					"date": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"expireAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"votes": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"votesUp": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"votesDown": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"flagCount": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"rating": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"verified": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"reviewed": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"approved": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"imported": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isSpam": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isDeleted": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isDeletedUser": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isByAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isByModerator": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isPinned": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isLocked": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"hasImages": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"hasLinks": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"hasCode": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"locale": {
+						"type": "string",
+						"nullable": true
+					},
+					"externalId": {
+						"type": "string",
+						"nullable": true
+					},
+					"externalParentId": {
+						"type": "string",
+						"nullable": true
+					},
+					"avatarSrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"displayLabel": {
+						"type": "string",
+						"nullable": true
+					},
+					"domain": {
+						"type": "string",
+						"nullable": true
+					},
+					"mentions": {
+						"items": {
+							"$ref": "#/components/schemas/CommentUserMentionInfo"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"hashTags": {
+						"items": {
+							"$ref": "#/components/schemas/CommentUserHashTagInfo"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"badges": {
+						"items": {
+							"$ref": "#/components/schemas/CommentUserBadgeInfo"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"moderationGroupIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"feedbackIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"poll": {
+						"type": "object",
+						"nullable": true
+					},
+					"meta": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Record_string.unknown_"
+							}
+						],
+						"nullable": true
+					}
+				},
+				"type": "object"
+			},
+			"APIPendingWebhookEvent": {
+				"properties": {
+					"id": {
 						"type": "string"
 					},
 					"commentId": {
 						"type": "string"
 					},
 					"comment": {
-						"$ref": "#/components/schemas/FComment"
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/APIPendingWebhookEventComment"
+							}
+						],
+						"nullable": true,
+						"description": "The comment as it was when the event was created."
 					},
 					"externalId": {
 						"type": "string",
@@ -9498,7 +10543,8 @@
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"tenantId": {
 						"type": "string"
@@ -9509,7 +10555,8 @@
 					},
 					"nextAttemptAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"eventType": {
 						"type": "number",
@@ -9520,31 +10567,27 @@
 						"format": "double"
 					},
 					"domain": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"lastError": {
-						"additionalProperties": false,
-						"type": "object"
+						"type": "object",
+						"nullable": true
 					},
 					"webhookId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"commentId",
-					"externalId",
-					"createdAt",
 					"tenantId",
 					"attemptCount",
-					"nextAttemptAt",
 					"eventType",
-					"type",
-					"domain",
-					"lastError"
+					"type"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetPendingWebhookEventsResponse": {
 				"properties": {
@@ -9553,7 +10596,7 @@
 					},
 					"pendingWebhookEvents": {
 						"items": {
-							"$ref": "#/components/schemas/PendingCommentToSyncOutbound"
+							"$ref": "#/components/schemas/APIPendingWebhookEvent"
 						},
 						"type": "array"
 					}
@@ -9562,8 +10605,7 @@
 					"status",
 					"pendingWebhookEvents"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetPendingWebhookEventCountResponse": {
 				"properties": {
@@ -9579,8 +10621,87 @@
 					"status",
 					"count"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
+			},
+			"APIUserNotification": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"tenantId": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string",
+						"nullable": true
+					},
+					"anonUserId": {
+						"type": "string",
+						"nullable": true
+					},
+					"urlId": {
+						"type": "string",
+						"nullable": true
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
+					},
+					"pageTitle": {
+						"type": "string",
+						"nullable": true
+					},
+					"relatedObjectType": {
+						"$ref": "#/components/schemas/NotificationObjectType"
+					},
+					"relatedObjectId": {
+						"type": "string"
+					},
+					"viewed": {
+						"type": "boolean"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"type": {
+						"$ref": "#/components/schemas/NotificationType"
+					},
+					"fromCommentId": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromVoteId": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromUserName": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromUserId": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromUserAvatarSrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"optedOut": {
+						"type": "boolean",
+						"nullable": true
+					}
+				},
+				"required": [
+					"id",
+					"tenantId",
+					"relatedObjectType",
+					"relatedObjectId",
+					"viewed",
+					"createdAt",
+					"type"
+				],
+				"type": "object"
 			},
 			"GetNotificationsResponse": {
 				"properties": {
@@ -9589,7 +10710,7 @@
 					},
 					"notifications": {
 						"items": {
-							"$ref": "#/components/schemas/UserNotification"
+							"$ref": "#/components/schemas/APIUserNotification"
 						},
 						"type": "array"
 					}
@@ -9598,8 +10719,7 @@
 					"status",
 					"notifications"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetNotificationCountResponse": {
 				"properties": {
@@ -9615,8 +10735,7 @@
 					"status",
 					"count"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UpdateNotificationBody": {
 				"properties": {
@@ -9630,9 +10749,9 @@
 				"type": "object",
 				"additionalProperties": {}
 			},
-			"UserNotificationCount": {
+			"APIUserNotificationCount": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"count": {
@@ -9641,21 +10760,20 @@
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"expireAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
-					"count",
-					"createdAt",
-					"expireAt"
+					"id",
+					"count"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetCachedNotificationCountResponse": {
 				"properties": {
@@ -9663,19 +10781,18 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"data": {
-						"$ref": "#/components/schemas/UserNotificationCount"
+						"$ref": "#/components/schemas/APIUserNotificationCount"
 					}
 				},
 				"required": [
 					"status",
 					"data"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
-			"Moderator": {
+			"APIModerator": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"tenantId": {
@@ -9690,7 +10807,8 @@
 						"nullable": true
 					},
 					"acceptedInvite": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"email": {
 						"type": "string",
@@ -9698,47 +10816,38 @@
 					},
 					"markReviewedCount": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"deletedCount": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"markedSpamCount": {
 						"type": "number",
-						"format": "double"
-					},
-					"markedNotSpamCount": {
-						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"approvedCount": {
 						"type": "number",
-						"format": "double"
-					},
-					"unApprovedCount": {
-						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"editedCount": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"bannedCount": {
 						"type": "number",
-						"format": "double"
-					},
-					"unFlaggedCount": {
-						"type": "number",
-						"format": "double"
-					},
-					"verificationId": {
-						"type": "string",
+						"format": "double",
 						"nullable": true
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"moderationGroupIds": {
 						"items": {
@@ -9746,33 +10855,13 @@
 						},
 						"type": "array",
 						"nullable": true
-					},
-					"isEmailSuppressed": {
-						"type": "boolean"
 					}
 				},
 				"required": [
-					"_id",
-					"tenantId",
-					"name",
-					"userId",
-					"acceptedInvite",
-					"email",
-					"markReviewedCount",
-					"deletedCount",
-					"markedSpamCount",
-					"markedNotSpamCount",
-					"approvedCount",
-					"unApprovedCount",
-					"editedCount",
-					"bannedCount",
-					"unFlaggedCount",
-					"verificationId",
-					"createdAt",
-					"moderationGroupIds"
+					"id",
+					"tenantId"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetModeratorResponse": {
 				"properties": {
@@ -9780,15 +10869,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"moderator": {
-						"$ref": "#/components/schemas/Moderator"
+						"$ref": "#/components/schemas/APIModerator"
 					}
 				},
 				"required": [
 					"status",
 					"moderator"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetModeratorsResponse": {
 				"properties": {
@@ -9797,7 +10885,7 @@
 					},
 					"moderators": {
 						"items": {
-							"$ref": "#/components/schemas/Moderator"
+							"$ref": "#/components/schemas/APIModerator"
 						},
 						"type": "array"
 					}
@@ -9806,8 +10894,7 @@
 					"status",
 					"moderators"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateModeratorResponse": {
 				"properties": {
@@ -9815,15 +10902,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"moderator": {
-						"$ref": "#/components/schemas/Moderator"
+						"$ref": "#/components/schemas/APIModerator"
 					}
 				},
 				"required": [
 					"status",
 					"moderator"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateModeratorBody": {
 				"properties": {
@@ -9871,33 +10957,81 @@
 				"type": "object",
 				"additionalProperties": {}
 			},
-			"TenantHashTag": {
+			"MeAuthType": {
+				"type": "string",
+				"enum": [
+					"api-key",
+					"oauth"
+				]
+			},
+			"OAuthScope": {
+				"type": "string",
+				"enum": [
+					"read",
+					"write"
+				]
+			},
+			"GetMeResponse": {
 				"properties": {
-					"_id": {
-						"type": "string"
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
 					},
 					"tenantId": {
 						"type": "string"
 					},
-					"tag": {
+					"tenantName": {
 						"type": "string"
 					},
-					"url": {
+					"authType": {
+						"$ref": "#/components/schemas/MeAuthType",
+						"description": "Whether the request was authenticated with an API key or an OAuth access token."
+					},
+					"scopes": {
+						"items": {
+							"$ref": "#/components/schemas/OAuthScope"
+						},
+						"type": "array"
+					},
+					"userId": {
+						"type": "string",
+						"description": "Only present for OAuth tokens: the user who authorized the application."
+					},
+					"username": {
+						"type": "string"
+					},
+					"email": {
 						"type": "string"
 					}
 				},
 				"required": [
-					"_id",
-					"createdAt",
+					"status",
 					"tenantId",
+					"tenantName",
+					"authType",
+					"scopes"
+				],
+				"type": "object"
+			},
+			"APIHashTag": {
+				"properties": {
+					"tag": {
+						"type": "string",
+						"description": "Includes the #."
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					}
+				},
+				"required": [
 					"tag"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetHashTagsResponse": {
 				"properties": {
@@ -9906,7 +11040,7 @@
 					},
 					"hashTags": {
 						"items": {
-							"$ref": "#/components/schemas/TenantHashTag"
+							"$ref": "#/components/schemas/APIHashTag"
 						},
 						"type": "array"
 					}
@@ -9915,8 +11049,7 @@
 					"status",
 					"hashTags"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateHashTagResponse": {
 				"properties": {
@@ -9924,15 +11057,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"hashTag": {
-						"$ref": "#/components/schemas/TenantHashTag"
+						"$ref": "#/components/schemas/APIHashTag"
 					}
 				},
 				"required": [
 					"status",
 					"hashTag"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateHashTagBody": {
 				"properties": {
@@ -9949,8 +11081,7 @@
 				"required": [
 					"tag"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"BulkCreateHashTagsResponse": {
 				"properties": {
@@ -9975,8 +11106,7 @@
 					"status",
 					"results"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"BulkCreateHashTagsBody": {
 				"properties": {
@@ -10004,8 +11134,7 @@
 				"required": [
 					"tags"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UpdateHashTagResponse": {
 				"properties": {
@@ -10013,15 +11142,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"hashTag": {
-						"$ref": "#/components/schemas/TenantHashTag"
+						"$ref": "#/components/schemas/APIHashTag"
 					}
 				},
 				"required": [
 					"status",
 					"hashTag"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UpdateHashTagBody": {
 				"properties": {
@@ -10035,8 +11163,98 @@
 						"type": "string"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
+			},
+			"APIFeedPost": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"tenantId": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromUserId": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromUserDisplayName": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromUserAvatar": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromIpHash": {
+						"type": "string",
+						"nullable": true
+					},
+					"tags": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"weight": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"meta": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Record_string.string_"
+							}
+						],
+						"nullable": true
+					},
+					"contentHTML": {
+						"type": "string",
+						"nullable": true
+					},
+					"media": {
+						"items": {
+							"$ref": "#/components/schemas/FeedPostMediaItem"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"links": {
+						"items": {
+							"$ref": "#/components/schemas/FeedPostLink"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"reacts": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Int32Map"
+							}
+						],
+						"nullable": true
+					},
+					"commentCount": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					}
+				},
+				"required": [
+					"id",
+					"tenantId"
+				],
+				"type": "object"
 			},
 			"GetFeedPostsResponse": {
 				"properties": {
@@ -10045,7 +11263,7 @@
 					},
 					"feedPosts": {
 						"items": {
-							"$ref": "#/components/schemas/FeedPost"
+							"$ref": "#/components/schemas/APIFeedPost"
 						},
 						"type": "array"
 					}
@@ -10054,8 +11272,7 @@
 					"status",
 					"feedPosts"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateFeedPostsResponse": {
 				"properties": {
@@ -10070,22 +11287,7 @@
 					"status",
 					"feedPost"
 				],
-				"type": "object",
-				"additionalProperties": false
-			},
-			"Record_string.unknown_": {
-				"properties": {},
-				"additionalProperties": {},
-				"type": "object",
-				"description": "Construct a type with a set of properties K of type T"
-			},
-			"Record_string.Record_string.string__": {
-				"properties": {},
-				"additionalProperties": {
-					"$ref": "#/components/schemas/Record_string.string_"
-				},
-				"type": "object",
-				"description": "Construct a type with a set of properties K of type T"
+				"type": "object"
 			},
 			"EmailTemplateDefinition": {
 				"properties": {
@@ -10108,8 +11310,7 @@
 					"defaultTranslationsByLocale",
 					"defaultEJS"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetEmailTemplateDefinitionsResponse": {
 				"properties": {
@@ -10127,8 +11328,7 @@
 					"status",
 					"definitions"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"EmailTemplateRenderErrorResponse": {
 				"properties": {
@@ -10166,8 +11366,7 @@
 					"createdAt",
 					"lastOccurredAt"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetEmailTemplateRenderErrorsResponse": {
 				"properties": {
@@ -10185,12 +11384,11 @@
 					"status",
 					"renderErrors"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
-			"CustomEmailTemplate": {
+			"APICustomEmailTemplate": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"tenantId": {
@@ -10200,11 +11398,13 @@
 						"type": "string"
 					},
 					"displayName": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"updatedAt": {
 						"type": "string",
@@ -10220,27 +11420,30 @@
 						"nullable": true
 					},
 					"ejs": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"translationOverridesByLocale": {
-						"$ref": "#/components/schemas/Record_string.Record_string.string__"
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Record_string.Record_string.string__"
+							}
+						],
+						"nullable": true
 					},
-					"testData": {}
+					"testData": {},
+					"verifiedRedirectUrl": {
+						"type": "string",
+						"nullable": true,
+						"description": "commenter-verify-post only: where the verify link sends the commenter instead of our success page."
+					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"tenantId",
-					"emailTemplateId",
-					"displayName",
-					"createdAt",
-					"updatedAt",
-					"updatedByUserId",
-					"ejs",
-					"translationOverridesByLocale",
-					"testData"
+					"emailTemplateId"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetEmailTemplateResponse": {
 				"properties": {
@@ -10248,15 +11451,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"emailTemplate": {
-						"$ref": "#/components/schemas/CustomEmailTemplate"
+						"$ref": "#/components/schemas/APICustomEmailTemplate"
 					}
 				},
 				"required": [
 					"status",
 					"emailTemplate"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetEmailTemplatesResponse": {
 				"properties": {
@@ -10265,7 +11467,7 @@
 					},
 					"emailTemplates": {
 						"items": {
-							"$ref": "#/components/schemas/CustomEmailTemplate"
+							"$ref": "#/components/schemas/APICustomEmailTemplate"
 						},
 						"type": "array"
 					}
@@ -10274,8 +11476,7 @@
 					"status",
 					"emailTemplates"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateEmailTemplateResponse": {
 				"properties": {
@@ -10283,15 +11484,14 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"emailTemplate": {
-						"$ref": "#/components/schemas/CustomEmailTemplate"
+						"$ref": "#/components/schemas/APICustomEmailTemplate"
 					}
 				},
 				"required": [
 					"status",
 					"emailTemplate"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateEmailTemplateBody": {
 				"properties": {
@@ -10319,8 +11519,7 @@
 					"displayName",
 					"ejs"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UpdateEmailTemplateBody": {
 				"properties": {
@@ -10343,8 +11542,7 @@
 						"$ref": "#/components/schemas/Record_string.unknown_"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"RenderEmailTemplateResponse": {
 				"properties": {
@@ -10359,8 +11557,7 @@
 					"status",
 					"html"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"RenderEmailTemplateBody": {
 				"properties": {
@@ -10381,8 +11578,7 @@
 					"emailTemplateId",
 					"ejs"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"AddDomainConfigParams": {
 				"properties": {
@@ -10411,8 +11607,7 @@
 				"required": [
 					"domain"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UpdateDomainConfigParams": {
 				"properties": {
@@ -10441,8 +11636,7 @@
 				"required": [
 					"domain"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"PatchDomainConfigParams": {
 				"properties": {
@@ -10468,8 +11662,7 @@
 						"$ref": "#/components/schemas/Record_string.string_"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APICommentBase": {
 				"properties": {
@@ -10714,8 +11907,7 @@
 					"urlId",
 					"verified"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIComment": {
 				"allOf": [
@@ -10750,8 +11942,7 @@
 					"status",
 					"comment"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APIGetCommentsResponse": {
 				"properties": {
@@ -10769,8 +11960,7 @@
 					"status",
 					"comments"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UpdatableCommentParams": {
 				"properties": {
@@ -10940,8 +12130,7 @@
 						"type": "array"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"APISaveCommentResponse": {
 				"properties": {
@@ -10968,8 +12157,7 @@
 					"comment",
 					"user"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"CreateCommentParams": {
 				"properties": {
@@ -11039,7 +12227,6 @@
 						"type": "string"
 					},
 					"meta": {
-						"additionalProperties": false,
 						"type": "object"
 					},
 					"moderationGroupIds": {
@@ -11066,7 +12253,10 @@
 						"type": "array"
 					},
 					"questionValues": {
-						"$ref": "#/components/schemas/Record_string.string-or-number_"
+						"$ref": "#/components/schemas/Record_string.string-or-number-or-number-Array_"
+					},
+					"poll": {
+						"$ref": "#/components/schemas/CommentPollInput"
 					},
 					"tos": {
 						"type": "boolean"
@@ -11116,8 +12306,7 @@
 					"urlId",
 					"locale"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"FlagCommentResponse": {
 				"properties": {
@@ -11141,8 +12330,7 @@
 				"required": [
 					"status"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"BlockFromCommentParams": {
 				"properties": {
@@ -11153,8 +12341,7 @@
 						"type": "array"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"UnBlockFromCommentParams": {
 				"properties": {
@@ -11165,12 +12352,202 @@
 						"type": "array"
 					}
 				},
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
+			},
+			"PageMigrationSuccess": {
+				"properties": {
+					"from": {
+						"type": "string"
+					},
+					"to": {
+						"type": "string"
+					},
+					"type": {
+						"$ref": "#/components/schemas/PageMigrationType"
+					},
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"commentsMigrated": {
+						"type": "integer",
+						"format": "int32"
+					}
+				},
+				"required": [
+					"from",
+					"to",
+					"type",
+					"status",
+					"commentsMigrated"
+				],
+				"type": "object"
+			},
+			"PageMigrationFailure": {
+				"properties": {
+					"from": {
+						"type": "string"
+					},
+					"to": {
+						"type": "string"
+					},
+					"type": {
+						"$ref": "#/components/schemas/PageMigrationType"
+					},
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"code": {
+						"type": "string"
+					},
+					"reason": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"from",
+					"to",
+					"type",
+					"status",
+					"code",
+					"reason"
+				],
+				"type": "object"
+			},
+			"PageMigrationUndoCounts": {
+				"properties": {
+					"restored": {
+						"type": "integer",
+						"format": "int32",
+						"description": "Records put back to their pre-migration values."
+					},
+					"skipped": {
+						"type": "integer",
+						"format": "int32",
+						"description": "Records left alone because they changed after the migration, or no longer exist."
+					},
+					"notRestorable": {
+						"type": "integer",
+						"format": "int32",
+						"description": "Records a page merge or duplicate cleanup deleted during the migration. These cannot be brought back."
+					}
+				},
+				"required": [
+					"restored",
+					"skipped",
+					"notRestorable"
+				],
+				"type": "object"
+			},
+			"APIBatchJob": {
+				"properties": {
+					"pageMigrationUndoResult": {
+						"$ref": "#/components/schemas/PageMigrationUndoCounts",
+						"description": "undo-page-migration: set once the job has finished."
+					},
+					"undoId": {
+						"type": "string",
+						"description": "migrate-pages: set once the job has finished. Pass to POST /api/v1/pages/migrations/{undoId}/undo within 90 days.\nundo-page-migration: the migration being undone."
+					},
+					"pageMigrationResults": {
+						"items": {
+							"anyOf": [
+								{
+									"$ref": "#/components/schemas/PageMigrationSuccess"
+								},
+								{
+									"$ref": "#/components/schemas/PageMigrationFailure"
+								}
+							]
+						},
+						"type": "array",
+						"description": "migrate-pages: one entry per finished migration, in request order."
+					},
+					"totalCount": {
+						"type": "integer",
+						"format": "int32",
+						"description": "Total work, when known up front."
+					},
+					"processedCount": {
+						"type": "integer",
+						"format": "int32",
+						"description": "Work done so far. The unit depends on the type: migrations finished for migrate-pages, records restored for\nundo-page-migration, rows for imports and exports."
+					},
+					"completedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"status": {
+						"type": "string",
+						"description": "requested, running, success or failed."
+					},
+					"type": {
+						"type": "string",
+						"description": "For example migrate-pages, undo-page-migration, export, import."
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"processedCount",
+					"createdAt",
+					"status",
+					"type",
+					"id"
+				],
+				"type": "object"
+			},
+			"GetBatchJobsAPIResponse": {
+				"properties": {
+					"reason": {
+						"type": "string"
+					},
+					"code": {
+						"type": "string"
+					},
+					"batchJobs": {
+						"items": {
+							"$ref": "#/components/schemas/APIBatchJob"
+						},
+						"type": "array",
+						"description": "Newest first, 100 per page."
+					},
+					"status": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"status"
+				],
+				"type": "object"
+			},
+			"GetBatchJobAPIResponse": {
+				"properties": {
+					"reason": {
+						"type": "string"
+					},
+					"code": {
+						"type": "string"
+					},
+					"batchJob": {
+						"$ref": "#/components/schemas/APIBatchJob"
+					},
+					"status": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"status"
+				],
+				"type": "object"
 			},
 			"APIAuditLog": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"userId": {
@@ -11213,7 +12590,8 @@
 						"format": "date-time"
 					},
 					"description": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"serverStartDate": {
 						"type": "string",
@@ -11226,15 +12604,26 @@
 							}
 						],
 						"nullable": true
+					},
+					"targetId": {
+						"type": "string"
+					},
+					"targetLabel": {
+						"type": "string"
+					},
+					"ua": {
+						"type": "string"
+					},
+					"sIdHashed": {
+						"type": "string"
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"resourceName",
 					"crudType"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"GetAuditLogsResponse": {
 				"properties": {
@@ -11252,8 +12641,7 @@
 					"status",
 					"auditLogs"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"SORT_DIR": {
 				"type": "string",
@@ -11347,8 +12735,7 @@
 					"status",
 					"data"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"AggregationAPIError": {
 				"properties": {
@@ -11373,8 +12760,7 @@
 					"reason",
 					"code"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"QueryPredicate": {
 				"properties": {
@@ -11411,8 +12797,7 @@
 					"value",
 					"operator"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"AggregationOpType": {
 				"type": "string",
@@ -11450,8 +12835,7 @@
 					"field",
 					"op"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
 			},
 			"AggregationRequest": {
 				"description": "The aggregation request accepts a resource, optional grouping keys, an array of operations, and an optional sort",
@@ -11501,8 +12885,66 @@
 					"resourceName",
 					"operations"
 				],
-				"type": "object",
-				"additionalProperties": false
+				"type": "object"
+			},
+			"CreateAgentTenantResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"tenantId": {
+						"type": "string",
+						"description": "Pass as tenantId on every API and MCP call."
+					},
+					"apiKey": {
+						"type": "string",
+						"description": "Full-access key for this tenant. Works immediately. Keep it secret."
+					},
+					"claimUrl": {
+						"type": "string",
+						"description": "Give this to the human. Opening it while logged in attaches the tenant to their account."
+					},
+					"expiresAt": {
+						"type": "string",
+						"description": "ISO date. The tenant and its key are deleted at this time unless claimed."
+					},
+					"apiBaseUrl": {
+						"type": "string"
+					},
+					"mcpUrl": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"status",
+					"tenantId",
+					"apiKey",
+					"claimUrl",
+					"expiresAt",
+					"apiBaseUrl",
+					"mcpUrl"
+				],
+				"type": "object"
+			},
+			"CreateAgentTenantBody": {
+				"properties": {
+					"name": {
+						"type": "string",
+						"description": "Display name for the account. Defaults to the first domain."
+					},
+					"domains": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array",
+						"description": "Domains the comment widget will be embedded on, e.g. [\"example.com\"]. At most 5."
+					},
+					"agent": {
+						"type": "string",
+						"description": "Free-form identifier of the agent making the request, e.g. \"claude-code\"."
+					}
+				},
+				"type": "object"
 			}
 		},
 		"securitySchemes": {
@@ -12732,6 +14174,172 @@
 				]
 			}
 		},
+		"/polls/{tenantId}/{commentId}/vote": {
+			"put": {
+				"operationId": "VotePoll",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/VotePollResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Public"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "commentId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "urlId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "broadcastId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "sso",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/VotePollBody"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/polls/{tenantId}/{commentId}/voters": {
+			"get": {
+				"operationId": "GetPollVoters",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetPollVoterNamesSuccessResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.",
+				"tags": [
+					"Public"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "commentId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "urlId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"format": "int32",
+							"type": "integer"
+						}
+					},
+					{
+						"in": "query",
+						"name": "search",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "sso",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
 		"/page-reacts/v1/likes/{tenantId}": {
 			"get": {
 				"operationId": "GetV1PageLikes",
@@ -12776,6 +14384,23 @@
 						"required": true,
 						"schema": {
 							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "sso",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "When set, returns the users who liked the page (avatars and usernames). Only \"public\" is accepted, which omits private profiles.",
+						"in": "query",
+						"name": "includeUserInfo",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/PageReactIncludeUserInfo"
 						}
 					}
 				]
@@ -12832,6 +14457,14 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"in": "query",
+						"name": "sso",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			},
@@ -12876,6 +14509,14 @@
 						"in": "query",
 						"name": "urlId",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "sso",
+						"required": false,
 						"schema": {
 							"type": "string"
 						}
@@ -12936,6 +14577,14 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"in": "query",
+						"name": "sso",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			}
@@ -12984,6 +14633,23 @@
 						"required": true,
 						"schema": {
 							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "sso",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "When set, returns the users for each react id (avatars and usernames). Only \"public\" is accepted, which omits private profiles.",
+						"in": "query",
+						"name": "includeUserInfo",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/PageReactIncludeUserInfo"
 						}
 					}
 				]
@@ -13048,6 +14714,14 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"in": "query",
+						"name": "sso",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
 					}
 				]
 			},
@@ -13100,6 +14774,14 @@
 						"in": "query",
 						"name": "id",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "sso",
+						"required": false,
 						"schema": {
 							"type": "string"
 						}
@@ -17516,6 +19198,23 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"in": "query",
+						"name": "questionId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "questionValue",
+						"required": false,
+						"schema": {
+							"format": "int32",
+							"type": "integer"
+						}
 					}
 				]
 			},
@@ -17583,6 +19282,14 @@
 					{
 						"in": "query",
 						"name": "sso",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "locale",
 						"required": false,
 						"schema": {
 							"type": "string"
@@ -17976,6 +19683,82 @@
 						}
 					}
 				]
+			}
+		},
+		"/comments/{tenantId}/translations": {
+			"post": {
+				"operationId": "TranslateComments",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CommentTranslationsResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Translates the given comments into the widget locale. Only available when the matching widget\ncustomization rule has Comment Translation set to Automatic or Manual.",
+				"tags": [
+					"Public"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "urlId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "sso",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "locale",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CommentTranslationsRequest"
+							}
+						}
+					}
+				}
 			}
 		},
 		"/comments/{tenantId}/{commentId}/pin": {
@@ -19033,6 +20816,190 @@
 				]
 			}
 		},
+		"/api/v1/pages/likes": {
+			"get": {
+				"operationId": "GetPageLikes",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetPageLikesAPIResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "Like count for a page, optionally with the users who liked it.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "urlId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "\"public\" omits users with private profiles, \"include-private\" includes them.",
+						"in": "query",
+						"name": "includeUserInfo",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/PageReactIncludeUserInfo"
+						}
+					}
+				]
+			}
+		},
+		"/api/v1/pages/reacts": {
+			"get": {
+				"operationId": "GetPageReacts",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetPageReactsAPIResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "Custom react counts for a page, optionally with the users who reacted.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "urlId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "\"public\" omits users with private profiles, \"include-private\" includes them.",
+						"in": "query",
+						"name": "includeUserInfo",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/PageReactIncludeUserInfo"
+						}
+					}
+				]
+			}
+		},
+		"/api/v1/pages/migrations": {
+			"post": {
+				"operationId": "MigratePages",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/QueuePageMigrationJobAPIResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "Queues a batch job that moves comments, pages and related records from one urlId or domain to another.\n\"urlId\" migrations only match the exact urlId. \"domain\" migrations find/replace the value inside every urlId and url.\nPoll GET /api/v1/batch-jobs/{batchJobId}: once it is done it carries per-migration results and an undoId.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/MigrateAPIPagesData"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/api/v1/pages/migrations/{undoId}/undo": {
+			"post": {
+				"operationId": "UndoPageMigrations",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/QueuePageMigrationJobAPIResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "Queues a batch job that reverses every migration from one migrate-pages job, newest first. Available for 90 days.\nRecords changed since the migration are left alone, so a later edit is never overwritten.\nPoll GET /api/v1/batch-jobs/{batchJobId} for the restored/skipped counts.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "undoId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
 		"/api/v1/pages/{id}": {
 			"patch": {
 				"operationId": "PatchPage",
@@ -19096,6 +21063,244 @@
 						}
 					}
 				},
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/api/v1/webhooks": {
+			"get": {
+				"operationId": "GetWebhooks",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetWebhooksResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Lists the webhooks configured for the tenant, both dashboard-managed rows and API subscriptions.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "event",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/WebhookEventName"
+						}
+					},
+					{
+						"in": "query",
+						"name": "domain",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "source",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/WebhookSource"
+						}
+					},
+					{
+						"in": "query",
+						"name": "skip",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			},
+			"post": {
+				"operationId": "CreateWebhook",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CreateWebhookResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Subscribes a URL to a comment event (REST hook subscribe). Subscribing the same URL to the same\nevent and domain again returns the existing subscription. Deliveries are HMAC signed, see the\nwebhooks guide; the legacy `token` header is never sent to API subscriptions.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateWebhookParams"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/api/v1/webhooks/sample-payloads": {
+			"get": {
+				"operationId": "GetWebhookSamplePayloads",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetWebhookSamplePayloadsResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Recent comments in exactly the shape webhook deliveries use, for building integrations (for example Zapier\nsample data). Every event delivers the same comment object, so `event` only has to be valid.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "event",
+						"required": false,
+						"schema": {
+							"$ref": "#/components/schemas/WebhookEventName"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/api/v1/webhooks/{id}": {
+			"delete": {
+				"operationId": "DeleteWebhook",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIEmptyResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Unsubscribes (REST hook unsubscribe). Only subscriptions created through this API can be\ndeleted here; dashboard-managed webhooks are edited in the dashboard.",
 				"security": [
 					{
 						"api_key": []
@@ -22041,6 +24246,457 @@
 				}
 			}
 		},
+		"/api/v1/polls/{commentId}": {
+			"get": {
+				"operationId": "GetPoll",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetPollResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "commentId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"put": {
+				"operationId": "PutPoll",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SavePollResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Attach a poll to a comment, or set the full state of the poll it already has.\n\nOptions are matched by id: an option sent with the id of an existing option keeps its votes (and takes the\nnew label and position), an option sent without an id is added, and existing options left out of the list\nare removed along with the votes cast on them.\n\nKeeping no existing option ids on a poll that has votes deletes all of them, so that needs replaceVotes=true.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "commentId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "replaceVotes",
+						"required": false,
+						"schema": {
+							"type": "boolean"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CommentPollPutInput"
+							}
+						}
+					}
+				}
+			},
+			"patch": {
+				"operationId": "PatchPoll",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SavePollResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Edit a poll in place, keeping its tallies: change the question, relabel an option, close or reopen it,\nor change who may see the voters. Options are addressed by id - to add, remove or reorder them, PUT the full list.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "commentId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CommentPollPatch"
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"operationId": "DeletePoll",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIEmptyResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Remove a poll from its comment, along with every vote cast on it. The comment itself is left alone.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "commentId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/api/v1/poll-votes": {
+			"get": {
+				"operationId": "GetPollVotes",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetPollVotesResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "The individual votes behind one poll's tallies, oldest first.\n\nA poll belongs to a comment, so votes are always read one poll at a time - commentId is required. That\nkeeps every query on the indexes the collection already has.\n\nObeys the poll's privacy: an anonymous poll's votes cannot be read (poll-anonymous), here or by id.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "commentId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "voterId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "optionId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "skip",
+						"required": false,
+						"schema": {
+							"format": "int32",
+							"type": "integer"
+						}
+					}
+				]
+			},
+			"post": {
+				"operationId": "CreatePollVote",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CreatePollVoteResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Record a vote on a poll, or move an existing one to a different option. A voter has at most one vote per\npoll, so calling this again for the same voter moves their vote rather than adding one.\n\nThis obeys the site's poll settings: if voting is set to logged-in users only, a vote with just an\nanonUserId is rejected, and anonymous votes are rate limited per IP per poll.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreatePollVoteBody"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/api/v1/poll-votes/{id}": {
+			"get": {
+				"operationId": "GetPollVote",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetPollVoteResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"delete": {
+				"operationId": "DeletePollVote",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/DeletePollVoteResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Retract a vote. The option it was cast on gives its tally back.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
 		"/api/v1/pending-webhook-events": {
 			"get": {
 				"operationId": "GetPendingWebhookEvents",
@@ -22936,6 +25592,49 @@
 					{
 						"in": "query",
 						"name": "fromName",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/api/v1/me": {
+			"get": {
+				"operationId": "GetMe",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetMeResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Identifies the credential in use: the tenant it belongs to and, for OAuth tokens, the user who authorized it.\nIntegrations use this to test a connection and label it.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
 						"required": true,
 						"schema": {
 							"type": "string"
@@ -25143,6 +27842,108 @@
 				}
 			}
 		},
+		"/api/v1/batch-jobs": {
+			"get": {
+				"operationId": "GetBatchJobs",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetBatchJobsAPIResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "The tenant's batch jobs (imports, exports, page migrations...), newest first.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Only jobs of this type, for example migrate-pages.",
+						"in": "query",
+						"name": "type",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Only jobs in this status: requested, running, success or failed.",
+						"in": "query",
+						"name": "status",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "How many jobs to skip, for paging.",
+						"in": "query",
+						"name": "skip",
+						"required": false,
+						"schema": {
+							"format": "int32",
+							"type": "integer"
+						}
+					}
+				]
+			}
+		},
+		"/api/v1/batch-jobs/{id}": {
+			"get": {
+				"operationId": "GetBatchJob",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GetBatchJobAPIResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "Status, progress and, once done, the result of one batch job.",
+				"security": [
+					{
+						"api_key": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tenantId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
 		"/api/v1/audit-logs": {
 			"get": {
 				"operationId": "GetAuditLogs",
@@ -25175,6 +27976,7 @@
 				],
 				"parameters": [
 					{
+						"description": "The tenant to read audit logs for.",
 						"in": "query",
 						"name": "tenantId",
 						"required": true,
@@ -25183,24 +27985,27 @@
 						}
 					},
 					{
+						"description": "How many logs to return. Max 10000, defaults to 1000.",
 						"in": "query",
 						"name": "limit",
 						"required": false,
 						"schema": {
-							"format": "double",
-							"type": "number"
+							"format": "int32",
+							"type": "integer"
 						}
 					},
 					{
+						"description": "How many logs to skip, for paging.",
 						"in": "query",
 						"name": "skip",
 						"required": false,
 						"schema": {
-							"format": "double",
-							"type": "number"
+							"format": "int32",
+							"type": "integer"
 						}
 					},
 					{
+						"description": "Sort direction on the event time. Defaults to DESC (newest first).",
 						"in": "query",
 						"name": "order",
 						"required": false,
@@ -25213,8 +28018,8 @@
 						"name": "after",
 						"required": false,
 						"schema": {
-							"format": "double",
-							"type": "number"
+							"format": "int64",
+							"type": "integer"
 						}
 					},
 					{
@@ -25222,8 +28027,71 @@
 						"name": "before",
 						"required": false,
 						"schema": {
-							"format": "double",
-							"type": "number"
+							"format": "int64",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Only return events performed by this username.",
+						"in": "query",
+						"name": "username",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Only return events from this IP address.",
+						"in": "query",
+						"name": "ip",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Only return events of this type: c, r, u, d, or login.",
+						"in": "query",
+						"name": "crudType",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Only return events for this resource, e.g. User or Moderator.",
+						"in": "query",
+						"name": "resourceName",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Only return events whose affected object has this id.",
+						"in": "query",
+						"name": "targetId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Case-insensitive substring match on the affected object's label, e.g. a username or email.",
+						"in": "query",
+						"name": "target",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Also return events from tenants this tenant manages.",
+						"in": "query",
+						"name": "includeManagedTenants",
+						"required": false,
+						"schema": {
+							"type": "boolean"
 						}
 					}
 				]
@@ -25290,6 +28158,46 @@
 						"application/json": {
 							"schema": {
 								"$ref": "#/components/schemas/AggregationRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/api/v1/agent-tenants": {
+			"post": {
+				"operationId": "CreateAgentTenant",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CreateAgentTenantResponse"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APIError"
+								}
+							}
+						}
+					}
+				},
+				"description": "Creates a new trial account for an AI agent without a human signup. No API key is needed to call this.\n\nThe response contains the tenant id, an API key that works immediately against the REST API and the\nMCP server, and a claim URL. Give the claim URL to the human you are working for: opening it while\nlogged in to FastComments attaches the account to them. Unclaimed accounts, and their keys, are\ndeleted 72 hours after creation. Until claimed, the account has the standard trial limits.",
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateAgentTenantBody"
 							}
 						}
 					}

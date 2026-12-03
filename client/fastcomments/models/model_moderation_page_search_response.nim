@@ -26,7 +26,12 @@ proc to*(node: JsonNode, T: typedesc[ModerationPageSearchResponse]): ModerationP
   result = ModerationPageSearchResponse()
   if node.kind == JObject:
     if node.hasKey("pages"):
-      result.pages = to(node["pages"], seq[ModerationPageSearchProjected])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["pages"]
+      if arrayNode.kind == JArray:
+        result.pages = @[]
+        for item in arrayNode.items:
+          result.pages.add(to(item, ModerationPageSearchProjected))
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
 

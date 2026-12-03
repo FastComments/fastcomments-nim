@@ -12,13 +12,13 @@ import tables
 import marshal
 import options
 
+import model_api_custom_email_template
 import model_api_status
-import model_custom_email_template
 
 type GetEmailTemplatesResponse* = object
   ## 
   status*: APIStatus
-  emailTemplates*: seq[CustomEmailTemplate]
+  emailTemplates*: seq[APICustomEmailTemplate]
 
 
 # Custom JSON deserialization for GetEmailTemplatesResponse with custom field names
@@ -33,7 +33,7 @@ proc to*(node: JsonNode, T: typedesc[GetEmailTemplatesResponse]): GetEmailTempla
       if arrayNode.kind == JArray:
         result.emailTemplates = @[]
         for item in arrayNode.items:
-          result.emailTemplates.add(to(item, CustomEmailTemplate))
+          result.emailTemplates.add(to(item, APICustomEmailTemplate))
 
 # Custom JSON serialization for GetEmailTemplatesResponse with custom field names
 proc `%`*(obj: GetEmailTemplatesResponse): JsonNode =

@@ -30,7 +30,12 @@ proc to*(node: JsonNode, T: typedesc[FeedPostMediaItem]): FeedPostMediaItem =
     if node.hasKey("linkUrl") and node["linkUrl"].kind != JNull:
       result.linkUrl = some(to(node["linkUrl"], typeof(result.linkUrl.get())))
     if node.hasKey("sizes"):
-      result.sizes = to(node["sizes"], seq[FeedPostMediaItemAsset])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["sizes"]
+      if arrayNode.kind == JArray:
+        result.sizes = @[]
+        for item in arrayNode.items:
+          result.sizes.add(to(item, FeedPostMediaItemAsset))
 
 # Custom JSON serialization for FeedPostMediaItem with custom field names
 proc `%`*(obj: FeedPostMediaItem): JsonNode =

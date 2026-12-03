@@ -13,9 +13,11 @@ import marshal
 import options
 
 import model_api_status
+import model_page_react_user
 
 type GetV1PageLikes* = object
   ## 
+  users*: Option[seq[PageReactUser]] ## Most recent first. Present when includeUserInfo is passed. Capped at 100 reacts.
   urlIdWS*: string
   didLike*: bool
   commentCount*: int
@@ -27,6 +29,14 @@ type GetV1PageLikes* = object
 proc to*(node: JsonNode, T: typedesc[GetV1PageLikes]): GetV1PageLikes =
   result = GetV1PageLikes()
   if node.kind == JObject:
+    if node.hasKey("users") and node["users"].kind != JNull:
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["users"]
+      if arrayNode.kind == JArray:
+        var arr: seq[PageReactUser] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, PageReactUser))
+        result.users = some(arr)
     if node.hasKey("urlIdWS"):
       result.urlIdWS = to(node["urlIdWS"], string)
     if node.hasKey("didLike"):
@@ -41,6 +51,8 @@ proc to*(node: JsonNode, T: typedesc[GetV1PageLikes]): GetV1PageLikes =
 # Custom JSON serialization for GetV1PageLikes with custom field names
 proc `%`*(obj: GetV1PageLikes): JsonNode =
   result = newJObject()
+  if obj.users.isSome():
+    result["users"] = %obj.users.get()
   result["urlIdWS"] = %obj.urlIdWS
   result["didLike"] = %obj.didLike
   result["commentCount"] = %obj.commentCount

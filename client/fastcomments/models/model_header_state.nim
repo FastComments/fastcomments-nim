@@ -40,7 +40,12 @@ proc to*(node: JsonNode, T: typedesc[HeaderState]): HeaderState =
     if node.hasKey("userIdWS"):
       result.userIdWS = to(node["userIdWS"], string)
     if node.hasKey("notificationCounts"):
-      result.notificationCounts = to(node["notificationCounts"], seq[NotificationAndCount])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["notificationCounts"]
+      if arrayNode.kind == JArray:
+        result.notificationCounts = @[]
+        for item in arrayNode.items:
+          result.notificationCounts.add(to(item, NotificationAndCount))
     if node.hasKey("accountNotifications"):
       # Array of types with custom JSON - manually iterate and deserialize
       let arrayNode = node["accountNotifications"]

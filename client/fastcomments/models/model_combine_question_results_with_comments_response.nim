@@ -12,13 +12,13 @@ import tables
 import marshal
 import options
 
+import model_api_question_results_with_comments
 import model_api_status
-import model_find_comments_by_range_response
 
 type CombineQuestionResultsWithCommentsResponse* = object
   ## 
   status*: APIStatus
-  data*: FindCommentsByRangeResponse
+  data*: APIQuestionResultsWithComments
 
 
 # Custom JSON deserialization for CombineQuestionResultsWithCommentsResponse with custom field names
@@ -28,7 +28,7 @@ proc to*(node: JsonNode, T: typedesc[CombineQuestionResultsWithCommentsResponse]
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("data"):
-      result.data = to(node["data"], FindCommentsByRangeResponse)
+      result.data = to(node["data"], APIQuestionResultsWithComments)
 
 # Custom JSON serialization for CombineQuestionResultsWithCommentsResponse with custom field names
 proc `%`*(obj: CombineQuestionResultsWithCommentsResponse): JsonNode =

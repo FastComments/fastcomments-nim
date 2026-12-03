@@ -30,7 +30,12 @@ proc to*(node: JsonNode, T: typedesc[AggregationResponse]): AggregationResponse 
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("data"):
-      result.data = to(node["data"], seq[AggregationItem])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["data"]
+      if arrayNode.kind == JArray:
+        result.data = @[]
+        for item in arrayNode.items:
+          result.data.add(to(item, AggregationItem))
     if node.hasKey("stats") and node["stats"].kind != JNull:
       result.stats = some(to(node["stats"], typeof(result.stats.get())))
 

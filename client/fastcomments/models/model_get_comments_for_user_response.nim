@@ -12,10 +12,26 @@ import tables
 import marshal
 import options
 
-import model_any_type
+import model_custom_config_parameters
+import model_public_comment_with_page
+import model_user_session_info
 
 type GetCommentsForUserResponse* = object
   ## 
+  status*: string
+  code*: Option[string]
+  reason*: Option[string]
+  comments*: seq[PublicCommentWithPage]
+  user*: Option[UserSessionInfo]
+  includesPastPages*: Option[bool]
+  isDemo*: Option[bool]
+  customConfig*: Option[CustomConfigParameters]
+  commentCount*: Option[int]
+  isWhiteLabeled*: Option[bool]
+  isSiteAdmin*: Option[bool]
+  isProd*: Option[bool]
+  isCrawler*: Option[bool]
+  hasMore*: Option[bool]
   moderatingTenantIds*: Option[seq[string]]
 
 
@@ -23,12 +39,71 @@ type GetCommentsForUserResponse* = object
 proc to*(node: JsonNode, T: typedesc[GetCommentsForUserResponse]): GetCommentsForUserResponse =
   result = GetCommentsForUserResponse()
   if node.kind == JObject:
+    if node.hasKey("status"):
+      result.status = to(node["status"], string)
+    if node.hasKey("code") and node["code"].kind != JNull:
+      result.code = some(to(node["code"], typeof(result.code.get())))
+    if node.hasKey("reason") and node["reason"].kind != JNull:
+      result.reason = some(to(node["reason"], typeof(result.reason.get())))
+    if node.hasKey("comments"):
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["comments"]
+      if arrayNode.kind == JArray:
+        result.comments = @[]
+        for item in arrayNode.items:
+          result.comments.add(to(item, PublicCommentWithPage))
+    if node.hasKey("user") and node["user"].kind != JNull:
+      result.user = some(to(node["user"], typeof(result.user.get())))
+    if node.hasKey("includesPastPages") and node["includesPastPages"].kind != JNull:
+      result.includesPastPages = some(to(node["includesPastPages"], typeof(result.includesPastPages.get())))
+    if node.hasKey("isDemo") and node["isDemo"].kind != JNull:
+      result.isDemo = some(to(node["isDemo"], typeof(result.isDemo.get())))
+    if node.hasKey("customConfig") and node["customConfig"].kind != JNull:
+      result.customConfig = some(to(node["customConfig"], typeof(result.customConfig.get())))
+    if node.hasKey("commentCount") and node["commentCount"].kind != JNull:
+      result.commentCount = some(to(node["commentCount"], typeof(result.commentCount.get())))
+    if node.hasKey("isWhiteLabeled") and node["isWhiteLabeled"].kind != JNull:
+      result.isWhiteLabeled = some(to(node["isWhiteLabeled"], typeof(result.isWhiteLabeled.get())))
+    if node.hasKey("isSiteAdmin") and node["isSiteAdmin"].kind != JNull:
+      result.isSiteAdmin = some(to(node["isSiteAdmin"], typeof(result.isSiteAdmin.get())))
+    if node.hasKey("isProd") and node["isProd"].kind != JNull:
+      result.isProd = some(to(node["isProd"], typeof(result.isProd.get())))
+    if node.hasKey("isCrawler") and node["isCrawler"].kind != JNull:
+      result.isCrawler = some(to(node["isCrawler"], typeof(result.isCrawler.get())))
+    if node.hasKey("hasMore") and node["hasMore"].kind != JNull:
+      result.hasMore = some(to(node["hasMore"], typeof(result.hasMore.get())))
     if node.hasKey("moderatingTenantIds") and node["moderatingTenantIds"].kind != JNull:
       result.moderatingTenantIds = some(to(node["moderatingTenantIds"], typeof(result.moderatingTenantIds.get())))
 
 # Custom JSON serialization for GetCommentsForUserResponse with custom field names
 proc `%`*(obj: GetCommentsForUserResponse): JsonNode =
   result = newJObject()
+  result["status"] = %obj.status
+  if obj.code.isSome():
+    result["code"] = %obj.code.get()
+  if obj.reason.isSome():
+    result["reason"] = %obj.reason.get()
+  result["comments"] = %obj.comments
+  if obj.user.isSome():
+    result["user"] = %obj.user.get()
+  if obj.includesPastPages.isSome():
+    result["includesPastPages"] = %obj.includesPastPages.get()
+  if obj.isDemo.isSome():
+    result["isDemo"] = %obj.isDemo.get()
+  if obj.customConfig.isSome():
+    result["customConfig"] = %obj.customConfig.get()
+  if obj.commentCount.isSome():
+    result["commentCount"] = %obj.commentCount.get()
+  if obj.isWhiteLabeled.isSome():
+    result["isWhiteLabeled"] = %obj.isWhiteLabeled.get()
+  if obj.isSiteAdmin.isSome():
+    result["isSiteAdmin"] = %obj.isSiteAdmin.get()
+  if obj.isProd.isSome():
+    result["isProd"] = %obj.isProd.get()
+  if obj.isCrawler.isSome():
+    result["isCrawler"] = %obj.isCrawler.get()
+  if obj.hasMore.isSome():
+    result["hasMore"] = %obj.hasMore.get()
   if obj.moderatingTenantIds.isSome():
     result["moderatingTenantIds"] = %obj.moderatingTenantIds.get()
 

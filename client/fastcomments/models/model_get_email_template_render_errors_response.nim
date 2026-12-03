@@ -28,7 +28,12 @@ proc to*(node: JsonNode, T: typedesc[GetEmailTemplateRenderErrorsResponse]): Get
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("renderErrors"):
-      result.renderErrors = to(node["renderErrors"], seq[EmailTemplateRenderErrorResponse])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["renderErrors"]
+      if arrayNode.kind == JArray:
+        result.renderErrors = @[]
+        for item in arrayNode.items:
+          result.renderErrors.add(to(item, EmailTemplateRenderErrorResponse))
 
 # Custom JSON serialization for GetEmailTemplateRenderErrorsResponse with custom field names
 proc `%`*(obj: GetEmailTemplateRenderErrorsResponse): JsonNode =

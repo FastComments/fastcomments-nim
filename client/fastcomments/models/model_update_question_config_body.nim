@@ -13,23 +13,28 @@ import marshal
 import options
 
 import model_any_type
-import model_question_config_custom_options_inner
+import model_create_question_config_body_custom_options_inner
+import model_question_condition
+import model_sub_question_condition
 
 type UpdateQuestionConfigBody* = object
   ## 
   name*: Option[string]
   question*: Option[string]
   helpText*: Option[string]
-  `type`*: Option[string]
+  `type`*: Option[string] ## One of nps, slider, star, thumbs, choice, multi, emoji, scale.
   numStars*: Option[float64]
   min*: Option[float64]
   max*: Option[float64]
   defaultValue*: Option[float64]
   labelNegative*: Option[string]
   labelPositive*: Option[string]
-  customOptions*: Option[seq[QuestionConfigCustomOptionsInner]]
+  customOptions*: Option[seq[CreateQuestionConfigBodyCustomOptionsInner]]
   subQuestionIds*: Option[seq[string]]
   alwaysShowSubQuestions*: Option[bool]
+  subQuestionConditions*: Option[seq[SubQuestionCondition]]
+  commentBoxCondition*: Option[QuestionCondition]
+  commentBoxPrompt*: Option[string]
   reportingOrder*: Option[float64]
 
 
@@ -63,6 +68,18 @@ proc to*(node: JsonNode, T: typedesc[UpdateQuestionConfigBody]): UpdateQuestionC
       result.subQuestionIds = some(to(node["subQuestionIds"], typeof(result.subQuestionIds.get())))
     if node.hasKey("alwaysShowSubQuestions") and node["alwaysShowSubQuestions"].kind != JNull:
       result.alwaysShowSubQuestions = some(to(node["alwaysShowSubQuestions"], typeof(result.alwaysShowSubQuestions.get())))
+    if node.hasKey("subQuestionConditions") and node["subQuestionConditions"].kind != JNull:
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["subQuestionConditions"]
+      if arrayNode.kind == JArray:
+        var arr: seq[SubQuestionCondition] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, SubQuestionCondition))
+        result.subQuestionConditions = some(arr)
+    if node.hasKey("commentBoxCondition") and node["commentBoxCondition"].kind != JNull:
+      result.commentBoxCondition = some(to(node["commentBoxCondition"], typeof(result.commentBoxCondition.get())))
+    if node.hasKey("commentBoxPrompt") and node["commentBoxPrompt"].kind != JNull:
+      result.commentBoxPrompt = some(to(node["commentBoxPrompt"], typeof(result.commentBoxPrompt.get())))
     if node.hasKey("reportingOrder") and node["reportingOrder"].kind != JNull:
       result.reportingOrder = some(to(node["reportingOrder"], typeof(result.reportingOrder.get())))
 
@@ -95,6 +112,12 @@ proc `%`*(obj: UpdateQuestionConfigBody): JsonNode =
     result["subQuestionIds"] = %obj.subQuestionIds.get()
   if obj.alwaysShowSubQuestions.isSome():
     result["alwaysShowSubQuestions"] = %obj.alwaysShowSubQuestions.get()
+  if obj.subQuestionConditions.isSome():
+    result["subQuestionConditions"] = %obj.subQuestionConditions.get()
+  if obj.commentBoxCondition.isSome():
+    result["commentBoxCondition"] = %obj.commentBoxCondition.get()
+  if obj.commentBoxPrompt.isSome():
+    result["commentBoxPrompt"] = %obj.commentBoxPrompt.get()
   if obj.reportingOrder.isSome():
     result["reportingOrder"] = %obj.reportingOrder.get()
 

@@ -25,6 +25,8 @@ import ../models/model_change_comment_pin_status_response
 import ../models/model_check_blocked_comments_response
 import ../models/model_comment_data
 import ../models/model_comment_text_update_request
+import ../models/model_comment_translations_request
+import ../models/model_comment_translations_response
 import ../models/model_create_feed_post_params
 import ../models/model_create_feed_post_response
 import ../models/model_create_v1_page_react
@@ -37,6 +39,7 @@ import ../models/model_get_event_log_response
 import ../models/model_get_gifs_search_response
 import ../models/model_get_gifs_trending_response
 import ../models/model_get_my_notifications_response
+import ../models/model_get_poll_voter_names_success_response
 import ../models/model_get_public_pages_response
 import ../models/model_get_translations_response
 import ../models/model_get_user_notification_count_response
@@ -45,6 +48,7 @@ import ../models/model_get_v1_page_likes
 import ../models/model_get_v2_page_react_users_response
 import ../models/model_get_v2_page_reacts
 import ../models/model_gif_get_large_response
+import ../models/model_page_react_include_user_info
 import ../models/model_page_users_info_response
 import ../models/model_page_users_offline_response
 import ../models/model_page_users_online_response
@@ -70,6 +74,8 @@ import ../models/model_upload_image_response
 import ../models/model_user_reacts_response
 import ../models/model_vote_body_params
 import ../models/model_vote_delete_response
+import ../models/model_vote_poll_body
+import ../models/model_vote_poll_response
 import ../models/model_vote_response
 
 const basepath = "https://fastcomments.com"
@@ -116,10 +122,12 @@ proc checkedCommentsForBlocked*(httpClient: HttpClient, tenantId: string, commen
 type CreateCommentPublicOptions* = object
   sessionId*: string
   sso*: string
+  locale*: string
 
 proc createCommentPublic*(httpClient: HttpClient, tenantId: string, urlId: string, broadcastId: string, commentData: CommentData, options: CreateCommentPublicOptions): (Option[SaveCommentsResponseWithPresence], Response) =
   let sessionId = options.sessionId
   let sso = options.sso
+  let locale = options.locale
   ## 
   httpClient.headers["Content-Type"] = "application/json"
   var query_params_list: seq[(string, string)] = @[]
@@ -129,6 +137,8 @@ proc createCommentPublic*(httpClient: HttpClient, tenantId: string, urlId: strin
     query_params_list.add(("sessionId", $sessionId))
   if $sso != "":
     query_params_list.add(("sso", $sso))
+  if $locale != "":
+    query_params_list.add(("locale", $locale))
   let url_encoded_query_params = encodeQuery(query_params_list)
 
   let response = httpClient.post(basepath & fmt"/comments/{tenantId}" & "?" & url_encoded_query_params, $(%commentData))
@@ -155,25 +165,41 @@ proc createFeedPostPublic*(httpClient: HttpClient, tenantId: string, createFeedP
   constructResult[CreateFeedPostResponse](response)
 
 
-proc createV1PageReact*(httpClient: HttpClient, tenantId: string, urlId: string, title: string = ""): (Option[CreateV1PageReact], Response) =
+type CreateV1PageReactOptions* = object
+  title*: string
+  sso*: string
+
+proc createV1PageReact*(httpClient: HttpClient, tenantId: string, urlId: string, options: CreateV1PageReactOptions): (Option[CreateV1PageReact], Response) =
+  let title = options.title
+  let sso = options.sso
   ## 
   var query_params_list: seq[(string, string)] = @[]
   query_params_list.add(("urlId", $urlId))
   if $title != "":
     query_params_list.add(("title", $title))
+  if $sso != "":
+    query_params_list.add(("sso", $sso))
   let url_encoded_query_params = encodeQuery(query_params_list)
 
   let response = httpClient.post(basepath & fmt"/page-reacts/v1/likes/{tenantId}" & "?" & url_encoded_query_params)
   constructResult[CreateV1PageReact](response)
 
 
-proc createV2PageReact*(httpClient: HttpClient, tenantId: string, urlId: string, id: string, title: string = ""): (Option[CreateV1PageReact], Response) =
+type CreateV2PageReactOptions* = object
+  title*: string
+  sso*: string
+
+proc createV2PageReact*(httpClient: HttpClient, tenantId: string, urlId: string, id: string, options: CreateV2PageReactOptions): (Option[CreateV1PageReact], Response) =
+  let title = options.title
+  let sso = options.sso
   ## 
   var query_params_list: seq[(string, string)] = @[]
   query_params_list.add(("urlId", $urlId))
   query_params_list.add(("id", $id))
   if $title != "":
     query_params_list.add(("title", $title))
+  if $sso != "":
+    query_params_list.add(("sso", $sso))
   let url_encoded_query_params = encodeQuery(query_params_list)
 
   let response = httpClient.post(basepath & fmt"/page-reacts/v2/{tenantId}" & "?" & url_encoded_query_params)
@@ -240,21 +266,25 @@ proc deleteFeedPostPublic*(httpClient: HttpClient, tenantId: string, postId: str
   constructResult[DeleteFeedPostPublicResponse](response)
 
 
-proc deleteV1PageReact*(httpClient: HttpClient, tenantId: string, urlId: string): (Option[CreateV1PageReact], Response) =
+proc deleteV1PageReact*(httpClient: HttpClient, tenantId: string, urlId: string, sso: string = ""): (Option[CreateV1PageReact], Response) =
   ## 
   var query_params_list: seq[(string, string)] = @[]
   query_params_list.add(("urlId", $urlId))
+  if $sso != "":
+    query_params_list.add(("sso", $sso))
   let url_encoded_query_params = encodeQuery(query_params_list)
 
   let response = httpClient.delete(basepath & fmt"/page-reacts/v1/likes/{tenantId}" & "?" & url_encoded_query_params)
   constructResult[CreateV1PageReact](response)
 
 
-proc deleteV2PageReact*(httpClient: HttpClient, tenantId: string, urlId: string, id: string): (Option[CreateV1PageReact], Response) =
+proc deleteV2PageReact*(httpClient: HttpClient, tenantId: string, urlId: string, id: string, sso: string = ""): (Option[CreateV1PageReact], Response) =
   ## 
   var query_params_list: seq[(string, string)] = @[]
   query_params_list.add(("urlId", $urlId))
   query_params_list.add(("id", $id))
+  if $sso != "":
+    query_params_list.add(("sso", $sso))
   let url_encoded_query_params = encodeQuery(query_params_list)
 
   let response = httpClient.delete(basepath & fmt"/page-reacts/v2/{tenantId}" & "?" & url_encoded_query_params)
@@ -371,6 +401,8 @@ type GetCommentsPublicOptions* = object
   customConfigStr*: string
   afterCommentId*: string
   beforeCommentId*: string
+  questionId*: string
+  questionValue*: int
 
 proc getCommentsPublic*(httpClient: HttpClient, tenantId: string, urlId: string, options: GetCommentsPublicOptions): (Option[GetCommentsResponseWithPresencePublicComment], Response) =
   let page = options.page
@@ -399,6 +431,8 @@ proc getCommentsPublic*(httpClient: HttpClient, tenantId: string, urlId: string,
   let customConfigStr = options.customConfigStr
   let afterCommentId = options.afterCommentId
   let beforeCommentId = options.beforeCommentId
+  let questionId = options.questionId
+  let questionValue = options.questionValue
   ## 
   var query_params_list: seq[(string, string)] = @[]
   query_params_list.add(("urlId", $urlId))
@@ -454,6 +488,10 @@ proc getCommentsPublic*(httpClient: HttpClient, tenantId: string, urlId: string,
     query_params_list.add(("afterCommentId", $afterCommentId))
   if $beforeCommentId != "":
     query_params_list.add(("beforeCommentId", $beforeCommentId))
+  if $questionId != "":
+    query_params_list.add(("questionId", $questionId))
+  if $questionValue != "":
+    query_params_list.add(("questionValue", $questionValue))
   let url_encoded_query_params = encodeQuery(query_params_list)
 
   let response = httpClient.get(basepath & fmt"/comments/{tenantId}" & "?" & url_encoded_query_params)
@@ -663,6 +701,33 @@ proc getPagesPublic*(httpClient: HttpClient, tenantId: string, options: GetPages
   constructResult[GetPublicPagesResponse](response)
 
 
+type GetPollVotersOptions* = object
+  urlId*: string
+  page*: int
+  search*: string
+  sso*: string
+
+proc getPollVoters*(httpClient: HttpClient, tenantId: string, commentId: string, options: GetPollVotersOptions): (Option[GetPollVoterNamesSuccessResponse], Response) =
+  let urlId = options.urlId
+  let page = options.page
+  let search = options.search
+  let sso = options.sso
+  ## 
+  var query_params_list: seq[(string, string)] = @[]
+  if $urlId != "":
+    query_params_list.add(("urlId", $urlId))
+  if $page != "":
+    query_params_list.add(("page", $page))
+  if $search != "":
+    query_params_list.add(("search", $search))
+  if $sso != "":
+    query_params_list.add(("sso", $sso))
+  let url_encoded_query_params = encodeQuery(query_params_list)
+
+  let response = httpClient.get(basepath & fmt"/polls/{tenantId}/{commentId}/voters" & "?" & url_encoded_query_params)
+  constructResult[GetPollVoterNamesSuccessResponse](response)
+
+
 type GetTranslationsOptions* = object
   locale*: string
   useFullTranslationIds*: bool
@@ -791,31 +856,53 @@ proc getUsersInfo*(httpClient: HttpClient, tenantId: string, ids: string): (Opti
   constructResult[PageUsersInfoResponse](response)
 
 
-proc getV1PageLikes*(httpClient: HttpClient, tenantId: string, urlId: string): (Option[GetV1PageLikes], Response) =
+type GetV1PageLikesOptions* = object
+  sso*: string
+  includeUserInfo*: PageReactIncludeUserInfo
+
+proc getV1PageLikes*(httpClient: HttpClient, tenantId: string, urlId: string, options: GetV1PageLikesOptions): (Option[GetV1PageLikes], Response) =
+  let sso = options.sso
+  let includeUserInfo = options.includeUserInfo
   ## 
   var query_params_list: seq[(string, string)] = @[]
   query_params_list.add(("urlId", $urlId))
+  if $sso != "":
+    query_params_list.add(("sso", $sso))
+  if $includeUserInfo != "":
+    query_params_list.add(("includeUserInfo", $includeUserInfo))
   let url_encoded_query_params = encodeQuery(query_params_list)
 
   let response = httpClient.get(basepath & fmt"/page-reacts/v1/likes/{tenantId}" & "?" & url_encoded_query_params)
   constructResult[GetV1PageLikes](response)
 
 
-proc getV2PageReactUsers*(httpClient: HttpClient, tenantId: string, urlId: string, id: string): (Option[GetV2PageReactUsersResponse], Response) =
+proc getV2PageReactUsers*(httpClient: HttpClient, tenantId: string, urlId: string, id: string, sso: string = ""): (Option[GetV2PageReactUsersResponse], Response) =
   ## 
   var query_params_list: seq[(string, string)] = @[]
   query_params_list.add(("urlId", $urlId))
   query_params_list.add(("id", $id))
+  if $sso != "":
+    query_params_list.add(("sso", $sso))
   let url_encoded_query_params = encodeQuery(query_params_list)
 
   let response = httpClient.get(basepath & fmt"/page-reacts/v2/{tenantId}/list" & "?" & url_encoded_query_params)
   constructResult[GetV2PageReactUsersResponse](response)
 
 
-proc getV2PageReacts*(httpClient: HttpClient, tenantId: string, urlId: string): (Option[GetV2PageReacts], Response) =
+type GetV2PageReactsOptions* = object
+  sso*: string
+  includeUserInfo*: PageReactIncludeUserInfo
+
+proc getV2PageReacts*(httpClient: HttpClient, tenantId: string, urlId: string, options: GetV2PageReactsOptions): (Option[GetV2PageReacts], Response) =
+  let sso = options.sso
+  let includeUserInfo = options.includeUserInfo
   ## 
   var query_params_list: seq[(string, string)] = @[]
   query_params_list.add(("urlId", $urlId))
+  if $sso != "":
+    query_params_list.add(("sso", $sso))
+  if $includeUserInfo != "":
+    query_params_list.add(("includeUserInfo", $includeUserInfo))
   let url_encoded_query_params = encodeQuery(query_params_list)
 
   let response = httpClient.get(basepath & fmt"/page-reacts/v2/{tenantId}" & "?" & url_encoded_query_params)
@@ -974,6 +1061,27 @@ proc setCommentText*(httpClient: HttpClient, tenantId: string, commentId: string
   constructResult[PublicAPISetCommentTextResponse](response)
 
 
+type TranslateCommentsOptions* = object
+  sso*: string
+  locale*: string
+
+proc translateComments*(httpClient: HttpClient, tenantId: string, urlId: string, commentTranslationsRequest: CommentTranslationsRequest, options: TranslateCommentsOptions): (Option[CommentTranslationsResponse], Response) =
+  let sso = options.sso
+  let locale = options.locale
+  ## 
+  httpClient.headers["Content-Type"] = "application/json"
+  var query_params_list: seq[(string, string)] = @[]
+  query_params_list.add(("urlId", $urlId))
+  if $sso != "":
+    query_params_list.add(("sso", $sso))
+  if $locale != "":
+    query_params_list.add(("locale", $locale))
+  let url_encoded_query_params = encodeQuery(query_params_list)
+
+  let response = httpClient.post(basepath & fmt"/comments/{tenantId}/translations" & "?" & url_encoded_query_params, $(%commentTranslationsRequest))
+  constructResult[CommentTranslationsResponse](response)
+
+
 proc unBlockCommentPublic*(httpClient: HttpClient, tenantId: string, commentId: string, publicBlockFromCommentParams: PublicBlockFromCommentParams, sso: string = ""): (Option[UnblockSuccess], Response) =
   ## 
   httpClient.headers["Content-Type"] = "application/json"
@@ -1113,4 +1221,28 @@ proc voteComment*(httpClient: HttpClient, tenantId: string, commentId: string, u
 
   let response = httpClient.post(basepath & fmt"/comments/{tenantId}/{commentId}/vote" & "?" & url_encoded_query_params, $(%voteBodyParams))
   constructResult[VoteResponse](response)
+
+
+type VotePollOptions* = object
+  urlId*: string
+  broadcastId*: string
+  sso*: string
+
+proc votePoll*(httpClient: HttpClient, tenantId: string, commentId: string, votePollBody: VotePollBody, options: VotePollOptions): (Option[VotePollResponse], Response) =
+  let urlId = options.urlId
+  let broadcastId = options.broadcastId
+  let sso = options.sso
+  ## 
+  httpClient.headers["Content-Type"] = "application/json"
+  var query_params_list: seq[(string, string)] = @[]
+  if $urlId != "":
+    query_params_list.add(("urlId", $urlId))
+  if $broadcastId != "":
+    query_params_list.add(("broadcastId", $broadcastId))
+  if $sso != "":
+    query_params_list.add(("sso", $sso))
+  let url_encoded_query_params = encodeQuery(query_params_list)
+
+  let response = httpClient.put(basepath & fmt"/polls/{tenantId}/{commentId}/vote" & "?" & url_encoded_query_params, $(%votePollBody))
+  constructResult[VotePollResponse](response)
 

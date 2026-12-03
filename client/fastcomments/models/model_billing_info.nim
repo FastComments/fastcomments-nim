@@ -23,6 +23,7 @@ type BillingInfo* = object
   country*: string
   currency*: Option[string] ## Currency for invoices.
   email*: Option[string] ## Email for invoices.
+  vatId*: Option[string] ## VAT / Tax ID for invoices. Only persisted once Stripe has accepted it.
 
 
 # Custom JSON deserialization for BillingInfo with custom field names
@@ -45,6 +46,8 @@ proc to*(node: JsonNode, T: typedesc[BillingInfo]): BillingInfo =
       result.currency = some(to(node["currency"], typeof(result.currency.get())))
     if node.hasKey("email") and node["email"].kind != JNull:
       result.email = some(to(node["email"], typeof(result.email.get())))
+    if node.hasKey("vatId") and node["vatId"].kind != JNull:
+      result.vatId = some(to(node["vatId"], typeof(result.vatId.get())))
 
 # Custom JSON serialization for BillingInfo with custom field names
 proc `%`*(obj: BillingInfo): JsonNode =
@@ -59,4 +62,6 @@ proc `%`*(obj: BillingInfo): JsonNode =
     result["currency"] = %obj.currency.get()
   if obj.email.isSome():
     result["email"] = %obj.email.get()
+  if obj.vatId.isSome():
+    result["vatId"] = %obj.vatId.get()
 

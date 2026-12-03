@@ -40,6 +40,10 @@ type APIAuditLog* = object
   description*: Option[string]
   serverStartDate*: Option[string]
   objectDetails*: Option[Table[string, JsonNode]] ## Construct a type with a set of properties K of type T
+  targetId*: Option[string]
+  targetLabel*: Option[string]
+  ua*: Option[string]
+  sIdHashed*: Option[string]
 
 func `%`*(v: CrudType): JsonNode =
   result = case v:
@@ -104,8 +108,8 @@ proc to*(node: JsonNode, T: typedesc[`From`]): `From` =
 proc to*(node: JsonNode, T: typedesc[APIAuditLog]): APIAuditLog =
   result = APIAuditLog()
   if node.kind == JObject:
-    if node.hasKey("_id"):
-      result.id = to(node["_id"], string)
+    if node.hasKey("id"):
+      result.id = to(node["id"], string)
     if node.hasKey("userId") and node["userId"].kind != JNull:
       result.userId = some(to(node["userId"], typeof(result.userId.get())))
     if node.hasKey("username") and node["username"].kind != JNull:
@@ -128,11 +132,19 @@ proc to*(node: JsonNode, T: typedesc[APIAuditLog]): APIAuditLog =
       result.serverStartDate = some(to(node["serverStartDate"], typeof(result.serverStartDate.get())))
     if node.hasKey("objectDetails") and node["objectDetails"].kind != JNull:
       result.objectDetails = some(to(node["objectDetails"], typeof(result.objectDetails.get())))
+    if node.hasKey("targetId") and node["targetId"].kind != JNull:
+      result.targetId = some(to(node["targetId"], typeof(result.targetId.get())))
+    if node.hasKey("targetLabel") and node["targetLabel"].kind != JNull:
+      result.targetLabel = some(to(node["targetLabel"], typeof(result.targetLabel.get())))
+    if node.hasKey("ua") and node["ua"].kind != JNull:
+      result.ua = some(to(node["ua"], typeof(result.ua.get())))
+    if node.hasKey("sIdHashed") and node["sIdHashed"].kind != JNull:
+      result.sIdHashed = some(to(node["sIdHashed"], typeof(result.sIdHashed.get())))
 
 # Custom JSON serialization for APIAuditLog with custom field names
 proc `%`*(obj: APIAuditLog): JsonNode =
   result = newJObject()
-  result["_id"] = %obj.id
+  result["id"] = %obj.id
   if obj.userId.isSome():
     result["userId"] = %obj.userId.get()
   if obj.username.isSome():
@@ -153,4 +165,12 @@ proc `%`*(obj: APIAuditLog): JsonNode =
     result["serverStartDate"] = %obj.serverStartDate.get()
   if obj.objectDetails.isSome():
     result["objectDetails"] = %obj.objectDetails.get()
+  if obj.targetId.isSome():
+    result["targetId"] = %obj.targetId.get()
+  if obj.targetLabel.isSome():
+    result["targetLabel"] = %obj.targetLabel.get()
+  if obj.ua.isSome():
+    result["ua"] = %obj.ua.get()
+  if obj.sIdHashed.isSome():
+    result["sIdHashed"] = %obj.sIdHashed.get()
 

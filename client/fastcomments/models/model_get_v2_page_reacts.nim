@@ -13,9 +13,11 @@ import marshal
 import options
 
 import model_api_status
+import model_page_custom_react_user
 
 type GetV2PageReacts* = object
   ## 
+  users*: Option[seq[PageCustomReactUser]] ## One entry per react, most recent first. Present when includeUserInfo is passed. Capped at 100 reacts.
   reactedIds*: Option[seq[string]]
   counts*: Option[Table[string, float64]] ## Construct a type with a set of properties K of type T
   status*: APIStatus
@@ -25,6 +27,14 @@ type GetV2PageReacts* = object
 proc to*(node: JsonNode, T: typedesc[GetV2PageReacts]): GetV2PageReacts =
   result = GetV2PageReacts()
   if node.kind == JObject:
+    if node.hasKey("users") and node["users"].kind != JNull:
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["users"]
+      if arrayNode.kind == JArray:
+        var arr: seq[PageCustomReactUser] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, PageCustomReactUser))
+        result.users = some(arr)
     if node.hasKey("reactedIds") and node["reactedIds"].kind != JNull:
       result.reactedIds = some(to(node["reactedIds"], typeof(result.reactedIds.get())))
     if node.hasKey("counts") and node["counts"].kind != JNull:
@@ -35,6 +45,8 @@ proc to*(node: JsonNode, T: typedesc[GetV2PageReacts]): GetV2PageReacts =
 # Custom JSON serialization for GetV2PageReacts with custom field names
 proc `%`*(obj: GetV2PageReacts): JsonNode =
   result = newJObject()
+  if obj.users.isSome():
+    result["users"] = %obj.users.get()
   if obj.reactedIds.isSome():
     result["reactedIds"] = %obj.reactedIds.get()
   if obj.counts.isSome():

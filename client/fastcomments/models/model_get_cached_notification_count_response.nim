@@ -13,12 +13,12 @@ import marshal
 import options
 
 import model_api_status
-import model_user_notification_count
+import model_api_user_notification_count
 
 type GetCachedNotificationCountResponse* = object
   ## 
   status*: APIStatus
-  data*: UserNotificationCount
+  data*: APIUserNotificationCount
 
 
 # Custom JSON deserialization for GetCachedNotificationCountResponse with custom field names
@@ -28,7 +28,7 @@ proc to*(node: JsonNode, T: typedesc[GetCachedNotificationCountResponse]): GetCa
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("data"):
-      result.data = to(node["data"], UserNotificationCount)
+      result.data = to(node["data"], APIUserNotificationCount)
 
 # Custom JSON serialization for GetCachedNotificationCountResponse with custom field names
 proc `%`*(obj: GetCachedNotificationCountResponse): JsonNode =

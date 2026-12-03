@@ -12,13 +12,13 @@ import tables
 import marshal
 import options
 
+import model_api_pending_webhook_event
 import model_api_status
-import model_pending_comment_to_sync_outbound
 
 type GetPendingWebhookEventsResponse* = object
   ## 
   status*: APIStatus
-  pendingWebhookEvents*: seq[PendingCommentToSyncOutbound]
+  pendingWebhookEvents*: seq[APIPendingWebhookEvent]
 
 
 # Custom JSON deserialization for GetPendingWebhookEventsResponse with custom field names
@@ -33,7 +33,7 @@ proc to*(node: JsonNode, T: typedesc[GetPendingWebhookEventsResponse]): GetPendi
       if arrayNode.kind == JArray:
         result.pendingWebhookEvents = @[]
         for item in arrayNode.items:
-          result.pendingWebhookEvents.add(to(item, PendingCommentToSyncOutbound))
+          result.pendingWebhookEvents.add(to(item, APIPendingWebhookEvent))
 
 # Custom JSON serialization for GetPendingWebhookEventsResponse with custom field names
 proc `%`*(obj: GetPendingWebhookEventsResponse): JsonNode =

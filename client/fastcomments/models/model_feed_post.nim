@@ -62,9 +62,21 @@ proc to*(node: JsonNode, T: typedesc[FeedPost]): FeedPost =
     if node.hasKey("contentHTML") and node["contentHTML"].kind != JNull:
       result.contentHTML = some(to(node["contentHTML"], typeof(result.contentHTML.get())))
     if node.hasKey("media") and node["media"].kind != JNull:
-      result.media = some(to(node["media"], typeof(result.media.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["media"]
+      if arrayNode.kind == JArray:
+        var arr: seq[FeedPostMediaItem] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, FeedPostMediaItem))
+        result.media = some(arr)
     if node.hasKey("links") and node["links"].kind != JNull:
-      result.links = some(to(node["links"], typeof(result.links.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["links"]
+      if arrayNode.kind == JArray:
+        var arr: seq[FeedPostLink] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, FeedPostLink))
+        result.links = some(arr)
     if node.hasKey("createdAt"):
       result.createdAt = to(node["createdAt"], string)
     if node.hasKey("reacts") and node["reacts"].kind != JNull:

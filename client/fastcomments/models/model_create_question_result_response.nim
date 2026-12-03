@@ -12,13 +12,13 @@ import tables
 import marshal
 import options
 
+import model_api_question_result
 import model_api_status
-import model_question_result
 
 type CreateQuestionResultResponse* = object
   ## 
   status*: APIStatus
-  questionResult*: QuestionResult
+  questionResult*: APIQuestionResult
 
 
 # Custom JSON deserialization for CreateQuestionResultResponse with custom field names
@@ -28,7 +28,7 @@ proc to*(node: JsonNode, T: typedesc[CreateQuestionResultResponse]): CreateQuest
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("questionResult"):
-      result.questionResult = to(node["questionResult"], QuestionResult)
+      result.questionResult = to(node["questionResult"], APIQuestionResult)
 
 # Custom JSON serialization for CreateQuestionResultResponse with custom field names
 proc `%`*(obj: CreateQuestionResultResponse): JsonNode =

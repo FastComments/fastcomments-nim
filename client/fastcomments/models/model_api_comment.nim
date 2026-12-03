@@ -89,7 +89,13 @@ proc to*(node: JsonNode, T: typedesc[APIComment]): APIComment =
     if node.hasKey("avatarSrc") and node["avatarSrc"].kind != JNull:
       result.avatarSrc = some(to(node["avatarSrc"], typeof(result.avatarSrc.get())))
     if node.hasKey("badges") and node["badges"].kind != JNull:
-      result.badges = some(to(node["badges"], typeof(result.badges.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["badges"]
+      if arrayNode.kind == JArray:
+        var arr: seq[CommentUserBadgeInfo] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, CommentUserBadgeInfo))
+        result.badges = some(arr)
     if node.hasKey("comment"):
       result.comment = to(node["comment"], string)
     if node.hasKey("commentHTML"):
@@ -125,7 +131,13 @@ proc to*(node: JsonNode, T: typedesc[APIComment]): APIComment =
     if node.hasKey("hasLinks") and node["hasLinks"].kind != JNull:
       result.hasLinks = some(to(node["hasLinks"], typeof(result.hasLinks.get())))
     if node.hasKey("hashTags") and node["hashTags"].kind != JNull:
-      result.hashTags = some(to(node["hashTags"], typeof(result.hashTags.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["hashTags"]
+      if arrayNode.kind == JArray:
+        var arr: seq[CommentUserHashTagInfo] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, CommentUserHashTagInfo))
+        result.hashTags = some(arr)
     if node.hasKey("isByAdmin") and node["isByAdmin"].kind != JNull:
       result.isByAdmin = some(to(node["isByAdmin"], typeof(result.isByAdmin.get())))
     if node.hasKey("isByModerator") and node["isByModerator"].kind != JNull:
@@ -147,7 +159,13 @@ proc to*(node: JsonNode, T: typedesc[APIComment]): APIComment =
     if node.hasKey("locale") and node["locale"].kind != JNull:
       result.locale = some(to(node["locale"], typeof(result.locale.get())))
     if node.hasKey("mentions") and node["mentions"].kind != JNull:
-      result.mentions = some(to(node["mentions"], typeof(result.mentions.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["mentions"]
+      if arrayNode.kind == JArray:
+        var arr: seq[CommentUserMentionInfo] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, CommentUserMentionInfo))
+        result.mentions = some(arr)
     if node.hasKey("meta") and node["meta"].kind != JNull:
       result.meta = some(to(node["meta"], typeof(result.meta.get())))
     if node.hasKey("moderationGroupIds") and node["moderationGroupIds"].kind != JNull:

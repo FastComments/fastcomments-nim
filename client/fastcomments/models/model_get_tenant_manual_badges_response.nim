@@ -13,11 +13,11 @@ import marshal
 import options
 
 import model_api_status
-import model_tenant_badge
+import model_moderation_tenant_badge
 
 type GetTenantManualBadgesResponse* = object
   ## 
-  badges*: seq[TenantBadge]
+  badges*: seq[ModerationTenantBadge]
   status*: APIStatus
 
 
@@ -31,7 +31,7 @@ proc to*(node: JsonNode, T: typedesc[GetTenantManualBadgesResponse]): GetTenantM
       if arrayNode.kind == JArray:
         result.badges = @[]
         for item in arrayNode.items:
-          result.badges.add(to(item, TenantBadge))
+          result.badges.add(to(item, ModerationTenantBadge))
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
 

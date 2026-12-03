@@ -5,16 +5,16 @@
 |------------ | ------------- | ------------- | -------------|
 | **id** | **String** |  | [default to null] |
 | **username** | **String** |  | [default to null] |
-| **websiteUrl** | **String** |  | [default to null] |
-| **email** | **String** |  | [default to null] |
-| **signUpDate** | **Long** |  | [default to null] |
-| **createdFromUrlId** | **String** |  | [default to null] |
-| **loginCount** | **Integer** |  | [default to null] |
-| **avatarSrc** | **String** |  | [default to null] |
-| **optedInNotifications** | **Boolean** |  | [default to null] |
-| **optedInSubscriptionNotifications** | **Boolean** |  | [default to null] |
-| **displayLabel** | **String** |  | [default to null] |
-| **displayName** | **String** |  | [default to null] |
+| **websiteUrl** | **String** |  | [optional] [default to null] |
+| **email** | **String** |  | [optional] [default to null] |
+| **signUpDate** | **Long** |  | [optional] [default to null] |
+| **createdFromUrlId** | **String** |  | [optional] [default to null] |
+| **loginCount** | **Integer** |  | [optional] [default to null] |
+| **avatarSrc** | **String** |  | [optional] [default to null] |
+| **optedInNotifications** | **Boolean** |  | [optional] [default to null] |
+| **optedInSubscriptionNotifications** | **Boolean** |  | [optional] [default to null] |
+| **displayLabel** | **String** |  | [optional] [default to null] |
+| **displayName** | **String** |  | [optional] [default to null] |
 | **isAccountOwner** | **Boolean** |  | [optional] [default to null] |
 | **isAdminAdmin** | **Boolean** |  | [optional] [default to null] |
 | **isCommentModeratorAdmin** | **Boolean** |  | [optional] [default to null] |

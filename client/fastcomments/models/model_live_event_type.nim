@@ -37,6 +37,7 @@ type LiveEventType* {.pure.} = enum
   DeletedTicket
   PageReact
   QuestionResult
+  PollUpdate
 
 func `%`*(v: LiveEventType): JsonNode =
   result = case v:
@@ -63,6 +64,7 @@ func `%`*(v: LiveEventType): JsonNode =
     of LiveEventType.DeletedTicket: %"deleted-ticket"
     of LiveEventType.PageReact: %"page-react"
     of LiveEventType.QuestionResult: %"question-result"
+    of LiveEventType.PollUpdate: %"poll-update"
 
 func `$`*(v: LiveEventType): string =
   result = case v:
@@ -89,6 +91,7 @@ func `$`*(v: LiveEventType): string =
     of LiveEventType.DeletedTicket: $("deleted-ticket")
     of LiveEventType.PageReact: $("page-react")
     of LiveEventType.QuestionResult: $("question-result")
+    of LiveEventType.PollUpdate: $("poll-update")
 
 proc to*(node: JsonNode, T: typedesc[LiveEventType]): LiveEventType =
   if node.kind != JString:
@@ -141,6 +144,8 @@ proc to*(node: JsonNode, T: typedesc[LiveEventType]): LiveEventType =
     return LiveEventType.PageReact
   of $("question-result"):
     return LiveEventType.QuestionResult
+  of $("poll-update"):
+    return LiveEventType.PollUpdate
   else:
     raise newException(ValueError, "Invalid enum value for LiveEventType: " & strVal)
 

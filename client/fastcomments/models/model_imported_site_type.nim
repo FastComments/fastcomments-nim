@@ -16,16 +16,19 @@ import options
 type ImportedSiteType* {.pure.} = enum
   `0`
   `1`
+  `2`
 
 func `%`*(v: ImportedSiteType): JsonNode =
   result = case v:
     of ImportedSiteType.`0`: %(0)
     of ImportedSiteType.`1`: %(1)
+    of ImportedSiteType.`2`: %(2)
 
 func `$`*(v: ImportedSiteType): string =
   result = case v:
     of ImportedSiteType.`0`: $(0)
     of ImportedSiteType.`1`: $(1)
+    of ImportedSiteType.`2`: $(2)
 proc to*(node: JsonNode, T: typedesc[ImportedSiteType]): ImportedSiteType =
   if node.kind != JInt:
     raise newException(ValueError, "Expected integer for enum ImportedSiteType, got " & $node.kind)
@@ -35,6 +38,8 @@ proc to*(node: JsonNode, T: typedesc[ImportedSiteType]): ImportedSiteType =
     return ImportedSiteType.`0`
   of 1:
     return ImportedSiteType.`1`
+  of 2:
+    return ImportedSiteType.`2`
   else:
     raise newException(ValueError, "Invalid enum value for ImportedSiteType: " & $intVal)
 

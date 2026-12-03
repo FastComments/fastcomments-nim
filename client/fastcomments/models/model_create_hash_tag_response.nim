@@ -12,13 +12,13 @@ import tables
 import marshal
 import options
 
+import model_api_hash_tag
 import model_api_status
-import model_tenant_hash_tag
 
 type CreateHashTagResponse* = object
   ## 
   status*: APIStatus
-  hashTag*: TenantHashTag
+  hashTag*: APIHashTag
 
 
 # Custom JSON deserialization for CreateHashTagResponse with custom field names
@@ -28,7 +28,7 @@ proc to*(node: JsonNode, T: typedesc[CreateHashTagResponse]): CreateHashTagRespo
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("hashTag"):
-      result.hashTag = to(node["hashTag"], TenantHashTag)
+      result.hashTag = to(node["hashTag"], APIHashTag)
 
 # Custom JSON serialization for CreateHashTagResponse with custom field names
 proc `%`*(obj: CreateHashTagResponse): JsonNode =

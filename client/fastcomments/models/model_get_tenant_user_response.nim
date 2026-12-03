@@ -13,12 +13,12 @@ import marshal
 import options
 
 import model_api_status
-import model_user
+import model_api_tenant_user
 
 type GetTenantUserResponse* = object
   ## 
   status*: APIStatus
-  tenantUser*: User
+  tenantUser*: APITenantUser
 
 
 # Custom JSON deserialization for GetTenantUserResponse with custom field names
@@ -28,7 +28,7 @@ proc to*(node: JsonNode, T: typedesc[GetTenantUserResponse]): GetTenantUserRespo
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("tenantUser"):
-      result.tenantUser = to(node["tenantUser"], User)
+      result.tenantUser = to(node["tenantUser"], APITenantUser)
 
 # Custom JSON serialization for GetTenantUserResponse with custom field names
 proc `%`*(obj: GetTenantUserResponse): JsonNode =

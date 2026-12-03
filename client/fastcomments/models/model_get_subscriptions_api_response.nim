@@ -31,7 +31,13 @@ proc to*(node: JsonNode, T: typedesc[GetSubscriptionsAPIResponse]): GetSubscript
     if node.hasKey("code") and node["code"].kind != JNull:
       result.code = some(to(node["code"], typeof(result.code.get())))
     if node.hasKey("subscriptions") and node["subscriptions"].kind != JNull:
-      result.subscriptions = some(to(node["subscriptions"], typeof(result.subscriptions.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["subscriptions"]
+      if arrayNode.kind == JArray:
+        var arr: seq[APIUserSubscription] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, APIUserSubscription))
+        result.subscriptions = some(arr)
     if node.hasKey("status"):
       result.status = to(node["status"], string)
 

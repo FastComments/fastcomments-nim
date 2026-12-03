@@ -20,7 +20,7 @@ type APIPage* = object
   rootCommentCount*: int64
   commentCount*: int64
   createdAt*: string
-  title*: string
+  title*: Option[string]
   url*: Option[string]
   urlId*: string
   id*: string
@@ -40,8 +40,8 @@ proc to*(node: JsonNode, T: typedesc[APIPage]): APIPage =
       result.commentCount = to(node["commentCount"], int64)
     if node.hasKey("createdAt"):
       result.createdAt = to(node["createdAt"], string)
-    if node.hasKey("title"):
-      result.title = to(node["title"], string)
+    if node.hasKey("title") and node["title"].kind != JNull:
+      result.title = some(to(node["title"], typeof(result.title.get())))
     if node.hasKey("url") and node["url"].kind != JNull:
       result.url = some(to(node["url"], typeof(result.url.get())))
     if node.hasKey("urlId"):
@@ -59,7 +59,8 @@ proc `%`*(obj: APIPage): JsonNode =
   result["rootCommentCount"] = %obj.rootCommentCount
   result["commentCount"] = %obj.commentCount
   result["createdAt"] = %obj.createdAt
-  result["title"] = %obj.title
+  if obj.title.isSome():
+    result["title"] = %obj.title.get()
   if obj.url.isSome():
     result["url"] = %obj.url.get()
   result["urlId"] = %obj.urlId

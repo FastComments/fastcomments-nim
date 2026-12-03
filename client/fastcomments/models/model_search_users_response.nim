@@ -28,7 +28,12 @@ proc to*(node: JsonNode, T: typedesc[SearchUsersResponse]): SearchUsersResponse 
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("users"):
-      result.users = to(node["users"], seq[UserSearchResult])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["users"]
+      if arrayNode.kind == JArray:
+        result.users = @[]
+        for item in arrayNode.items:
+          result.users.add(to(item, UserSearchResult))
 
 # Custom JSON serialization for SearchUsersResponse with custom field names
 proc `%`*(obj: SearchUsersResponse): JsonNode =

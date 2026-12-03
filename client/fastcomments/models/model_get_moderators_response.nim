@@ -12,13 +12,13 @@ import tables
 import marshal
 import options
 
+import model_api_moderator
 import model_api_status
-import model_moderator
 
 type GetModeratorsResponse* = object
   ## 
   status*: APIStatus
-  moderators*: seq[Moderator]
+  moderators*: seq[APIModerator]
 
 
 # Custom JSON deserialization for GetModeratorsResponse with custom field names
@@ -33,7 +33,7 @@ proc to*(node: JsonNode, T: typedesc[GetModeratorsResponse]): GetModeratorsRespo
       if arrayNode.kind == JArray:
         result.moderators = @[]
         for item in arrayNode.items:
-          result.moderators.add(to(item, Moderator))
+          result.moderators.add(to(item, APIModerator))
 
 # Custom JSON serialization for GetModeratorsResponse with custom field names
 proc `%`*(obj: GetModeratorsResponse): JsonNode =

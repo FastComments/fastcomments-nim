@@ -18,7 +18,8 @@ import model_meta_item
 type CreateQuestionResultBody* = object
   ## 
   urlId*: string
-  value*: float64
+  value*: Option[float64] ## Required unless values is given. For multi-choice questions this is derived from values.
+  values*: Option[seq[float64]] ## Selected option indexes for multi-choice questions.
   questionId*: string
   anonUserId*: Option[string]
   userId*: Option[string]
@@ -32,8 +33,10 @@ proc to*(node: JsonNode, T: typedesc[CreateQuestionResultBody]): CreateQuestionR
   if node.kind == JObject:
     if node.hasKey("urlId"):
       result.urlId = to(node["urlId"], string)
-    if node.hasKey("value"):
-      result.value = to(node["value"], float64)
+    if node.hasKey("value") and node["value"].kind != JNull:
+      result.value = some(to(node["value"], typeof(result.value.get())))
+    if node.hasKey("values") and node["values"].kind != JNull:
+      result.values = some(to(node["values"], typeof(result.values.get())))
     if node.hasKey("questionId"):
       result.questionId = to(node["questionId"], string)
     if node.hasKey("anonUserId") and node["anonUserId"].kind != JNull:
@@ -43,13 +46,22 @@ proc to*(node: JsonNode, T: typedesc[CreateQuestionResultBody]): CreateQuestionR
     if node.hasKey("commentId") and node["commentId"].kind != JNull:
       result.commentId = some(to(node["commentId"], typeof(result.commentId.get())))
     if node.hasKey("meta") and node["meta"].kind != JNull:
-      result.meta = some(to(node["meta"], typeof(result.meta.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["meta"]
+      if arrayNode.kind == JArray:
+        var arr: seq[MetaItem] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, MetaItem))
+        result.meta = some(arr)
 
 # Custom JSON serialization for CreateQuestionResultBody with custom field names
 proc `%`*(obj: CreateQuestionResultBody): JsonNode =
   result = newJObject()
   result["urlId"] = %obj.urlId
-  result["value"] = %obj.value
+  if obj.value.isSome():
+    result["value"] = %obj.value.get()
+  if obj.values.isSome():
+    result["values"] = %obj.values.get()
   result["questionId"] = %obj.questionId
   if obj.anonUserId.isSome():
     result["anonUserId"] = %obj.anonUserId.get()

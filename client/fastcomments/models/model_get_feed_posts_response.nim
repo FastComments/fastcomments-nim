@@ -12,13 +12,13 @@ import tables
 import marshal
 import options
 
+import model_api_feed_post
 import model_api_status
-import model_feed_post
 
 type GetFeedPostsResponse* = object
   ## 
   status*: APIStatus
-  feedPosts*: seq[FeedPost]
+  feedPosts*: seq[APIFeedPost]
 
 
 # Custom JSON deserialization for GetFeedPostsResponse with custom field names
@@ -33,7 +33,7 @@ proc to*(node: JsonNode, T: typedesc[GetFeedPostsResponse]): GetFeedPostsRespons
       if arrayNode.kind == JArray:
         result.feedPosts = @[]
         for item in arrayNode.items:
-          result.feedPosts.add(to(item, FeedPost))
+          result.feedPosts.add(to(item, APIFeedPost))
 
 # Custom JSON serialization for GetFeedPostsResponse with custom field names
 proc `%`*(obj: GetFeedPostsResponse): JsonNode =

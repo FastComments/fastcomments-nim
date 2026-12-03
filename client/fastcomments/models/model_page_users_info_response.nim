@@ -26,7 +26,12 @@ proc to*(node: JsonNode, T: typedesc[PageUsersInfoResponse]): PageUsersInfoRespo
   result = PageUsersInfoResponse()
   if node.kind == JObject:
     if node.hasKey("users"):
-      result.users = to(node["users"], seq[PageUserEntry])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["users"]
+      if arrayNode.kind == JArray:
+        result.users = @[]
+        for item in arrayNode.items:
+          result.users.add(to(item, PageUserEntry))
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
 

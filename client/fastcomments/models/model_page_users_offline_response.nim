@@ -32,7 +32,12 @@ proc to*(node: JsonNode, T: typedesc[PageUsersOfflineResponse]): PageUsersOfflin
     if node.hasKey("nextAfterName") and node["nextAfterName"].kind != JNull:
       result.nextAfterName = some(to(node["nextAfterName"], typeof(result.nextAfterName.get())))
     if node.hasKey("users"):
-      result.users = to(node["users"], seq[PageUserEntry])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["users"]
+      if arrayNode.kind == JArray:
+        result.users = @[]
+        for item in arrayNode.items:
+          result.users.add(to(item, PageUserEntry))
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
 

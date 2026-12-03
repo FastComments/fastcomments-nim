@@ -21,6 +21,7 @@ type EventLogEntry* = object
   urlId*: string
   broadcastId*: string
   data*: string
+  domain*: Option[string]
 
 
 # Custom JSON deserialization for EventLogEntry with custom field names
@@ -39,6 +40,8 @@ proc to*(node: JsonNode, T: typedesc[EventLogEntry]): EventLogEntry =
       result.broadcastId = to(node["broadcastId"], string)
     if node.hasKey("data"):
       result.data = to(node["data"], string)
+    if node.hasKey("domain") and node["domain"].kind != JNull:
+      result.domain = some(to(node["domain"], typeof(result.domain.get())))
 
 # Custom JSON serialization for EventLogEntry with custom field names
 proc `%`*(obj: EventLogEntry): JsonNode =
@@ -49,4 +52,6 @@ proc `%`*(obj: EventLogEntry): JsonNode =
   result["urlId"] = %obj.urlId
   result["broadcastId"] = %obj.broadcastId
   result["data"] = %obj.data
+  if obj.domain.isSome():
+    result["domain"] = %obj.domain.get()
 

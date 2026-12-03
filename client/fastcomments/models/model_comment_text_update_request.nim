@@ -29,9 +29,21 @@ proc to*(node: JsonNode, T: typedesc[CommentTextUpdateRequest]): CommentTextUpda
     if node.hasKey("comment"):
       result.comment = to(node["comment"], string)
     if node.hasKey("mentions") and node["mentions"].kind != JNull:
-      result.mentions = some(to(node["mentions"], typeof(result.mentions.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["mentions"]
+      if arrayNode.kind == JArray:
+        var arr: seq[CommentUserMentionInfo] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, CommentUserMentionInfo))
+        result.mentions = some(arr)
     if node.hasKey("hashTags") and node["hashTags"].kind != JNull:
-      result.hashTags = some(to(node["hashTags"], typeof(result.hashTags.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["hashTags"]
+      if arrayNode.kind == JArray:
+        var arr: seq[CommentUserHashTagInfo] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, CommentUserHashTagInfo))
+        result.hashTags = some(arr)
 
 # Custom JSON serialization for CommentTextUpdateRequest with custom field names
 proc `%`*(obj: CommentTextUpdateRequest): JsonNode =

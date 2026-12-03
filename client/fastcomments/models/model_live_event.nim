@@ -12,6 +12,7 @@ import tables
 import marshal
 import options
 
+import model_comment_poll_update
 import model_comment_user_badge_info
 import model_feed_post
 import model_live_event_extra_info
@@ -33,6 +34,8 @@ type LiveEvent* = object
   vote*: Option[PubSubVote]
   comment*: Option[PubSubComment]
   feedPost*: Option[FeedPost]
+  commentId*: Option[string]
+  poll*: Option[CommentPollUpdate]
   extraInfo*: Option[LiveEventExtraInfo]
   config*: Option[JsonNode]
   isClosed*: Option[bool]
@@ -57,7 +60,13 @@ proc to*(node: JsonNode, T: typedesc[LiveEvent]): LiveEvent =
     if node.hasKey("userId") and node["userId"].kind != JNull:
       result.userId = some(to(node["userId"], typeof(result.userId.get())))
     if node.hasKey("badges") and node["badges"].kind != JNull:
-      result.badges = some(to(node["badges"], typeof(result.badges.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["badges"]
+      if arrayNode.kind == JArray:
+        var arr: seq[CommentUserBadgeInfo] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, CommentUserBadgeInfo))
+        result.badges = some(arr)
     if node.hasKey("notification") and node["notification"].kind != JNull:
       result.notification = some(to(node["notification"], typeof(result.notification.get())))
     if node.hasKey("vote") and node["vote"].kind != JNull:
@@ -66,6 +75,10 @@ proc to*(node: JsonNode, T: typedesc[LiveEvent]): LiveEvent =
       result.comment = some(to(node["comment"], typeof(result.comment.get())))
     if node.hasKey("feedPost") and node["feedPost"].kind != JNull:
       result.feedPost = some(to(node["feedPost"], typeof(result.feedPost.get())))
+    if node.hasKey("commentId") and node["commentId"].kind != JNull:
+      result.commentId = some(to(node["commentId"], typeof(result.commentId.get())))
+    if node.hasKey("poll") and node["poll"].kind != JNull:
+      result.poll = some(to(node["poll"], typeof(result.poll.get())))
     if node.hasKey("extraInfo") and node["extraInfo"].kind != JNull:
       result.extraInfo = some(to(node["extraInfo"], typeof(result.extraInfo.get())))
     if node.hasKey("config") and node["config"].kind != JNull:
@@ -103,6 +116,10 @@ proc `%`*(obj: LiveEvent): JsonNode =
     result["comment"] = %obj.comment.get()
   if obj.feedPost.isSome():
     result["feedPost"] = %obj.feedPost.get()
+  if obj.commentId.isSome():
+    result["commentId"] = %obj.commentId.get()
+  if obj.poll.isSome():
+    result["poll"] = %obj.poll.get()
   if obj.extraInfo.isSome():
     result["extraInfo"] = %obj.extraInfo.get()
   if obj.config.isSome():

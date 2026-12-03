@@ -8,7 +8,7 @@
 | **rootCommentCount** | **Long** |  | [default to null] |
 | **commentCount** | **Long** |  | [default to null] |
 | **createdAt** | **Date** |  | [default to null] |
-| **title** | **String** |  | [default to null] |
+| **title** | **String** |  | [optional] [default to null] |
 | **url** | **String** |  | [optional] [default to null] |
 | **urlId** | **String** |  | [default to null] |
 | **id** | **String** |  | [default to null] |

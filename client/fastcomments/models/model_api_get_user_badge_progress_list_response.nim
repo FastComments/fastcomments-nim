@@ -13,12 +13,12 @@ import marshal
 import options
 
 import model_api_status
-import model_user_badge_progress
+import model_api_user_badge_progress
 
 type APIGetUserBadgeProgressListResponse* = object
   ## 
   status*: APIStatus
-  userBadgeProgresses*: seq[UserBadgeProgress]
+  userBadgeProgresses*: seq[APIUserBadgeProgress]
 
 
 # Custom JSON deserialization for APIGetUserBadgeProgressListResponse with custom field names
@@ -33,7 +33,7 @@ proc to*(node: JsonNode, T: typedesc[APIGetUserBadgeProgressListResponse]): APIG
       if arrayNode.kind == JArray:
         result.userBadgeProgresses = @[]
         for item in arrayNode.items:
-          result.userBadgeProgresses.add(to(item, UserBadgeProgress))
+          result.userBadgeProgresses.add(to(item, APIUserBadgeProgress))
 
 # Custom JSON serialization for APIGetUserBadgeProgressListResponse with custom field names
 proc `%`*(obj: APIGetUserBadgeProgressListResponse): JsonNode =

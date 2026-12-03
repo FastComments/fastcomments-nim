@@ -42,6 +42,7 @@ type APITenant* = object
   sendProfaneToSpam*: Option[bool]
   hasFlexPricing*: Option[bool]
   hasAuditing*: Option[bool]
+  hasDebranding*: Option[bool]
   flexLastBilledAmount*: Option[float64]
   deAnonIpAddr*: Option[float64]
   meta*: Option[Table[string, string]] ## Construct a type with a set of properties K of type T
@@ -72,7 +73,12 @@ proc to*(node: JsonNode, T: typedesc[APITenant]): APITenant =
     if node.hasKey("isSetup"):
       result.isSetup = to(node["isSetup"], bool)
     if node.hasKey("domainConfiguration"):
-      result.domainConfiguration = to(node["domainConfiguration"], seq[APIDomainConfiguration])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["domainConfiguration"]
+      if arrayNode.kind == JArray:
+        result.domainConfiguration = @[]
+        for item in arrayNode.items:
+          result.domainConfiguration.add(to(item, APIDomainConfiguration))
     if node.hasKey("billingInfo") and node["billingInfo"].kind != JNull:
       result.billingInfo = some(to(node["billingInfo"], typeof(result.billingInfo.get())))
     if node.hasKey("stripeCustomerId") and node["stripeCustomerId"].kind != JNull:
@@ -101,6 +107,8 @@ proc to*(node: JsonNode, T: typedesc[APITenant]): APITenant =
       result.hasFlexPricing = some(to(node["hasFlexPricing"], typeof(result.hasFlexPricing.get())))
     if node.hasKey("hasAuditing") and node["hasAuditing"].kind != JNull:
       result.hasAuditing = some(to(node["hasAuditing"], typeof(result.hasAuditing.get())))
+    if node.hasKey("hasDebranding") and node["hasDebranding"].kind != JNull:
+      result.hasDebranding = some(to(node["hasDebranding"], typeof(result.hasDebranding.get())))
     if node.hasKey("flexLastBilledAmount") and node["flexLastBilledAmount"].kind != JNull:
       result.flexLastBilledAmount = some(to(node["flexLastBilledAmount"], typeof(result.flexLastBilledAmount.get())))
     if node.hasKey("deAnonIpAddr") and node["deAnonIpAddr"].kind != JNull:
@@ -150,6 +158,8 @@ proc `%`*(obj: APITenant): JsonNode =
     result["hasFlexPricing"] = %obj.hasFlexPricing.get()
   if obj.hasAuditing.isSome():
     result["hasAuditing"] = %obj.hasAuditing.get()
+  if obj.hasDebranding.isSome():
+    result["hasDebranding"] = %obj.hasDebranding.get()
   if obj.flexLastBilledAmount.isSome():
     result["flexLastBilledAmount"] = %obj.flexLastBilledAmount.get()
   if obj.deAnonIpAddr.isSome():

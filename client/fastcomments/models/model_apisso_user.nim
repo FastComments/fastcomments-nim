@@ -17,16 +17,16 @@ type APISSOUser* = object
   ## 
   id*: string
   username*: string
-  websiteUrl*: string
-  email*: string
-  signUpDate*: int64
-  createdFromUrlId*: string
-  loginCount*: int
-  avatarSrc*: string
-  optedInNotifications*: bool
-  optedInSubscriptionNotifications*: bool
-  displayLabel*: string
-  displayName*: string
+  websiteUrl*: Option[string]
+  email*: Option[string]
+  signUpDate*: Option[int64]
+  createdFromUrlId*: Option[string]
+  loginCount*: Option[int]
+  avatarSrc*: Option[string]
+  optedInNotifications*: Option[bool]
+  optedInSubscriptionNotifications*: Option[bool]
+  displayLabel*: Option[string]
+  displayName*: Option[string]
   isAccountOwner*: Option[bool]
   isAdminAdmin*: Option[bool]
   isCommentModeratorAdmin*: Option[bool]
@@ -45,26 +45,26 @@ proc to*(node: JsonNode, T: typedesc[APISSOUser]): APISSOUser =
       result.id = to(node["id"], string)
     if node.hasKey("username"):
       result.username = to(node["username"], string)
-    if node.hasKey("websiteUrl"):
-      result.websiteUrl = to(node["websiteUrl"], string)
-    if node.hasKey("email"):
-      result.email = to(node["email"], string)
-    if node.hasKey("signUpDate"):
-      result.signUpDate = to(node["signUpDate"], int64)
-    if node.hasKey("createdFromUrlId"):
-      result.createdFromUrlId = to(node["createdFromUrlId"], string)
-    if node.hasKey("loginCount"):
-      result.loginCount = to(node["loginCount"], int)
-    if node.hasKey("avatarSrc"):
-      result.avatarSrc = to(node["avatarSrc"], string)
-    if node.hasKey("optedInNotifications"):
-      result.optedInNotifications = to(node["optedInNotifications"], bool)
-    if node.hasKey("optedInSubscriptionNotifications"):
-      result.optedInSubscriptionNotifications = to(node["optedInSubscriptionNotifications"], bool)
-    if node.hasKey("displayLabel"):
-      result.displayLabel = to(node["displayLabel"], string)
-    if node.hasKey("displayName"):
-      result.displayName = to(node["displayName"], string)
+    if node.hasKey("websiteUrl") and node["websiteUrl"].kind != JNull:
+      result.websiteUrl = some(to(node["websiteUrl"], typeof(result.websiteUrl.get())))
+    if node.hasKey("email") and node["email"].kind != JNull:
+      result.email = some(to(node["email"], typeof(result.email.get())))
+    if node.hasKey("signUpDate") and node["signUpDate"].kind != JNull:
+      result.signUpDate = some(to(node["signUpDate"], typeof(result.signUpDate.get())))
+    if node.hasKey("createdFromUrlId") and node["createdFromUrlId"].kind != JNull:
+      result.createdFromUrlId = some(to(node["createdFromUrlId"], typeof(result.createdFromUrlId.get())))
+    if node.hasKey("loginCount") and node["loginCount"].kind != JNull:
+      result.loginCount = some(to(node["loginCount"], typeof(result.loginCount.get())))
+    if node.hasKey("avatarSrc") and node["avatarSrc"].kind != JNull:
+      result.avatarSrc = some(to(node["avatarSrc"], typeof(result.avatarSrc.get())))
+    if node.hasKey("optedInNotifications") and node["optedInNotifications"].kind != JNull:
+      result.optedInNotifications = some(to(node["optedInNotifications"], typeof(result.optedInNotifications.get())))
+    if node.hasKey("optedInSubscriptionNotifications") and node["optedInSubscriptionNotifications"].kind != JNull:
+      result.optedInSubscriptionNotifications = some(to(node["optedInSubscriptionNotifications"], typeof(result.optedInSubscriptionNotifications.get())))
+    if node.hasKey("displayLabel") and node["displayLabel"].kind != JNull:
+      result.displayLabel = some(to(node["displayLabel"], typeof(result.displayLabel.get())))
+    if node.hasKey("displayName") and node["displayName"].kind != JNull:
+      result.displayName = some(to(node["displayName"], typeof(result.displayName.get())))
     if node.hasKey("isAccountOwner") and node["isAccountOwner"].kind != JNull:
       result.isAccountOwner = some(to(node["isAccountOwner"], typeof(result.isAccountOwner.get())))
     if node.hasKey("isAdminAdmin") and node["isAdminAdmin"].kind != JNull:
@@ -87,16 +87,26 @@ proc `%`*(obj: APISSOUser): JsonNode =
   result = newJObject()
   result["id"] = %obj.id
   result["username"] = %obj.username
-  result["websiteUrl"] = %obj.websiteUrl
-  result["email"] = %obj.email
-  result["signUpDate"] = %obj.signUpDate
-  result["createdFromUrlId"] = %obj.createdFromUrlId
-  result["loginCount"] = %obj.loginCount
-  result["avatarSrc"] = %obj.avatarSrc
-  result["optedInNotifications"] = %obj.optedInNotifications
-  result["optedInSubscriptionNotifications"] = %obj.optedInSubscriptionNotifications
-  result["displayLabel"] = %obj.displayLabel
-  result["displayName"] = %obj.displayName
+  if obj.websiteUrl.isSome():
+    result["websiteUrl"] = %obj.websiteUrl.get()
+  if obj.email.isSome():
+    result["email"] = %obj.email.get()
+  if obj.signUpDate.isSome():
+    result["signUpDate"] = %obj.signUpDate.get()
+  if obj.createdFromUrlId.isSome():
+    result["createdFromUrlId"] = %obj.createdFromUrlId.get()
+  if obj.loginCount.isSome():
+    result["loginCount"] = %obj.loginCount.get()
+  if obj.avatarSrc.isSome():
+    result["avatarSrc"] = %obj.avatarSrc.get()
+  if obj.optedInNotifications.isSome():
+    result["optedInNotifications"] = %obj.optedInNotifications.get()
+  if obj.optedInSubscriptionNotifications.isSome():
+    result["optedInSubscriptionNotifications"] = %obj.optedInSubscriptionNotifications.get()
+  if obj.displayLabel.isSome():
+    result["displayLabel"] = %obj.displayLabel.get()
+  if obj.displayName.isSome():
+    result["displayName"] = %obj.displayName.get()
   if obj.isAccountOwner.isSome():
     result["isAccountOwner"] = %obj.isAccountOwner.get()
   if obj.isAdminAdmin.isSome():

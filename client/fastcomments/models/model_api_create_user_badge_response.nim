@@ -13,12 +13,12 @@ import marshal
 import options
 
 import model_api_status
-import model_user_badge
+import model_api_user_badge
 
 type APICreateUserBadgeResponse* = object
   ## 
   status*: APIStatus
-  userBadge*: UserBadge
+  userBadge*: APIUserBadge
   notes*: Option[seq[string]]
 
 
@@ -29,7 +29,7 @@ proc to*(node: JsonNode, T: typedesc[APICreateUserBadgeResponse]): APICreateUser
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("userBadge"):
-      result.userBadge = to(node["userBadge"], UserBadge)
+      result.userBadge = to(node["userBadge"], APIUserBadge)
     if node.hasKey("notes") and node["notes"].kind != JNull:
       result.notes = some(to(node["notes"], typeof(result.notes.get())))
 

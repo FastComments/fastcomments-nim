@@ -25,7 +25,6 @@ type CreateTenantBody* = object
   paymentFrequency*: Option[float64]
   billingInfoValid*: Option[bool]
   billingHandledExternally*: Option[bool]
-  createdBy*: Option[string]
   isSetup*: Option[bool]
   billingInfo*: Option[BillingInfo]
   stripeCustomerId*: Option[string]
@@ -49,7 +48,12 @@ proc to*(node: JsonNode, T: typedesc[CreateTenantBody]): CreateTenantBody =
     if node.hasKey("name"):
       result.name = to(node["name"], string)
     if node.hasKey("domainConfiguration"):
-      result.domainConfiguration = to(node["domainConfiguration"], seq[APIDomainConfiguration])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["domainConfiguration"]
+      if arrayNode.kind == JArray:
+        result.domainConfiguration = @[]
+        for item in arrayNode.items:
+          result.domainConfiguration.add(to(item, APIDomainConfiguration))
     if node.hasKey("email") and node["email"].kind != JNull:
       result.email = some(to(node["email"], typeof(result.email.get())))
     if node.hasKey("signUpDate") and node["signUpDate"].kind != JNull:
@@ -62,8 +66,6 @@ proc to*(node: JsonNode, T: typedesc[CreateTenantBody]): CreateTenantBody =
       result.billingInfoValid = some(to(node["billingInfoValid"], typeof(result.billingInfoValid.get())))
     if node.hasKey("billingHandledExternally") and node["billingHandledExternally"].kind != JNull:
       result.billingHandledExternally = some(to(node["billingHandledExternally"], typeof(result.billingHandledExternally.get())))
-    if node.hasKey("createdBy") and node["createdBy"].kind != JNull:
-      result.createdBy = some(to(node["createdBy"], typeof(result.createdBy.get())))
     if node.hasKey("isSetup") and node["isSetup"].kind != JNull:
       result.isSetup = some(to(node["isSetup"], typeof(result.isSetup.get())))
     if node.hasKey("billingInfo") and node["billingInfo"].kind != JNull:
@@ -110,8 +112,6 @@ proc `%`*(obj: CreateTenantBody): JsonNode =
     result["billingInfoValid"] = %obj.billingInfoValid.get()
   if obj.billingHandledExternally.isSome():
     result["billingHandledExternally"] = %obj.billingHandledExternally.get()
-  if obj.createdBy.isSome():
-    result["createdBy"] = %obj.createdBy.get()
   if obj.isSetup.isSome():
     result["isSetup"] = %obj.isSetup.get()
   if obj.billingInfo.isSome():

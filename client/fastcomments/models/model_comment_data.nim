@@ -12,10 +12,11 @@ import tables
 import marshal
 import options
 
+import model_comment_poll_input
 import model_comment_user_hash_tag_info
 import model_comment_user_mention_info
-import model_gif_search_response_images_inner_inner
 import model_object
+import model_record_string_string_or_number_or_number_array_value
 
 type CommentData* = object
   ## 
@@ -42,7 +43,8 @@ type CommentData* = object
   fromOfflineRestore*: Option[bool]
   autoplayDelayMS*: Option[int64]
   feedbackIds*: Option[seq[string]]
-  questionValues*: Option[Table[string, GifSearchResponseImagesInnerInner]] ## Construct a type with a set of properties K of type T
+  questionValues*: Option[Table[string, RecordStringStringOrNumberOrNumberArrayValue]] ## Construct a type with a set of properties K of type T
+  poll*: Option[CommentPollInput]
   tos*: Option[bool]
   botId*: Option[string]
 
@@ -74,9 +76,21 @@ proc to*(node: JsonNode, T: typedesc[CommentData]): CommentData =
     if node.hasKey("parentId") and node["parentId"].kind != JNull:
       result.parentId = some(to(node["parentId"], typeof(result.parentId.get())))
     if node.hasKey("mentions") and node["mentions"].kind != JNull:
-      result.mentions = some(to(node["mentions"], typeof(result.mentions.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["mentions"]
+      if arrayNode.kind == JArray:
+        var arr: seq[CommentUserMentionInfo] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, CommentUserMentionInfo))
+        result.mentions = some(arr)
     if node.hasKey("hashTags") and node["hashTags"].kind != JNull:
-      result.hashTags = some(to(node["hashTags"], typeof(result.hashTags.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["hashTags"]
+      if arrayNode.kind == JArray:
+        var arr: seq[CommentUserHashTagInfo] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, CommentUserHashTagInfo))
+        result.hashTags = some(arr)
     if node.hasKey("pageTitle") and node["pageTitle"].kind != JNull:
       result.pageTitle = some(to(node["pageTitle"], typeof(result.pageTitle.get())))
     if node.hasKey("isFromMyAccountPage") and node["isFromMyAccountPage"].kind != JNull:
@@ -99,6 +113,8 @@ proc to*(node: JsonNode, T: typedesc[CommentData]): CommentData =
       result.feedbackIds = some(to(node["feedbackIds"], typeof(result.feedbackIds.get())))
     if node.hasKey("questionValues") and node["questionValues"].kind != JNull:
       result.questionValues = some(to(node["questionValues"], typeof(result.questionValues.get())))
+    if node.hasKey("poll") and node["poll"].kind != JNull:
+      result.poll = some(to(node["poll"], typeof(result.poll.get())))
     if node.hasKey("tos") and node["tos"].kind != JNull:
       result.tos = some(to(node["tos"], typeof(result.tos.get())))
     if node.hasKey("botId") and node["botId"].kind != JNull:
@@ -151,6 +167,8 @@ proc `%`*(obj: CommentData): JsonNode =
     result["feedbackIds"] = %obj.feedbackIds.get()
   if obj.questionValues.isSome():
     result["questionValues"] = %obj.questionValues.get()
+  if obj.poll.isSome():
+    result["poll"] = %obj.poll.get()
   if obj.tos.isSome():
     result["tos"] = %obj.tos.get()
   if obj.botId.isSome():

@@ -13,12 +13,12 @@ import marshal
 import options
 
 import model_api_status
-import model_user_notification
+import model_api_user_notification
 
 type GetNotificationsResponse* = object
   ## 
   status*: APIStatus
-  notifications*: seq[UserNotification]
+  notifications*: seq[APIUserNotification]
 
 
 # Custom JSON deserialization for GetNotificationsResponse with custom field names
@@ -33,7 +33,7 @@ proc to*(node: JsonNode, T: typedesc[GetNotificationsResponse]): GetNotification
       if arrayNode.kind == JArray:
         result.notifications = @[]
         for item in arrayNode.items:
-          result.notifications.add(to(item, UserNotification))
+          result.notifications.add(to(item, APIUserNotification))
 
 # Custom JSON serialization for GetNotificationsResponse with custom field names
 proc `%`*(obj: GetNotificationsResponse): JsonNode =

@@ -12,6 +12,7 @@ import tables
 import marshal
 import options
 
+import model_comment_poll
 import model_comment_user_badge_info
 
 type PublicCommentBase* = object
@@ -42,6 +43,7 @@ type PublicCommentBase* = object
   isSpam*: Option[bool]
   anonUserId*: Option[string]
   feedbackIds*: Option[seq[string]]
+  poll*: Option[CommentPoll]
   requiresVerification*: Option[bool]
   editKey*: Option[string]
   approved*: Option[bool]
@@ -90,7 +92,13 @@ proc to*(node: JsonNode, T: typedesc[PublicCommentBase]): PublicCommentBase =
     if node.hasKey("rating") and node["rating"].kind != JNull:
       result.rating = some(to(node["rating"], typeof(result.rating.get())))
     if node.hasKey("badges") and node["badges"].kind != JNull:
-      result.badges = some(to(node["badges"], typeof(result.badges.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["badges"]
+      if arrayNode.kind == JArray:
+        var arr: seq[CommentUserBadgeInfo] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, CommentUserBadgeInfo))
+        result.badges = some(arr)
     if node.hasKey("viewCount") and node["viewCount"].kind != JNull:
       result.viewCount = some(to(node["viewCount"], typeof(result.viewCount.get())))
     if node.hasKey("isDeleted") and node["isDeleted"].kind != JNull:
@@ -103,6 +111,8 @@ proc to*(node: JsonNode, T: typedesc[PublicCommentBase]): PublicCommentBase =
       result.anonUserId = some(to(node["anonUserId"], typeof(result.anonUserId.get())))
     if node.hasKey("feedbackIds") and node["feedbackIds"].kind != JNull:
       result.feedbackIds = some(to(node["feedbackIds"], typeof(result.feedbackIds.get())))
+    if node.hasKey("poll") and node["poll"].kind != JNull:
+      result.poll = some(to(node["poll"], typeof(result.poll.get())))
     if node.hasKey("requiresVerification") and node["requiresVerification"].kind != JNull:
       result.requiresVerification = some(to(node["requiresVerification"], typeof(result.requiresVerification.get())))
     if node.hasKey("editKey") and node["editKey"].kind != JNull:
@@ -161,6 +171,8 @@ proc `%`*(obj: PublicCommentBase): JsonNode =
     result["anonUserId"] = %obj.anonUserId.get()
   if obj.feedbackIds.isSome():
     result["feedbackIds"] = %obj.feedbackIds.get()
+  if obj.poll.isSome():
+    result["poll"] = %obj.poll.get()
   if obj.requiresVerification.isSome():
     result["requiresVerification"] = %obj.requiresVerification.get()
   if obj.editKey.isSome():

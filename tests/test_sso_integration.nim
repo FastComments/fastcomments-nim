@@ -1,5 +1,5 @@
 import unittest
-import std/[os, times, strutils, options, httpclient, json, tables]
+import std/[os, times, strutils, options, httpclient, json, tables, sequtils]
 import ../src/fastcomments/sso
 import ../client/fastcomments
 import ../client/fastcomments/apis/api_public
@@ -315,3 +315,23 @@ suite "SSO Integration Tests":
 
         check foundOurComment
       echo "✓ Successfully verified end-to-end create and fetch with SSO authentication"
+
+  test "List responses parse":
+    # Real records often lack optional fields.
+    let tenantID = getTenantID()
+    var authClient = newHttpClient()
+    authClient.headers["x-api-key"] = getAPIKey()
+
+    let ssoUsers = getSSOUsers(authClient, tenantID, 0)[0].get().users
+    check ssoUsers.len > 0
+    check ssoUsers.allIt(it.id != "")
+
+    let progresses = getUserBadgeProgressList(authClient, tenantID, GetUserBadgeProgressListOptions())[0].get().userBadgeProgresses
+    check progresses.len > 0
+    check progresses.allIt(it.id != "")
+
+    check getTenantUsers(authClient, tenantID, 0)[0].get().tenantUsers.allIt(it.id != "")
+    check getTenantPackages(authClient, tenantID, 0)[0].get().tenantPackages.allIt(it.id != "")
+    check getNotifications(authClient, tenantID, GetNotificationsOptions())[0].get().notifications.allIt(it.id != "")
+
+    authClient.close()

@@ -16,10 +16,13 @@ import model_comment_html_rendering_mode
 import model_comment_question_results_rendering_type
 import model_comment_questions_required
 import model_comment_thread_deletion_mode
+import model_comment_translation_mode
 import model_commenter_name_formats
 import model_gif_rating
 import model_image_content_profanity_level
 import model_mention_auto_complete_mode
+import model_poll_creation_mode
+import model_poll_voting_mode
 import model_question_rendering_type
 import model_question_sub_question_visibility
 import model_question_when_save
@@ -38,10 +41,16 @@ type CustomConfigParameters* = object
   allowAnonFlag*: Option[bool]
   allowAnonVotes*: Option[bool]
   allowedLanguages*: Option[seq[string]]
+  allowSimpleSSOAdmins*: Option[bool] ## Simple SSO users on this page or domain can be admins and moderators: they keep those flags and pick them up from a matching email.
+  autoGenerateUsername*: Option[bool] ## Serve each new visitor a unique generated username as the prefilled defaultUsername.
+  autoVerifySimpleSSOComments*: Option[bool] ## Comments from Simple SSO users on this page or domain are verified right away, instead of through an emailed link.
   collapseReplies*: Option[bool]
   commentCountFormat*: Option[string]
   commentHTMLRenderingMode*: Option[CommentHTMLRenderingMode]
+  commentsRequireApproval*: Option[bool] ## Hold every new or edited comment on this page or domain for moderation, like the tenant-wide setting but scoped.
   commentThreadDeleteMode*: Option[CommentThreadDeletionMode]
+  pollCreation*: Option[PollCreationMode]
+  pollVoting*: Option[PollVotingMode]
   commenterNameFormat*: Option[CommenterNameFormats]
   countAboveToggle*: Option[int]
   customCSS*: Option[string]
@@ -120,6 +129,7 @@ type CustomConfigParameters* = object
   ticketMaxFileSize*: Option[int]
   ticketAutoAssignUserIds*: Option[seq[string]]
   tos*: Option[TOSConfig]
+  commentTranslation*: Option[CommentTranslationMode]
 
 
 # Custom JSON deserialization for CustomConfigParameters with custom field names
@@ -138,14 +148,26 @@ proc to*(node: JsonNode, T: typedesc[CustomConfigParameters]): CustomConfigParam
       result.allowAnonVotes = some(to(node["allowAnonVotes"], typeof(result.allowAnonVotes.get())))
     if node.hasKey("allowedLanguages") and node["allowedLanguages"].kind != JNull:
       result.allowedLanguages = some(to(node["allowedLanguages"], typeof(result.allowedLanguages.get())))
+    if node.hasKey("allowSimpleSSOAdmins") and node["allowSimpleSSOAdmins"].kind != JNull:
+      result.allowSimpleSSOAdmins = some(to(node["allowSimpleSSOAdmins"], typeof(result.allowSimpleSSOAdmins.get())))
+    if node.hasKey("autoGenerateUsername") and node["autoGenerateUsername"].kind != JNull:
+      result.autoGenerateUsername = some(to(node["autoGenerateUsername"], typeof(result.autoGenerateUsername.get())))
+    if node.hasKey("autoVerifySimpleSSOComments") and node["autoVerifySimpleSSOComments"].kind != JNull:
+      result.autoVerifySimpleSSOComments = some(to(node["autoVerifySimpleSSOComments"], typeof(result.autoVerifySimpleSSOComments.get())))
     if node.hasKey("collapseReplies") and node["collapseReplies"].kind != JNull:
       result.collapseReplies = some(to(node["collapseReplies"], typeof(result.collapseReplies.get())))
     if node.hasKey("commentCountFormat") and node["commentCountFormat"].kind != JNull:
       result.commentCountFormat = some(to(node["commentCountFormat"], typeof(result.commentCountFormat.get())))
     if node.hasKey("commentHTMLRenderingMode") and node["commentHTMLRenderingMode"].kind != JNull:
       result.commentHTMLRenderingMode = some(to(node["commentHTMLRenderingMode"], typeof(result.commentHTMLRenderingMode.get())))
+    if node.hasKey("commentsRequireApproval") and node["commentsRequireApproval"].kind != JNull:
+      result.commentsRequireApproval = some(to(node["commentsRequireApproval"], typeof(result.commentsRequireApproval.get())))
     if node.hasKey("commentThreadDeleteMode") and node["commentThreadDeleteMode"].kind != JNull:
       result.commentThreadDeleteMode = some(to(node["commentThreadDeleteMode"], typeof(result.commentThreadDeleteMode.get())))
+    if node.hasKey("pollCreation") and node["pollCreation"].kind != JNull:
+      result.pollCreation = some(to(node["pollCreation"], typeof(result.pollCreation.get())))
+    if node.hasKey("pollVoting") and node["pollVoting"].kind != JNull:
+      result.pollVoting = some(to(node["pollVoting"], typeof(result.pollVoting.get())))
     if node.hasKey("commenterNameFormat") and node["commenterNameFormat"].kind != JNull:
       result.commenterNameFormat = some(to(node["commenterNameFormat"], typeof(result.commenterNameFormat.get())))
     if node.hasKey("countAboveToggle") and node["countAboveToggle"].kind != JNull:
@@ -259,7 +281,13 @@ proc to*(node: JsonNode, T: typedesc[CustomConfigParameters]): CustomConfigParam
     if node.hasKey("showQuestion") and node["showQuestion"].kind != JNull:
       result.showQuestion = some(to(node["showQuestion"], typeof(result.showQuestion.get())))
     if node.hasKey("spamRules") and node["spamRules"].kind != JNull:
-      result.spamRules = some(to(node["spamRules"], typeof(result.spamRules.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["spamRules"]
+      if arrayNode.kind == JArray:
+        var arr: seq[SpamRule] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, SpamRule))
+        result.spamRules = some(arr)
     if node.hasKey("ssoSecLvl") and node["ssoSecLvl"].kind != JNull:
       result.ssoSecLvl = some(to(node["ssoSecLvl"], typeof(result.ssoSecLvl.get())))
     if node.hasKey("translations") and node["translations"].kind != JNull:
@@ -302,6 +330,8 @@ proc to*(node: JsonNode, T: typedesc[CustomConfigParameters]): CustomConfigParam
       result.ticketAutoAssignUserIds = some(to(node["ticketAutoAssignUserIds"], typeof(result.ticketAutoAssignUserIds.get())))
     if node.hasKey("tos") and node["tos"].kind != JNull:
       result.tos = some(to(node["tos"], typeof(result.tos.get())))
+    if node.hasKey("commentTranslation") and node["commentTranslation"].kind != JNull:
+      result.commentTranslation = some(to(node["commentTranslation"], typeof(result.commentTranslation.get())))
 
 # Custom JSON serialization for CustomConfigParameters with custom field names
 proc `%`*(obj: CustomConfigParameters): JsonNode =
@@ -318,14 +348,26 @@ proc `%`*(obj: CustomConfigParameters): JsonNode =
     result["allowAnonVotes"] = %obj.allowAnonVotes.get()
   if obj.allowedLanguages.isSome():
     result["allowedLanguages"] = %obj.allowedLanguages.get()
+  if obj.allowSimpleSSOAdmins.isSome():
+    result["allowSimpleSSOAdmins"] = %obj.allowSimpleSSOAdmins.get()
+  if obj.autoGenerateUsername.isSome():
+    result["autoGenerateUsername"] = %obj.autoGenerateUsername.get()
+  if obj.autoVerifySimpleSSOComments.isSome():
+    result["autoVerifySimpleSSOComments"] = %obj.autoVerifySimpleSSOComments.get()
   if obj.collapseReplies.isSome():
     result["collapseReplies"] = %obj.collapseReplies.get()
   if obj.commentCountFormat.isSome():
     result["commentCountFormat"] = %obj.commentCountFormat.get()
   if obj.commentHTMLRenderingMode.isSome():
     result["commentHTMLRenderingMode"] = %obj.commentHTMLRenderingMode.get()
+  if obj.commentsRequireApproval.isSome():
+    result["commentsRequireApproval"] = %obj.commentsRequireApproval.get()
   if obj.commentThreadDeleteMode.isSome():
     result["commentThreadDeleteMode"] = %obj.commentThreadDeleteMode.get()
+  if obj.pollCreation.isSome():
+    result["pollCreation"] = %obj.pollCreation.get()
+  if obj.pollVoting.isSome():
+    result["pollVoting"] = %obj.pollVoting.get()
   if obj.commenterNameFormat.isSome():
     result["commenterNameFormat"] = %obj.commenterNameFormat.get()
   if obj.countAboveToggle.isSome():
@@ -482,4 +524,6 @@ proc `%`*(obj: CustomConfigParameters): JsonNode =
     result["ticketAutoAssignUserIds"] = %obj.ticketAutoAssignUserIds.get()
   if obj.tos.isSome():
     result["tos"] = %obj.tos.get()
+  if obj.commentTranslation.isSome():
+    result["commentTranslation"] = %obj.commentTranslation.get()
 

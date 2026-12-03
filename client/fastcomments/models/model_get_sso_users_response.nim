@@ -25,7 +25,12 @@ proc to*(node: JsonNode, T: typedesc[GetSSOUsersResponse]): GetSSOUsersResponse 
   result = GetSSOUsersResponse()
   if node.kind == JObject:
     if node.hasKey("users"):
-      result.users = to(node["users"], seq[APISSOUser])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["users"]
+      if arrayNode.kind == JArray:
+        result.users = @[]
+        for item in arrayNode.items:
+          result.users.add(to(item, APISSOUser))
     if node.hasKey("status"):
       result.status = to(node["status"], string)
 

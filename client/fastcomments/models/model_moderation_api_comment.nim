@@ -141,7 +141,13 @@ proc to*(node: JsonNode, T: typedesc[ModerationAPIComment]): ModerationAPICommen
     if node.hasKey("displayLabel") and node["displayLabel"].kind != JNull:
       result.displayLabel = some(to(node["displayLabel"], typeof(result.displayLabel.get())))
     if node.hasKey("badges") and node["badges"].kind != JNull:
-      result.badges = some(to(node["badges"], typeof(result.badges.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["badges"]
+      if arrayNode.kind == JArray:
+        var arr: seq[CommentUserBadgeInfo] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, CommentUserBadgeInfo))
+        result.badges = some(arr)
     if node.hasKey("verified"):
       result.verified = to(node["verified"], bool)
     if node.hasKey("feedbackIds") and node["feedbackIds"].kind != JNull:

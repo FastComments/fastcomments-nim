@@ -13,12 +13,12 @@ import marshal
 import options
 
 import model_api_status
-import model_user_badge
+import model_api_user_badge
 
 type APIGetUserBadgesResponse* = object
   ## 
   status*: APIStatus
-  userBadges*: seq[UserBadge]
+  userBadges*: seq[APIUserBadge]
 
 
 # Custom JSON deserialization for APIGetUserBadgesResponse with custom field names
@@ -33,7 +33,7 @@ proc to*(node: JsonNode, T: typedesc[APIGetUserBadgesResponse]): APIGetUserBadge
       if arrayNode.kind == JArray:
         result.userBadges = @[]
         for item in arrayNode.items:
-          result.userBadges.add(to(item, UserBadge))
+          result.userBadges.add(to(item, APIUserBadge))
 
 # Custom JSON serialization for APIGetUserBadgesResponse with custom field names
 proc `%`*(obj: APIGetUserBadgesResponse): JsonNode =

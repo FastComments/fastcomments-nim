@@ -16,24 +16,24 @@ import options
 type APITenantDailyUsage* = object
   ## 
   id*: string
-  tenantId*: string
+  tenantId*: Option[string]
   yearNumber*: float64
   monthNumber*: float64
   dayNumber*: float64
-  commentFetchCount*: float64
-  commentCreateCount*: float64
-  conversationCreateCount*: float64
-  voteCount*: float64
-  accountCreatedCount*: float64
-  userMentionSearch*: float64
-  hashTagSearch*: float64
-  gifSearchTrending*: float64
-  gifSearch*: float64
-  apiCreditsUsed*: float64
+  commentFetchCount*: Option[float64]
+  commentCreateCount*: Option[float64]
+  conversationCreateCount*: Option[float64]
+  voteCount*: Option[float64]
+  accountCreatedCount*: Option[float64]
+  userMentionSearch*: Option[float64]
+  hashTagSearch*: Option[float64]
+  gifSearchTrending*: Option[float64]
+  gifSearch*: Option[float64]
+  apiCreditsUsed*: Option[float64]
   createdAt*: string
-  billed*: bool
-  ignored*: bool
-  apiErrorCount*: float64
+  billed*: Option[bool]
+  ignored*: Option[bool]
+  apiErrorCount*: Option[float64]
 
 
 # Custom JSON deserialization for APITenantDailyUsage with custom field names
@@ -42,63 +42,77 @@ proc to*(node: JsonNode, T: typedesc[APITenantDailyUsage]): APITenantDailyUsage 
   if node.kind == JObject:
     if node.hasKey("id"):
       result.id = to(node["id"], string)
-    if node.hasKey("tenantId"):
-      result.tenantId = to(node["tenantId"], string)
+    if node.hasKey("tenantId") and node["tenantId"].kind != JNull:
+      result.tenantId = some(to(node["tenantId"], typeof(result.tenantId.get())))
     if node.hasKey("yearNumber"):
       result.yearNumber = to(node["yearNumber"], float64)
     if node.hasKey("monthNumber"):
       result.monthNumber = to(node["monthNumber"], float64)
     if node.hasKey("dayNumber"):
       result.dayNumber = to(node["dayNumber"], float64)
-    if node.hasKey("commentFetchCount"):
-      result.commentFetchCount = to(node["commentFetchCount"], float64)
-    if node.hasKey("commentCreateCount"):
-      result.commentCreateCount = to(node["commentCreateCount"], float64)
-    if node.hasKey("conversationCreateCount"):
-      result.conversationCreateCount = to(node["conversationCreateCount"], float64)
-    if node.hasKey("voteCount"):
-      result.voteCount = to(node["voteCount"], float64)
-    if node.hasKey("accountCreatedCount"):
-      result.accountCreatedCount = to(node["accountCreatedCount"], float64)
-    if node.hasKey("userMentionSearch"):
-      result.userMentionSearch = to(node["userMentionSearch"], float64)
-    if node.hasKey("hashTagSearch"):
-      result.hashTagSearch = to(node["hashTagSearch"], float64)
-    if node.hasKey("gifSearchTrending"):
-      result.gifSearchTrending = to(node["gifSearchTrending"], float64)
-    if node.hasKey("gifSearch"):
-      result.gifSearch = to(node["gifSearch"], float64)
-    if node.hasKey("apiCreditsUsed"):
-      result.apiCreditsUsed = to(node["apiCreditsUsed"], float64)
+    if node.hasKey("commentFetchCount") and node["commentFetchCount"].kind != JNull:
+      result.commentFetchCount = some(to(node["commentFetchCount"], typeof(result.commentFetchCount.get())))
+    if node.hasKey("commentCreateCount") and node["commentCreateCount"].kind != JNull:
+      result.commentCreateCount = some(to(node["commentCreateCount"], typeof(result.commentCreateCount.get())))
+    if node.hasKey("conversationCreateCount") and node["conversationCreateCount"].kind != JNull:
+      result.conversationCreateCount = some(to(node["conversationCreateCount"], typeof(result.conversationCreateCount.get())))
+    if node.hasKey("voteCount") and node["voteCount"].kind != JNull:
+      result.voteCount = some(to(node["voteCount"], typeof(result.voteCount.get())))
+    if node.hasKey("accountCreatedCount") and node["accountCreatedCount"].kind != JNull:
+      result.accountCreatedCount = some(to(node["accountCreatedCount"], typeof(result.accountCreatedCount.get())))
+    if node.hasKey("userMentionSearch") and node["userMentionSearch"].kind != JNull:
+      result.userMentionSearch = some(to(node["userMentionSearch"], typeof(result.userMentionSearch.get())))
+    if node.hasKey("hashTagSearch") and node["hashTagSearch"].kind != JNull:
+      result.hashTagSearch = some(to(node["hashTagSearch"], typeof(result.hashTagSearch.get())))
+    if node.hasKey("gifSearchTrending") and node["gifSearchTrending"].kind != JNull:
+      result.gifSearchTrending = some(to(node["gifSearchTrending"], typeof(result.gifSearchTrending.get())))
+    if node.hasKey("gifSearch") and node["gifSearch"].kind != JNull:
+      result.gifSearch = some(to(node["gifSearch"], typeof(result.gifSearch.get())))
+    if node.hasKey("apiCreditsUsed") and node["apiCreditsUsed"].kind != JNull:
+      result.apiCreditsUsed = some(to(node["apiCreditsUsed"], typeof(result.apiCreditsUsed.get())))
     if node.hasKey("createdAt"):
       result.createdAt = to(node["createdAt"], string)
-    if node.hasKey("billed"):
-      result.billed = to(node["billed"], bool)
-    if node.hasKey("ignored"):
-      result.ignored = to(node["ignored"], bool)
-    if node.hasKey("apiErrorCount"):
-      result.apiErrorCount = to(node["apiErrorCount"], float64)
+    if node.hasKey("billed") and node["billed"].kind != JNull:
+      result.billed = some(to(node["billed"], typeof(result.billed.get())))
+    if node.hasKey("ignored") and node["ignored"].kind != JNull:
+      result.ignored = some(to(node["ignored"], typeof(result.ignored.get())))
+    if node.hasKey("apiErrorCount") and node["apiErrorCount"].kind != JNull:
+      result.apiErrorCount = some(to(node["apiErrorCount"], typeof(result.apiErrorCount.get())))
 
 # Custom JSON serialization for APITenantDailyUsage with custom field names
 proc `%`*(obj: APITenantDailyUsage): JsonNode =
   result = newJObject()
   result["id"] = %obj.id
-  result["tenantId"] = %obj.tenantId
+  if obj.tenantId.isSome():
+    result["tenantId"] = %obj.tenantId.get()
   result["yearNumber"] = %obj.yearNumber
   result["monthNumber"] = %obj.monthNumber
   result["dayNumber"] = %obj.dayNumber
-  result["commentFetchCount"] = %obj.commentFetchCount
-  result["commentCreateCount"] = %obj.commentCreateCount
-  result["conversationCreateCount"] = %obj.conversationCreateCount
-  result["voteCount"] = %obj.voteCount
-  result["accountCreatedCount"] = %obj.accountCreatedCount
-  result["userMentionSearch"] = %obj.userMentionSearch
-  result["hashTagSearch"] = %obj.hashTagSearch
-  result["gifSearchTrending"] = %obj.gifSearchTrending
-  result["gifSearch"] = %obj.gifSearch
-  result["apiCreditsUsed"] = %obj.apiCreditsUsed
+  if obj.commentFetchCount.isSome():
+    result["commentFetchCount"] = %obj.commentFetchCount.get()
+  if obj.commentCreateCount.isSome():
+    result["commentCreateCount"] = %obj.commentCreateCount.get()
+  if obj.conversationCreateCount.isSome():
+    result["conversationCreateCount"] = %obj.conversationCreateCount.get()
+  if obj.voteCount.isSome():
+    result["voteCount"] = %obj.voteCount.get()
+  if obj.accountCreatedCount.isSome():
+    result["accountCreatedCount"] = %obj.accountCreatedCount.get()
+  if obj.userMentionSearch.isSome():
+    result["userMentionSearch"] = %obj.userMentionSearch.get()
+  if obj.hashTagSearch.isSome():
+    result["hashTagSearch"] = %obj.hashTagSearch.get()
+  if obj.gifSearchTrending.isSome():
+    result["gifSearchTrending"] = %obj.gifSearchTrending.get()
+  if obj.gifSearch.isSome():
+    result["gifSearch"] = %obj.gifSearch.get()
+  if obj.apiCreditsUsed.isSome():
+    result["apiCreditsUsed"] = %obj.apiCreditsUsed.get()
   result["createdAt"] = %obj.createdAt
-  result["billed"] = %obj.billed
-  result["ignored"] = %obj.ignored
-  result["apiErrorCount"] = %obj.apiErrorCount
+  if obj.billed.isSome():
+    result["billed"] = %obj.billed.get()
+  if obj.ignored.isSome():
+    result["ignored"] = %obj.ignored.get()
+  if obj.apiErrorCount.isSome():
+    result["apiErrorCount"] = %obj.apiErrorCount.get()
 

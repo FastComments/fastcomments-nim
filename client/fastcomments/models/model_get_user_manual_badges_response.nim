@@ -13,11 +13,11 @@ import marshal
 import options
 
 import model_api_status
-import model_user_badge
+import model_moderation_user_badge
 
 type GetUserManualBadgesResponse* = object
   ## 
-  badges*: seq[UserBadge]
+  badges*: seq[ModerationUserBadge]
   status*: APIStatus
 
 
@@ -31,7 +31,7 @@ proc to*(node: JsonNode, T: typedesc[GetUserManualBadgesResponse]): GetUserManua
       if arrayNode.kind == JArray:
         result.badges = @[]
         for item in arrayNode.items:
-          result.badges.add(to(item, UserBadge))
+          result.badges.add(to(item, ModerationUserBadge))
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
 

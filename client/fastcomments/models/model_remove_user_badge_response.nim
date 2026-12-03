@@ -26,7 +26,13 @@ proc to*(node: JsonNode, T: typedesc[RemoveUserBadgeResponse]): RemoveUserBadgeR
   result = RemoveUserBadgeResponse()
   if node.kind == JObject:
     if node.hasKey("badges") and node["badges"].kind != JNull:
-      result.badges = some(to(node["badges"], typeof(result.badges.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["badges"]
+      if arrayNode.kind == JArray:
+        var arr: seq[CommentUserBadgeInfo] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, CommentUserBadgeInfo))
+        result.badges = some(arr)
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
 

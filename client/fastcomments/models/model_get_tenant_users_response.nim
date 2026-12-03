@@ -13,12 +13,12 @@ import marshal
 import options
 
 import model_api_status
-import model_user
+import model_api_tenant_user
 
 type GetTenantUsersResponse* = object
   ## 
   status*: APIStatus
-  tenantUsers*: seq[User]
+  tenantUsers*: seq[APITenantUser]
 
 
 # Custom JSON deserialization for GetTenantUsersResponse with custom field names
@@ -33,7 +33,7 @@ proc to*(node: JsonNode, T: typedesc[GetTenantUsersResponse]): GetTenantUsersRes
       if arrayNode.kind == JArray:
         result.tenantUsers = @[]
         for item in arrayNode.items:
-          result.tenantUsers.add(to(item, User))
+          result.tenantUsers.add(to(item, APITenantUser))
 
 # Custom JSON serialization for GetTenantUsersResponse with custom field names
 proc `%`*(obj: GetTenantUsersResponse): JsonNode =

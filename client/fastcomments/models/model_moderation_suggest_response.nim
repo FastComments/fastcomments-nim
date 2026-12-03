@@ -30,7 +30,13 @@ proc to*(node: JsonNode, T: typedesc[ModerationSuggestResponse]): ModerationSugg
     if node.hasKey("status"):
       result.status = to(node["status"], string)
     if node.hasKey("pages") and node["pages"].kind != JNull:
-      result.pages = some(to(node["pages"], typeof(result.pages.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["pages"]
+      if arrayNode.kind == JArray:
+        var arr: seq[ModerationPageSearchProjected] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, ModerationPageSearchProjected))
+        result.pages = some(arr)
     if node.hasKey("users") and node["users"].kind != JNull:
       # Optional array of types with custom JSON - manually iterate and deserialize
       let arrayNode = node["users"]

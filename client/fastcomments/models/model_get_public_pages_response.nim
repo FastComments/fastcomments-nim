@@ -29,7 +29,12 @@ proc to*(node: JsonNode, T: typedesc[GetPublicPagesResponse]): GetPublicPagesRes
     if node.hasKey("nextCursor") and node["nextCursor"].kind != JNull:
       result.nextCursor = some(to(node["nextCursor"], typeof(result.nextCursor.get())))
     if node.hasKey("pages"):
-      result.pages = to(node["pages"], seq[PublicPage])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["pages"]
+      if arrayNode.kind == JArray:
+        result.pages = @[]
+        for item in arrayNode.items:
+          result.pages.add(to(item, PublicPage))
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
 

@@ -28,7 +28,12 @@ proc to*(node: JsonNode, T: typedesc[GetEmailTemplateDefinitionsResponse]): GetE
     if node.hasKey("status"):
       result.status = to(node["status"], APIStatus)
     if node.hasKey("definitions"):
-      result.definitions = to(node["definitions"], seq[EmailTemplateDefinition])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["definitions"]
+      if arrayNode.kind == JArray:
+        result.definitions = @[]
+        for item in arrayNode.items:
+          result.definitions.add(to(item, EmailTemplateDefinition))
 
 # Custom JSON serialization for GetEmailTemplateDefinitionsResponse with custom field names
 proc `%`*(obj: GetEmailTemplateDefinitionsResponse): JsonNode =

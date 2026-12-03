@@ -24,7 +24,6 @@ type UpdateTenantBody* = object
   paymentFrequency*: Option[float64]
   billingInfoValid*: Option[bool]
   billingHandledExternally*: Option[bool]
-  createdBy*: Option[string]
   isSetup*: Option[bool]
   domainConfiguration*: Option[seq[APIDomainConfiguration]]
   billingInfo*: Option[BillingInfo]
@@ -61,12 +60,16 @@ proc to*(node: JsonNode, T: typedesc[UpdateTenantBody]): UpdateTenantBody =
       result.billingInfoValid = some(to(node["billingInfoValid"], typeof(result.billingInfoValid.get())))
     if node.hasKey("billingHandledExternally") and node["billingHandledExternally"].kind != JNull:
       result.billingHandledExternally = some(to(node["billingHandledExternally"], typeof(result.billingHandledExternally.get())))
-    if node.hasKey("createdBy") and node["createdBy"].kind != JNull:
-      result.createdBy = some(to(node["createdBy"], typeof(result.createdBy.get())))
     if node.hasKey("isSetup") and node["isSetup"].kind != JNull:
       result.isSetup = some(to(node["isSetup"], typeof(result.isSetup.get())))
     if node.hasKey("domainConfiguration") and node["domainConfiguration"].kind != JNull:
-      result.domainConfiguration = some(to(node["domainConfiguration"], typeof(result.domainConfiguration.get())))
+      # Optional array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["domainConfiguration"]
+      if arrayNode.kind == JArray:
+        var arr: seq[APIDomainConfiguration] = @[]
+        for item in arrayNode.items:
+          arr.add(to(item, APIDomainConfiguration))
+        result.domainConfiguration = some(arr)
     if node.hasKey("billingInfo") and node["billingInfo"].kind != JNull:
       result.billingInfo = some(to(node["billingInfo"], typeof(result.billingInfo.get())))
     if node.hasKey("stripeCustomerId") and node["stripeCustomerId"].kind != JNull:
@@ -113,8 +116,6 @@ proc `%`*(obj: UpdateTenantBody): JsonNode =
     result["billingInfoValid"] = %obj.billingInfoValid.get()
   if obj.billingHandledExternally.isSome():
     result["billingHandledExternally"] = %obj.billingHandledExternally.get()
-  if obj.createdBy.isSome():
-    result["createdBy"] = %obj.createdBy.get()
   if obj.isSetup.isSome():
     result["isSetup"] = %obj.isSetup.get()
   if obj.domainConfiguration.isSome():

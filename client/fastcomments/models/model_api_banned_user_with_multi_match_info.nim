@@ -48,7 +48,12 @@ proc to*(node: JsonNode, T: typedesc[APIBannedUserWithMultiMatchInfo]): APIBanne
     if node.hasKey("banReason") and node["banReason"].kind != JNull:
       result.banReason = some(to(node["banReason"], typeof(result.banReason.get())))
     if node.hasKey("matches"):
-      result.matches = to(node["matches"], seq[BannedUserMatch])
+      # Array of types with custom JSON - manually iterate and deserialize
+      let arrayNode = node["matches"]
+      if arrayNode.kind == JArray:
+        result.matches = @[]
+        for item in arrayNode.items:
+          result.matches.add(to(item, BannedUserMatch))
 
 # Custom JSON serialization for APIBannedUserWithMultiMatchInfo with custom field names
 proc `%`*(obj: APIBannedUserWithMultiMatchInfo): JsonNode =
