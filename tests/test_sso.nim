@@ -78,11 +78,50 @@ suite "FastCommentsSSO Tests":
     let timestamp = parsed["timestamp"].getBiggestInt()
     check timestamp >= before
     check timestamp <= after
-    check parsed["verification_hash"].getStr() == createVerificationHash(
+    check parsed["verificationHash"].getStr() == createVerificationHash(
       apiKey = API_KEY,
       timestamp = timestamp,
       userDataJsonBase64 = user.asJsonBase64()
     )
+
+  test "CreateSecureSSO uses the wire format keys":
+    let user = newSecureSSOUserData(
+      userId = USER_ID,
+      email = EMAIL,
+      username = USERNAME,
+      avatar = AVATAR
+    )
+
+    let parsed = parseJson(newSecure(apiKey = API_KEY, secureUserData = user).createToken())
+    check parsed.len == 3
+    check parseJson(decode(parsed["userDataJSONBase64"].getStr())) == %* {
+      "id": USER_ID,
+      "email": EMAIL,
+      "username": USERNAME,
+      "avatar": AVATAR
+    }
+
+  test "CreateSimpleSSO wraps the user in simpleSSOUser":
+    let user = newSimpleSSOUserData(
+      userId = USER_ID,
+      email = EMAIL,
+      avatar = AVATAR
+    )
+
+    check parseJson(newSimple(simpleUserData = user).createToken()) == %* {
+      "simpleSSOUser": {"id": USER_ID, "email": EMAIL, "avatar": AVATAR}
+    }
+
+  test "CreateSimpleSSO sends the username when set":
+    let user = newSimpleSSOUserData(
+      userId = USER_ID,
+      email = EMAIL,
+      avatar = AVATAR,
+      username = USERNAME
+    )
+
+    let parsed = parseJson(newSimple(simpleUserData = user).createToken())
+    check parsed["simpleSSOUser"]["username"].getStr() == USERNAME
 
   test "CreateSimpleSSO":
     let user = newSimpleSSOUserData(

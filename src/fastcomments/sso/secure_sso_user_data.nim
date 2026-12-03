@@ -21,7 +21,7 @@ proc toJSON*(self: SecureSSOUserData): string =
   let obj = %* {
     "avatar": self.avatar,
     "email": self.email,
-    "user_id": self.userId,
+    "id": self.userId,
     "username": self.username
   }
   result = $obj

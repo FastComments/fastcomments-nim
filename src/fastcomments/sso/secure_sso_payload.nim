@@ -18,7 +18,7 @@ proc toJSON*(self: SecureSSOPayload): string =
   ## Convert to JSON string
   let obj = %* {
     "timestamp": self.timestamp,
-    "user_data_json_base64": self.userDataJsonBase64,
-    "verification_hash": self.verificationHash
+    "userDataJSONBase64": self.userDataJsonBase64,
+    "verificationHash": self.verificationHash
   }
   result = $obj

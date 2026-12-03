@@ -50,7 +50,7 @@ proc createToken*(self: FastCommentsSSO): string =
   if self.secureSSOPayload.isSome:
     return self.secureSSOPayload.get().toJSON()
   elif self.simpleSSOUserData.isSome:
-    return self.simpleSSOUserData.get().toJSON()
+    return "{\"simpleSSOUser\":" & self.simpleSSOUserData.get().toJSON() & "}"
   else:
     raise newException(ValueError, "No user data provided")
 
