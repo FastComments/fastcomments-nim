@@ -8,6 +8,7 @@ import ../client/fastcomments/models/model_comment_data
 import ../client/fastcomments/models/model_api_status
 import ../client/fastcomments/models/model_get_comments_response_with_presence_public_comment
 import ../client/fastcomments/models/model_api_get_comments_response
+import ../client/fastcomments/models/model_user_session_info
 
 proc getAPIKey(): string =
   let apiKey = getEnv("FASTCOMMENTS_API_KEY")
@@ -23,6 +24,11 @@ proc getTenantID(): string =
 
 proc getTimestamp(): int64 =
   return (getTime().toUnixFloat() * 1000).int64
+
+proc authenticatedUsername(user: Option[UserSessionInfo]): string =
+  ## Who the server saw. A token it does not recognize yields an anonymous user with no username.
+  if user.isSome and user.get().username.isSome:
+    return user.get().username.get()
 
 suite "SSO Integration Tests":
   var client: HttpClient
@@ -88,6 +94,8 @@ suite "SSO Integration Tests":
 
     check createHttpResponse.code == Http200
     check createResponse.isSome
+    if createResponse.isSome:
+      check authenticatedUsername(createResponse.get().user) == user.username
 
     # Fetch comments
     let (getResponse, getHttpResponse) = getCommentsPublic(
@@ -105,6 +113,52 @@ suite "SSO Integration Tests":
     if getResponse.isSome:
       let resp = getResponse.get()
       check resp.comments.len >= 1
+      check authenticatedUsername(resp.user) == user.username
+
+  test "PublicAPI with simple SSO":
+    let timestamp = getTimestamp()
+
+    let user = newSimpleSSOUserData(
+      userId = "simple-user-" & $timestamp,
+      email = "simple-" & $timestamp & "@example.com",
+      avatar = "https://example.com/simple-avatar.jpg",
+      username = "simpleuser" & $timestamp
+    )
+
+    let (response, httpResponse) = getCommentsPublic(
+      httpClient = client,
+      tenantId = getTenantID(),
+      urlId = "sdk-test-nim",
+      options = GetCommentsPublicOptions(
+        direction: SortDirections.NF,
+        sso: newSimple(simpleUserData = user).createToken()
+      )
+    )
+
+    check httpResponse.code == Http200
+    check response.isSome
+    if response.isSome:
+      check authenticatedUsername(response.get().user) == user.username
+
+  test "PublicAPI rejects secure SSO signed with the wrong key":
+    let user = newSecureSSOUserData(
+      userId = "test-user-wrong-key",
+      email = "test-wrong-key@example.com",
+      username = "testuserwrongkey",
+      avatar = "https://example.com/avatar.jpg"
+    )
+
+    let (_, httpResponse) = getCommentsPublic(
+      httpClient = client,
+      tenantId = getTenantID(),
+      urlId = "sdk-test-nim",
+      options = GetCommentsPublicOptions(
+        direction: SortDirections.NF,
+        sso: newSecure(apiKey = "not-the-api-key", secureUserData = user).createToken()
+      )
+    )
+
+    check httpResponse.code == Http401
 
   test "DefaultAPI with API key - Fetch Comments":
     let apiKey = getAPIKey()
