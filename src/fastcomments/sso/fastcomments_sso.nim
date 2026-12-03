@@ -11,7 +11,7 @@ type
 
 proc newSecure*(apiKey: string, secureUserData: SecureSSOUserData): FastCommentsSSO =
   ## Create a new FastCommentsSSO instance with secure SSO
-  let timestamp = getTime().toUnix()
+  let timestamp = (getTime().toUnixFloat() * 1000).int64
   let userDataStr = secureUserData.asJsonBase64()
   let hash = createVerificationHash(apiKey, timestamp, userDataStr)
 
